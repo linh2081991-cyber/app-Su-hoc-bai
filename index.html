@@ -206,7 +206,7 @@ let voice=null;
 function pickVoice(){const sv=get('vvoice');voice=null;if(!sv||sv==='sys'||!window.speechSynthesis)return;voice=speechSynthesis.getVoices().find(v=>v.voiceURI===sv)||null}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 // ===== Bộ đọc giọng cô Hằng: hàng đợi, ngắt câu, ngữ điệu, mở khoá iOS =====
-let TQ=[],TT=null,TGEN=0,TKEEP=[],TUNLOCK=false;
+let TQ=[],TT=null,TW=null,TGEN=0,TKEEP=[],TUNLOCK=false;
 function ttsClean(t){return String(t==null?'':t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}★☆✓✗→←↑↓]/gu,' ')
   .replace(/_{2,}/g,' chỗ trống ').replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ').replace(/[×✕]/g,' nhân ').replace(/÷/g,' chia ')
   .replace(/>/g,' lớn hơn ').replace(/</g,' bé hơn ').replace(/[·•|]/g,', ').replace(/…/g,', ').replace(/[()\[\]{}"“”'‘’]/g,' ').replace(/\s*\n\s*/g,'. ').replace(/\s+/g,' ').trim()}
@@ -214,17 +214,27 @@ function ttsSplit(t,max){const out=[];(t.match(/[^.!?;:]+[.!?;:]*/g)||[t]).forEa
   if(p.length<=max){out.push(p);return}
   let cur='';p.replace(/,\s+/g,',\u0001').split('\u0001').forEach(c=>{if((cur+' '+c).length>max&&cur){out.push(cur);cur=c}else cur=cur?cur+' '+c:c});if(cur)out.push(cur)});
   return out.filter(x=>/[0-9A-Za-zÀ-ỹ]/.test(x))}
-function ttsFlush(g){if(g!==TGEN||!window.speechSynthesis)return;const items=TQ;TQ=[];let alt=0;
+function viFallback(){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return vs.find(v=>!/enhanced|premium|n\u00e2ng cao/i.test(v.name))||vs[0]||null}
+function ttsHint(){if(document.getElementById('tthint'))return;const d=document.createElement('div');d.id='tthint';d.style.cssText='position:fixed;left:12px;right:12px;bottom:92px;z-index:99;background:#fff3cd;border:2px solid #f5a623;border-radius:18px;padding:12px 14px;font-size:17px;font-weight:700;color:#5b3a00;text-align:center';d.innerHTML='Chưa nghe tiếng? Hãy gạt công tắc im lặng bên hông iPhone/iPad về phía có chấm đỏ tắt, tăng âm lượng, rồi chạm vào màn hình một lần nữa. <u>Đóng</u>';d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),15000)}
+function ttsRun(chunks,mode,g){let alt=0,started=false;
   try{speechSynthesis.resume()}catch(e){}
-  items.forEach(([raw,en,rate])=>{ttsSplit(ttsClean(raw),en?120:110).forEach(ch=>{
+  chunks.forEach(([ch,en,rate],idx)=>{
     const u=new SpeechSynthesisUtterance(ch);u.volume=1;
-    if(en){u.lang='en-US';const ev=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enScore(b)-enScore(a))[0];if(ev)u.voice=ev;u.rate=rate||.75;u.pitch=1.05}
-    else{u.lang='vi-VN';pickVoice();if(voice)u.voice=voice;
+    if(en){u.lang='en-US';if(mode===0){const ev=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enScore(b)-enScore(a))[0];if(ev)u.voice=ev}u.rate=rate||.75;u.pitch=1.05}
+    else{u.lang='vi-VN';if(mode===0){pickVoice();if(voice)u.voice=voice}else{const fv=viFallback();if(fv)u.voice=fv}
       const q=/\?$/.test(ch),e=/!$/.test(ch)||/^(đúng rồi|giỏi|tuyệt|hoan hô|cô khen|chúc mừng)/i.test(ch),short=ch.split(' ').length<=3;
       alt=1-alt;u.rate=q?.88:e?.94:.86;u.pitch=(q?1.28:e?1.36:1.16+alt*.06)+(short&&e?.06:0)}
-    TKEEP.push(u);const done=()=>{TKEEP=TKEEP.filter(x=>x!==u)};u.onend=done;u.onerror=ev=>{done();if(ev&&ev.error==='synthesis-failed'&&!u._r){u._r=1;try{speechSynthesis.speak(u)}catch(x){}}};
-    try{speechSynthesis.speak(u)}catch(x){}})})}
-function ttsStop(){TGEN++;TQ=[];clearTimeout(TT);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+    TKEEP.push(u);const done=()=>{TKEEP=TKEEP.filter(x=>x!==u)};
+    u.onstart=()=>{started=true};u.onend=done;
+    u.onerror=ev=>{done();if(ev&&ev.error==='synthesis-failed'&&!u._r){u._r=1;try{speechSynthesis.speak(u)}catch(x){}}};
+    try{speechSynthesis.speak(u)}catch(x){}});
+  clearTimeout(TW);TW=setTimeout(()=>{if(started||g!==TGEN)return;
+    if(mode===0){try{speechSynthesis.cancel()}catch(e){}try{localStorage.removeItem('vvoice')}catch(e){}voice=null;ttsRun(chunks,1,g)}
+    else ttsHint()},2600)}
+function ttsFlush(g){if(g!==TGEN||!window.speechSynthesis)return;const items=TQ;TQ=[];const chunks=[];
+  items.forEach(([raw,en,rate])=>{ttsSplit(ttsClean(raw),en?120:110).forEach(ch=>chunks.push([ch,en,rate]))});
+  if(chunks.length)ttsRun(chunks,0,g)}
+function ttsStop(){TGEN++;TQ=[];clearTimeout(TT);clearTimeout(TW);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function ttsSay(items){if(!window.speechSynthesis)return;ttsStop();TQ=items.slice();const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
 function ttsAdd(t,en,rate){if(!window.speechSynthesis)return;TQ.push([t,en,rate]);clearTimeout(TT);const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
 function ttsUnlock(){if(TUNLOCK||!window.speechSynthesis)return;TUNLOCK=true;try{const u=new SpeechSynthesisUtterance('.');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
