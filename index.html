@@ -334,23 +334,24 @@ function start(){
   btn('📷 Chọn ảnh','soft',chooser);
 }
 function toan(){screen('Su chọn bài Toán nhé.');let n=0;
-  topic('📘 Tập một');TOAN.forEach(([t,list])=>{topic(t);list.forEach(x=>{n++;lesson(`Bài ${n}. ${x}`,n===11&&intro)})});
-  topic('📗 Tập hai');TOAN2.forEach(([t,from,to])=>{topic(t);for(let k=from;k<=to;k++)lesson(`Bài ${k}. ${M2[k][0]}`,()=>m2(k,0))})}
-const TOAN2=[['Chủ đề 6: Các số đến 100',21,24],['Chủ đề 7: Độ dài và đo độ dài',25,28],['Chủ đề 8: Cộng, trừ (không nhớ) trong phạm vi 100',29,33],['Chủ đề 9: Thời gian. Giờ và lịch',34,37],['Chủ đề 10: Ôn tập cuối năm',38,41]];
+  topic('📘 Tập một');TOAN1.forEach(([t,from,to])=>{topic(t);for(let k=from;k<=to;k++)lesson(`Bài ${k}. ${M2[k][0]} · sách trang ${M2PG[k]}`,()=>m2(k,0))});
+  topic('📗 Tập hai');TOAN2.forEach(([t,from,to])=>{topic(t);for(let k=from;k<=to;k++)lesson(`Bài ${k}. ${M2[k][0]} · sách trang ${M2PG[k]}`,()=>m2(k,0))})}
+const TOAN1=[['Chủ đề 1: Các số từ 0 đến 10',1,6],['Chủ đề 2: Làm quen với một số hình phẳng',7,9],['Chủ đề 3: Phép cộng, phép trừ trong phạm vi 10',10,13],['Chủ đề 4: Làm quen với một số hình khối',14,16],['Chủ đề 5: Ôn tập học kì 1',17,20]];
+const M2PG={1:8,2:14,3:20,4:24,5:32,6:38,7:46,8:50,9:54,10:56,11:68,12:80,13:86,14:92,15:96,16:100,17:102,18:106,19:110,20:112,21:4,22:16,23:22,24:24,25:28,26:32,27:36,28:40,29:44,30:48,31:52,32:58,33:64,34:72,35:76,36:80,37:84,38:88,39:94,40:100,41:104};
+const TOAN2=[['Chủ đề 6: Các số đến 100',21,24],['Chủ đề 7: Độ dài và đo độ dài',25,28],['Chủ đề 8: Phép cộng, phép trừ (không nhớ) trong phạm vi 100',29,33],['Chủ đề 9: Thời gian. Giờ và lịch',34,37],['Chủ đề 10: Ôn tập cuối năm',38,41]];
 const TV2=[['1. Tôi và các bạn',[['Tôi là học sinh lớp 1',4],['Đôi tai xấu xí',8],['Bạn của gió',12],['Giải thưởng tình bạn',14],['Sinh nhật của voi con',18]],22],
  ['2. Mái ấm gia đình',[['Nụ hôn trên bàn tay',24],['Làm anh',28],['Cả nhà đi chơi núi',30],['Quạt cho bà ngủ',34],['Bữa cơm gia đình',36],['Ngôi nhà',40]],42],
  ['3. Mái trường mến yêu',[['Tôi đi học',44],['Đi học',48],['Hoa yêu thương',50],['Cây bàng và lớp học',54],['Bác trống trường',56],['Giờ ra chơi',60]],62],
- ['4. Điều em cần biết',[['Rửa tay trước khi ăn',64],['Lời chào đi trước',68],['Khi mẹ vắng nhà',70],['Nếu không may bị lạc',74],['Đèn giao thông',78]],82],
+ ['4. Điều em cần biết',[['Rửa tay trước khi ăn',64],['Lời chào',68],['Khi mẹ vắng nhà',70],['Nếu không may bị lạc',74],['Đèn giao thông',78]],82],
  ['5. Bài học từ cuộc sống',[['Kiến và chim bồ câu',84],['Câu chuyện của rễ',88],['Câu hỏi của sói',90],['Chú bé chăn cừu',94],['Tiếng vọng của núi',98]],102],
  ['6. Thiên nhiên kì thú',[['Loài chim của biển cả',104],['Bảy sắc cầu vồng',108],['Chúa tể rừng xanh',110],['Cuộc thi tài năng rừng xanh',114],['Cây liễu dẻo dai',118]],122],
  ['7. Thế giới trong mắt em',[['Tia nắng đi đâu?',124],['Trong giấc mơ buổi sáng',126],['Ngày mới bắt đầu',128],['Hỏi mẹ',132],['Những cánh cò',134],['Buổi trưa hè',138],['Hoa phượng',140]],142],
  ['8. Đất nước và con người',[['Cậu bé thông minh',144],['Lính cứu hoả',148],['Lớn lên bạn làm gì?',152],['Ruộng bậc thang ở Sa Pa',154],['Nhớ ơn',156],['Du lịch biển Việt Nam',158]],162]];
 function viet(){screen('Mục lục Tiếng Việt, tập hai. Su chạm vào bài để biết trang sách.');
-  const row=(name,page)=>{const b=el('button','les',`<span>${name}</span><em>trang ${page}</em>`);b.onclick=()=>say(`${name}, trang ${page}. Su mở sách đọc cùng bố mẹ nhé. Bài trên máy cô đang soạn.`);$('#play').append(b)};
-  topic('📗 Tập hai');TV2.forEach(([t,list,on])=>{topic(t);list.forEach(([x,p],i)=>row(`Bài ${i+1}. ${x}`,p));row('Ôn tập',on)});
+  const row=(name,page,key)=>{const b=el('button','les',`<span>${name}</span><em>trang ${page}${key&&TVL[key]?' ▶ Học':''}</em>`);b.onclick=()=>key&&TVL[key]?tv(key):say(`${name}, trang ${page}. Su mở sách đọc cùng bố mẹ nhé. Bài trên máy cô đang soạn.`);$('#play').append(b)};
+  topic('📗 Tập hai');TV2.forEach(([t,list,on],n)=>{topic(t);list.forEach(([x,p],i)=>row(`Bài ${i+1}. ${x}`,p,`${n+1}.${i+1}`));row('Ôn tập',on)});
   topic('Ôn tập và đánh giá');[['Ôn tập bài 1',164],['Ôn tập bài 2',168],['Ôn tập bài 3',170],['Đánh giá cuối năm học',172]].forEach(a=>row(...a))}
-function khac(){screen('Các môn này cô sẽ soạn sau.');
-  ['Tự nhiên và Xã hội','Đạo đức'].forEach(x=>lesson(x))}
+function khac(){screen('Su chọn môn nhé.');card('🌍','Tự nhiên và Xã hội','28 bài, 6 chủ đề',()=>subjList(TN));card('💗','Đạo đức','30 bài, 8 chủ đề',()=>subjList(DD))}
 $('#home').onclick=start;
 // ===== Nhân vật, bối cảnh =====
 const kid=()=>get('ten-em')||'Kem';
@@ -851,30 +852,55 @@ const G={
  shape(){const names=shuffle(Object.keys(SH)),ans=names[0];return {q:'Đây là hình gì?',v:SHP(ans),a:ans,o:names.slice(0,3),h:'Hình thì phẳng như tờ giấy. Khối thì dày, cầm được như cái hộp.'}},
  ten(){const add=Math.random()<.5,a=add?ri(1,8):ri(3,10),b=add?ri(1,10-a):ri(1,a-1),n=add?a+b:a-b;return {q:`${a} ${add?'cộng':'trừ'} ${b} bằng mấy?`,show:`${a} ${add?'+':'−'} ${b} = ?`,v:'',a:n,o:wrongs(n,[n+1,n-1,n+2]),h:add?'Cộng là gộp lại.':'Trừ là bớt đi.',hv:SV(400,60,Array.from({length:add?a+b:a},(_,i)=>`<circle cx="${20+i*40}" cy="30" r="16" fill="${add?(i<a?'#5b8def':'#ff9a3c'):(i<a-b?'#5b8def':'#cfcfd6')}"/>`).join(''))}}
 };
+
+// ---- thêm: dạng bài giống sách giáo khoa ----
+const D=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+const words=n=>{if(n===100)return 'một trăm';const t=Math.floor(n/10),u=n%10;let a=t===0?'':t===1?'mười':D[t]+' mươi';
+  if(u===0)return a||'không';let b=D[u];if(t>=1&&u===5)b='lăm';if(t>1&&u===1)b='mốt';if(t>1&&u===4)b='tư';return a?a+' '+b:b};
+const NAMES2=['Su','Kem','Thành','bà nội','ông nội','mẹ Hằng','bố Linh'];
+const nm2=()=>{const a=rand(NAMES2);let b=rand(NAMES2);while(b===a)b=rand(NAMES2);return [a,b]};
+const THING=[['viên bi','🔵'],['bông hoa','🌸'],['quả cam','🍊'],['cái kẹo','🍬'],['quyển truyện','📕'],['chiếc bánh','🧁']];
+const dots=(n,e)=>SV(400,Math.ceil(Math.min(n,60)/15)*32+10,Array.from({length:Math.min(n,60)},(_,i)=>`<text x="${12+(i%15)*26}" y="${28+Math.floor(i/15)*32}" font-size="22">${e}</text>`).join(''));
+Object.assign(G,{
+ read(){const n=ri(11,99),ans=words(n),sw=(n%10)*10+Math.floor(n/10);const o=shuffle([...new Set([ans,words(sw===n?n+1:sw),words(n<90?n+10:n-10),words(n<99?n+1:n-1)])]).slice(0,4);if(!o.includes(ans))o[0]=ans;return {q:`Số ${n} đọc là gì?`,show:String(n),v:B(n),a:ans,o:shuffle(o),h:`${n} có ${sayNum(n)}. Đọc là: ${ans}.`}},
+ write(){const n=ri(11,99),ans=n;return {q:`Số "${words(n)}" viết là số nào?`,v:'',a:ans,o:wrongs(ans,[(n%10)*10+Math.floor(n/10),n+10,n-1,n+1,n-10]),h:`${words(n)}: ${Math.floor(n/10)} chục và ${n%10} đơn vị, viết là ${n}.`,hv:B(n)}},
+ dec(){const n=ri(11,99),t=Math.floor(n/10),u=n%10;const ans=`${t} chục ${u} đơn vị`;const o=shuffle([...new Set([ans,`${u} chục ${t} đơn vị`,`${t+1} chục ${u} đơn vị`,`${t} chục ${u===9?8:u+1} đơn vị`])]).slice(0,4);if(!o.includes(ans))o[0]=ans;return {q:`Số ${n} gồm mấy chục và mấy đơn vị?`,show:`${n} gồm ? chục ? đơn vị`,v:B(n),a:ans,o:shuffle(o),h:`${n}: chữ số bên trái là ${t} chục, bên phải là ${u} đơn vị.`}},
+ round(){const n=ri(1,9)*10,o=shuffle([n,n+ri(1,9),(ri(1,9)*10)+ri(1,9)]);const ans=n;const cand=[...new Set([n,ri(1,9)*10+ri(1,9),ri(1,9)*10+ri(1,9)])];return {q:'Số nào là số tròn chục? Số tròn chục có chữ số 0 ở hàng đơn vị.',v:'',a:ans,o:shuffle(cand.slice(0,3)),h:`${n} có 0 đơn vị, nên là số tròn chục.`}},
+ next(){const n=ri(10,98),nx=Math.random()<.5;const ans=nx?n+1:n-1;return {q:`Số liền ${nx?'sau':'trước'} của ${n} là số nào?`,show:nx?`${n} → ?`:`? ← ${n}`,v:'',a:ans,o:wrongs(ans,[ans+(nx?1:-1),n,ans+10,ans-10,n+(nx?-1:1)]),h:nx?`Số liền sau hơn số đó 1: ${n} thêm 1 là ${ans}.`:`Số liền trước kém số đó 1: ${n} bớt 1 là ${ans}.`}},
+ seq(){const s=ri(11,90),k=ri(0,3),ans=s+k;const arr=[0,1,2,3].map(i=>i===k?'?':s+i);return {q:'Tìm số còn thiếu trong dãy số.',show:arr.join('  '),v:'',a:ans,o:wrongs(ans,[ans+1,ans-1,ans+10,ans-10]),h:`Dãy tăng dần, mỗi số hơn số trước 1. Số cần tìm là ${ans}.`}},
+ max(){const a=ri(11,99);let b=ri(11,99),c=ri(11,99);while(b===a)b=ri(11,99);while(c===a||c===b)c=ri(11,99);const big=Math.random()<.5,l=[a,b,c],ans=big?Math.max(...l):Math.min(...l);return {q:`Trong ba số ${a}, ${b}, ${c}, số nào ${big?'lớn':'bé'} nhất?`,v:'',a:ans,o:shuffle(l),h:`So hàng chục trước, nếu bằng nhau thì so hàng đơn vị. Số ${big?'lớn':'bé'} nhất là ${ans}.`}},
+ wadd(){const [x,y]=nm2(),[it,e]=rand(THING),t=ri(1,6),u=ri(0,5),a=t*10+u,c=ri(1,9-u),n=a+c;return {q:`${x[0].toUpperCase()+x.slice(1)} có ${a} ${it}. ${y[0].toUpperCase()+y.slice(1)} cho thêm ${c} ${it}. Hỏi ${x} có tất cả bao nhiêu ${it}?`,show:`${a} + ${c} = ?`,v:dots(a,e),a:n,o:NUM(n),h:`Cho thêm là gộp lại, làm phép cộng: ${a} + ${c} = ${n}.`,hv:B2(a,c)}},
+ wsub(){const [x,y]=nm2(),[it,e]=rand(THING),t=ri(2,8),u=ri(2,9),a=t*10+u,c=ri(1,u),n=a-c;return {q:`${x[0].toUpperCase()+x.slice(1)} có ${a} ${it}, đã cho ${y} ${c} ${it}. Hỏi ${x} còn lại bao nhiêu ${it}?`,show:`${a} − ${c} = ?`,v:dots(a,e),a:n,o:NUM(n),h:`Cho đi là bớt đi, làm phép trừ: ${a} − ${c} = ${n}.`,hv:B(a)}},
+ wadd2(){const [x,y]=nm2(),[it,e]=rand(THING),a=ri(1,4)*10+ri(1,4),b=ri(1,4)*10+ri(1,5),n=a+b;return {q:`${x[0].toUpperCase()+x.slice(1)} có ${a} ${it}, ${y} có ${b} ${it}. Hỏi cả hai có tất cả bao nhiêu ${it}?`,show:`${a} + ${b} = ?`,v:'',a:n,o:NUM(n),h:`Hỏi tất cả là gộp lại: ${a} + ${b} = ${n}.`,hv:B2(a,b)}},
+ wsub2(){const [x,y]=nm2(),[it,e]=rand(THING),b=ri(1,4)*10+ri(1,4),a=b+ri(1,4)*10+ri(1,5),n=a-b;return {q:`${x[0].toUpperCase()+x.slice(1)} có ${a} ${it}, ${y} có ${b} ${it}. ${x[0].toUpperCase()+x.slice(1)} nhiều hơn ${y} bao nhiêu ${it}?`,show:`${a} − ${b} = ?`,v:'',a:n,o:NUM(n),h:`Nhiều hơn bao nhiêu là làm phép trừ: ${a} − ${b} = ${n}.`,hv:B(a)}},
+ len2(){const a=ri(5,12),b=ri(2,a-1);const n=a-b;return {q:`Bút chì dài ${a} cm, cục tẩy dài ${b} cm. Bút chì dài hơn cục tẩy mấy xăng-ti-mét?`,show:`${a} − ${b} = ?`,v:BARS([[a,'#ff6459','Bút'],[b,'#5b8def','Tẩy']]),a:n,o:wrongs(n,[n+1,n-1,n+2,a+b]),h:`Dài hơn bao nhiêu là làm phép trừ: ${a} − ${b} = ${n} cm.`}},
+ half(){const h=ri(1,12),k=Math.random()<.5;return {q:k?`Kim ngắn chỉ số ${h}, kim dài chỉ số 12. Là mấy giờ?`:`${h} giờ thì kim dài chỉ số mấy?`,v:CLOCK(h),a:k?`${h} giờ`:'12',o:k?shuffle([`${h} giờ`,`${h%12+1} giờ`,`${(h+5)%12+1} giờ`]):['12','6','3'],h:'Giờ đúng thì kim dài luôn chỉ số 12, kim ngắn chỉ số giờ.'}},
+ bond(){const n=rand([10,10,10,9,8,7]),a=ri(1,n-1),b=n-a;return {q:`${a} + ? = ${n}`,show:`${a} + ? = ${n}`,v:SV(400,60,Array.from({length:n},(_,i)=>`<circle cx="${20+i*36}" cy="30" r="14" fill="${i<a?'#5b8def':'#ff9a3c'}"/>`).join('')),a:b,o:wrongs(b,[b+1,b-1,b+2]),h:`${a} cộng ${b} bằng ${n}. Nghĩ: ${n} bớt ${a} còn ${b}.`}}
+});
 const pick1=(...k)=>()=>G[rand(k)]();
 // mỗi bài: [tên, [[hình, lời giảng bản chất]...], bộ ra đề, câu bố mẹ hỏi]
 const M2={
-21:['Số có hai chữ số',[[B(10),'Gom đủ 10 ô lẻ, mình buộc thành 1 thanh. Một thanh gọi là 1 chục.'],[B(34),'Có 3 thanh chục và 4 ô lẻ. Viết 3 trước, 4 sau: số 34. Chữ số bên trái đếm chục, bên phải đếm đơn vị.'],[B2(25,52),'25 và 52 cùng dùng số 2 và số 5, nhưng khác nhau. Chỗ đứng của chữ số quyết định nó đáng bao nhiêu.']],G.num,'Số 47 có mấy chục, mấy đơn vị?'],
-22:['So sánh số có hai chữ số',[[B2(41,29),'So sánh hàng chục trước. 41 có 4 chục, 29 có 2 chục. Vậy 41 lớn hơn 29, dù 9 lớn hơn 1.'],[B2(36,38),'Nếu hàng chục bằng nhau thì mới so hàng đơn vị. 6 bé hơn 8, nên 36 bé hơn 38.'],[BARS([[8,'#5b8def','Lớn'],[3,'#ff9a3c','Bé']]),'Dấu lớn, bé luôn há miệng về phía số lớn hơn: 41 > 29, 36 < 38.']],G.cmp,'Vì sao 41 lớn hơn 29?'],
-23:['Bảng các số từ 1 đến 100',[[TILE(1),'Mỗi hàng có 10 số. Đi sang phải một ô là thêm 1.'],[TILE(31),'Đi xuống một hàng là thêm đúng 10: chữ số đơn vị giữ nguyên, hàng chục tăng 1.']],G.table,'Số liền sau 49 là số nào?'],
-24:['Luyện tập chung: các số đến 100',[[B(68),'Mình ôn lại: 68 gồm 6 chục và 8 đơn vị.']],pick1('num','cmp','table'),'Con đếm từ 60 đến 70.'],
-25:['Dài hơn, ngắn hơn',[[BARS([[12,'#ff6459','Đỏ'],[7,'#5b8def','Xanh']]),'Muốn so độ dài, phải đặt một đầu bằng nhau. Bút đỏ thò ra xa hơn nên dài hơn.'],[BARS([[5,'#7bc96f','A'],[5,'#ffcb47','B']]),'Một đầu bằng nhau, đầu kia cũng bằng nhau thì hai vật dài bằng nhau.']],G.longer,'Con tìm một vật dài hơn cái thìa.'],
-26:['Đơn vị đo độ dài: xăng-ti-mét',[[RULER(1),'Mỗi khoảng giữa hai vạch số trên thước dài 1 xăng-ti-mét, viết là cm. Ai đo cũng ra như nhau, khác với gang tay.'],[RULER(6),'Đặt đầu vật đúng vạch 0. Đầu kia ở vạch 6, vậy vật dài 6 cm.'],[RULER(4,2),'Cẩn thận: vật bắt đầu ở vạch 2, kết thúc ở vạch 6 thì chỉ dài 4 cm. Mình đếm số khoảng, không đọc vạch cuối.']],G.cm,'Khi đo, con đặt đầu vật vào vạch số mấy?'],
-27:['Thực hành ước lượng và đo',[[BARS([[5,'#5b8def','5 cm'],[9,'#ff6459','Đỏ']]),'Ước lượng là đoán trước khi đo: so với một đoạn mình đã biết. Đoán xong thì đo lại bằng thước để kiểm tra.']],pick1('est','cm'),'Con đoán rồi đo chiều dài cục tẩy.'],
-28:['Luyện tập chung: độ dài',[[RULER(8),'Mình ôn lại: đặt vật ở vạch 0 và đọc số ở đầu kia.']],pick1('longer','cm','est'),'Con đo một chiếc bút bằng thước.'],
-29:['Cộng số có hai chữ số với số có một chữ số',[[B2(23,4),'23 là 2 chục và 3 đơn vị. Thêm 4 đơn vị thì chỉ ô lẻ tăng lên.'],[TV_(23,4,'+'),'Đặt đơn vị thẳng với đơn vị. 3 cộng 4 bằng 7, viết 7. Hạ 2 chục xuống. Được 27.'],[B(27),'Gộp lại: 2 chục và 7 đơn vị, là 27. Không được cộng 4 vào hàng chục.']],G.add1,'Vì sao 4 phải viết thẳng dưới số 3?'],
-30:['Cộng số có hai chữ số với số có hai chữ số',[[B2(32,25),'Gộp thanh với thanh, ô lẻ với ô lẻ.'],[TV_(32,25,'+'),'Cộng hàng đơn vị trước: 2 cộng 5 bằng 7. Rồi hàng chục: 3 cộng 2 bằng 5. Được 57.']],G.add2,'Con tính 41 cộng 15 và nói cách làm.'],
-31:['Trừ số có hai chữ số cho số có một chữ số',[[B(38),'38 gồm 3 chục, 8 đơn vị. Bớt 5 thì lấy bớt ô lẻ, thanh chục còn nguyên.'],[TV_(38,5,'−'),'8 trừ 5 bằng 3, hạ 3 chục. Được 33.']],G.sub1,'Có 38 viên bi, cho đi 5 viên thì còn mấy?'],
-32:['Trừ số có hai chữ số cho số có hai chữ số',[[B(57),'57 trừ 23: bớt 2 thanh chục và 3 ô lẻ.'],[TV_(57,23,'−'),'Đơn vị: 7 trừ 3 bằng 4. Chục: 5 trừ 2 bằng 3. Được 34.'],[B(34),'Còn lại 3 chục 4 đơn vị. Thử lại: 34 cộng 23 bằng 57.']],G.sub2,'Làm sao con biết phép trừ của mình đúng?'],
-33:['Luyện tập chung: cộng, trừ',[[B2(45,13),'Nhớ: đơn vị tính với đơn vị, chục tính với chục. Cộng là gộp, trừ là bớt.']],pick1('add1','add2','sub1','sub2'),'Con tự đặt một bài toán cộng.'],
-34:['Xem giờ đúng trên đồng hồ',[[CLOCK(3),'Kim ngắn chỉ giờ, kim dài chỉ phút. Kim dài chỉ số 12, kim ngắn chỉ số 3: là 3 giờ.'],[CLOCK(8),'Đây là 8 giờ. Muốn biết giờ đúng, nhìn kim dài ở 12 trước, rồi đọc số kim ngắn.']],G.hour,'Bây giờ kim ngắn đang ở gần số mấy?'],
+21:['Số có hai chữ số',[[B(10),'Gom đủ 10 ô lẻ, mình buộc thành 1 thanh. Một thanh gọi là 1 chục.'],[B(34),'Có 3 thanh chục và 4 ô lẻ. Viết 3 trước, 4 sau: số 34. Chữ số bên trái đếm chục, bên phải đếm đơn vị.'],[B2(25,52),'25 và 52 cùng dùng số 2 và số 5, nhưng khác nhau. Chỗ đứng của chữ số quyết định nó đáng bao nhiêu.']],pick1('num','read','write','dec','round'),'Số 47 có mấy chục, mấy đơn vị?'],
+22:['So sánh số có hai chữ số',[[B2(41,29),'So sánh hàng chục trước. 41 có 4 chục, 29 có 2 chục. Vậy 41 lớn hơn 29, dù 9 lớn hơn 1.'],[B2(36,38),'Nếu hàng chục bằng nhau thì mới so hàng đơn vị. 6 bé hơn 8, nên 36 bé hơn 38.'],[BARS([[8,'#5b8def','Lớn'],[3,'#ff9a3c','Bé']]),'Dấu lớn, bé luôn há miệng về phía số lớn hơn: 41 > 29, 36 < 38.']],pick1('cmp','max','cmp','next'),'Vì sao 41 lớn hơn 29?'],
+23:['Bảng các số từ 1 đến 100',[[TILE(1),'Mỗi hàng có 10 số. Đi sang phải một ô là thêm 1.'],[TILE(31),'Đi xuống một hàng là thêm đúng 10: chữ số đơn vị giữ nguyên, hàng chục tăng 1.']],pick1('table','next','seq','table'),'Số liền sau 49 là số nào?'],
+24:['Luyện tập chung',[[B(68),'Mình ôn lại: 68 gồm 6 chục và 8 đơn vị.']],pick1('num','read','write','dec','cmp','seq','next','max','round'),'Con đếm từ 60 đến 70.'],
+25:['Dài hơn, ngắn hơn',[[BARS([[12,'#ff6459','Đỏ'],[7,'#5b8def','Xanh']]),'Muốn so độ dài, phải đặt một đầu bằng nhau. Bút đỏ thò ra xa hơn nên dài hơn.'],[BARS([[5,'#7bc96f','A'],[5,'#ffcb47','B']]),'Một đầu bằng nhau, đầu kia cũng bằng nhau thì hai vật dài bằng nhau.']],pick1('longer','longer','len2'),'Con tìm một vật dài hơn cái thìa.'],
+26:['Đơn vị đo độ dài',[[RULER(1),'Mỗi khoảng giữa hai vạch số trên thước dài 1 xăng-ti-mét, viết là cm. Ai đo cũng ra như nhau, khác với gang tay.'],[RULER(6),'Đặt đầu vật đúng vạch 0. Đầu kia ở vạch 6, vậy vật dài 6 cm.'],[RULER(4,2),'Cẩn thận: vật bắt đầu ở vạch 2, kết thúc ở vạch 6 thì chỉ dài 4 cm. Mình đếm số khoảng, không đọc vạch cuối.']],G.cm,'Khi đo, con đặt đầu vật vào vạch số mấy?'],
+27:['Thực hành ước lượng và đo độ dài',[[BARS([[5,'#5b8def','5 cm'],[9,'#ff6459','Đỏ']]),'Ước lượng là đoán trước khi đo: so với một đoạn mình đã biết. Đoán xong thì đo lại bằng thước để kiểm tra.']],pick1('est','cm'),'Con đoán rồi đo chiều dài cục tẩy.'],
+28:['Luyện tập chung',[[RULER(8),'Mình ôn lại: đặt vật ở vạch 0 và đọc số ở đầu kia.']],pick1('longer','cm','est','len2'),'Con đo một chiếc bút bằng thước.'],
+29:['Phép cộng số có hai chữ số với số có một chữ số',[[B2(23,4),'23 là 2 chục và 3 đơn vị. Thêm 4 đơn vị thì chỉ ô lẻ tăng lên.'],[TV_(23,4,'+'),'Đặt đơn vị thẳng với đơn vị. 3 cộng 4 bằng 7, viết 7. Hạ 2 chục xuống. Được 27.'],[B(27),'Gộp lại: 2 chục và 7 đơn vị, là 27. Không được cộng 4 vào hàng chục.']],pick1('add1','add1','wadd'),'Vì sao 4 phải viết thẳng dưới số 3?'],
+30:['Phép cộng số có hai chữ số với số có hai chữ số',[[B2(32,25),'Gộp thanh với thanh, ô lẻ với ô lẻ.'],[TV_(32,25,'+'),'Cộng hàng đơn vị trước: 2 cộng 5 bằng 7. Rồi hàng chục: 3 cộng 2 bằng 5. Được 57.']],pick1('add2','add2','wadd2'),'Con tính 41 cộng 15 và nói cách làm.'],
+31:['Phép trừ số có hai chữ số cho số có một chữ số',[[B(38),'38 gồm 3 chục, 8 đơn vị. Bớt 5 thì lấy bớt ô lẻ, thanh chục còn nguyên.'],[TV_(38,5,'−'),'8 trừ 5 bằng 3, hạ 3 chục. Được 33.']],pick1('sub1','sub1','wsub'),'Có 38 viên bi, cho đi 5 viên thì còn mấy?'],
+32:['Phép trừ số có hai chữ số cho số có hai chữ số',[[B(57),'57 trừ 23: bớt 2 thanh chục và 3 ô lẻ.'],[TV_(57,23,'−'),'Đơn vị: 7 trừ 3 bằng 4. Chục: 5 trừ 2 bằng 3. Được 34.'],[B(34),'Còn lại 3 chục 4 đơn vị. Thử lại: 34 cộng 23 bằng 57.']],pick1('sub2','sub2','wsub2'),'Làm sao con biết phép trừ của mình đúng?'],
+33:['Luyện tập chung',[[B2(45,13),'Nhớ: đơn vị tính với đơn vị, chục tính với chục. Cộng là gộp, trừ là bớt.']],pick1('add1','add2','sub1','sub2','wadd','wsub','wadd2','wsub2'),'Con tự đặt một bài toán cộng.'],
+34:['Xem giờ đúng trên đồng hồ',[[CLOCK(3),'Kim ngắn chỉ giờ, kim dài chỉ phút. Kim dài chỉ số 12, kim ngắn chỉ số 3: là 3 giờ.'],[CLOCK(8),'Đây là 8 giờ. Muốn biết giờ đúng, nhìn kim dài ở 12 trước, rồi đọc số kim ngắn.']],pick1('hour','half'),'Bây giờ kim ngắn đang ở gần số mấy?'],
 35:['Các ngày trong tuần',[[WEEK(0),'Một tuần có 7 ngày, đi theo vòng: Thứ Hai đến Chủ nhật rồi lại Thứ Hai.'],[WEEK(3),'Nếu hôm nay là Thứ Năm, hôm qua là Thứ Tư, ngày mai là Thứ Sáu.']],G.week,'Hôm nay thứ mấy? Ngày mai thứ mấy?'],
 36:['Thực hành xem lịch và giờ',[[CAL(1,12),'Tờ lịch xếp ngày theo cột thứ. Tìm ngày, rồi nhìn lên đầu cột để biết thứ.'],[CLOCK(7),'Lịch cho biết ngày. Đồng hồ cho biết giờ.']],pick1('cal','hour'),'Con tìm ngày sinh nhật trên lịch nhà mình.'],
-37:['Luyện tập chung: thời gian',[[WEEK(5),'Mình ôn giờ, thứ và lịch.']],pick1('hour','week','cal'),'Cuối tuần là những ngày nào?'],
-38:['Ôn tập số và phép tính trong phạm vi 10',[[BARS([[3,'#5b8def','3'],[7,'#ff9a3c','7']]),'3 và 7 gộp lại thành 10. Biết cách tách gộp thì cộng trừ rất nhanh.']],G.ten,'10 gồm mấy và mấy?'],
-39:['Ôn tập số và phép tính trong phạm vi 100',[[B(76),'76 gồm 7 chục và 6 đơn vị. Mọi phép tính đều làm theo từng hàng.']],pick1('num','cmp','add2','sub2'),'Con giải thích số 76.'],
+37:['Luyện tập chung',[[WEEK(5),'Mình ôn giờ, thứ và lịch.']],pick1('hour','week','cal','half'),'Cuối tuần là những ngày nào?'],
+38:['Ôn tập các số và phép tính trong phạm vi 10',[[BARS([[3,'#5b8def','3'],[7,'#ff9a3c','7']]),'3 và 7 gộp lại thành 10. Biết cách tách gộp thì cộng trừ rất nhanh.']],pick1('ten','bond','ten'),'10 gồm mấy và mấy?'],
+39:['Ôn tập các số và phép tính trong phạm vi 100',[[B(76),'76 gồm 7 chục và 6 đơn vị. Mọi phép tính đều làm theo từng hàng.']],pick1('num','read','cmp','add2','sub2','wadd','wsub','wadd2','wsub2','dec'),'Con giải thích số 76.'],
 40:['Ôn tập hình học và đo lường',[[SHP('Hình chữ nhật'),'Hình phẳng nằm trên giấy: vuông, tròn, tam giác, chữ nhật.'],[SHP('Khối lập phương'),'Khối thì cầm được: khối lập phương, khối hộp chữ nhật.']],pick1('shape','cm','longer','hour'),'Con tìm trong nhà một vật hình tròn.'],
-41:['Ôn tập chung',[[B(100),'10 thanh chục là 100. Su đã đi từ 1 đến 100 rồi đấy.']],pick1('num','cmp','add2','sub2','cm','hour','shape','week'),'Bài nào con thấy khó nhất?']};
+41:['Ôn tập chung',[[B(100),'10 thanh chục là 100. Su đã đi từ 1 đến 100 rồi đấy.']],pick1('num','read','cmp','add2','sub2','cm','hour','shape','week','wadd','wsub','bond','seq','len2'),'Bài nào con thấy khó nhất?']};
 function visual(v){if(v)$('#play').append(el('div','visbox',v))}
 function bigChoices(q,ok,no){choices(q.o,q.a,ok,no);[...$('#foot').children].forEach(b=>{if(String(b.textContent).length>3)b.style.fontSize='28px'})}
 function m2(n,k,wrong=0){
@@ -886,7 +912,7 @@ function m2(n,k,wrong=0){
   if(i>=3){clear(-1,'hao');logDone(`Toán bài ${n}: ${t.toLowerCase()}`,ask);
     $('#play').append(el('div','hero me',bear.replace('id="friend"','')),el('div','stars','★'.repeat(Math.max(1,3-wrong))),el('div','parent',`<b>Bố mẹ hỏi con:</b> ${ask}`));
     say(wrong?'Su đã làm xong. Chỗ chưa chắc, cô sẽ cho ôn lại.':'Su làm đúng cả ba bài. Cô khen Su!');
-    btn('Làm thêm 3 bài','soft',()=>m2(n,why.length));btn('Bài khác','go',toan);return}
+    btn('Làm thêm 3 bài','soft',()=>m2(n,why.length));btn('Luyện phản xạ 10 câu','soft',()=>mreflex(n));btn('Bài khác','go',toan);return}
   const q=gen();let missed_=false;
   $('#play').append(el('div','label',`Bài ${n}. Thực hành ${i+1} / 3`));if(q.show)$('#play').append(el('div','eq small',q.show));visual(q.v);say(q.q);
   bigChoices(q,()=>{$('#foot').innerHTML='';say(`Đúng rồi! ${q.h}`);btn('Tiếp ▶','go',()=>m2(n,k+1,wrong+(missed_?1:0)))},
@@ -897,6 +923,864 @@ function reviewMath(item){clear(-1);$('#play').className='choice';const q=M2[ite
   bigChoices(q,()=>{moveRev(y=>y.l===item.l,wrong);$('#foot').innerHTML='';say(`Đúng rồi! ${q.h}`);btn('Tiếp ▶','go',review)},
     ()=>{wrong=true;if(q.hv&&!$('.hv'))$('#play').append(el('div','visbox hv',q.hv));say(q.h)});
 }
+
+function mreflex(n,i=0,ok=0){const [t,,gen]=M2[n];
+  if(i>=10){clear(-1,'hao');$('#play').className='choice';$('#play').append(el('div','hero me',bear.replace('id="friend"','')),el('div','stars','★'.repeat(ok>=9?3:ok>=7?2:1)),el('div','parent',`<b>Phản xạ Toán bài ${n}:</b> đúng ${ok} / 10 câu ngay lần đầu.`));
+    logDone(`Toán bài ${n}: luyện phản xạ ${ok}/10`,'Con kể lại câu nào con thấy khó.');say(ok>=9?'Su phản xạ nhanh quá! Cô khen Su.':'Su cố gắng lắm. Mình luyện thêm một lần nữa nhé.');
+    btn('Luyện lại 10 câu','soft',()=>mreflex(n));btn('Bài khác','go',toan);return}
+  clear(-1,'nghi');$('#play').className='choice';const q=gen();let miss=false;
+  $('#play').append(el('div','label',`Bài ${n}. Luyện phản xạ ${i+1} / 10`));if(q.show)$('#play').append(el('div','eq small',q.show));visual(q.v);say(q.q);
+  bigChoices(q,()=>{$('#foot').innerHTML='';say('Đúng rồi!');setTimeout(()=>mreflex(n,i+1,ok+(miss?0:1)),900)},
+    ()=>{if(!miss){miss=true;addRevL(n)}if(q.hv&&!$('.hv'))$('#play').append(el('div','visbox hv',q.hv));say(`Su xem lại nhé. ${q.h}`)});
+}
+// ===== Toán 1, tập một (bài 1–20), theo mục lục sách Kết nối tri thức =====
+const ITM=[['🐥','con gà con'],['🍎','quả táo'],['🚗','chiếc xe'],['🌸','bông hoa'],['⭐','ngôi sao'],['🐟','con cá'],['🍪','cái bánh'],['🎈','quả bóng bay']];
+const ROW=(n,e,mute=0)=>n<=0?SV(400,56,TX(200,38,'(không có gì)',24,'#9a8a80')):SV(400,56,Array.from({length:n},(_,i)=>`<text x="${8+i*38}" y="42" font-size="32"${i>=n-mute?' opacity=".25"':''}>${e}</text>`).join(''));
+const ROW2=(a,ea,b,eb)=>SV(400,116,`<g>${Array.from({length:a},(_,i)=>`<text x="${8+i*38}" y="42" font-size="32">${ea}</text>`).join('')}${Array.from({length:b},(_,i)=>`<text x="${8+i*38}" y="102" font-size="32">${eb}</text>`).join('')}</g>`);
+const PAIR=(a,ea,b,eb)=>{let s='';const m=Math.max(a,b);for(let i=0;i<m;i++){const x=8+i*38;if(i<a)s+=`<text x="${x}" y="40" font-size="32">${ea}</text>`;if(i<b)s+=`<text x="${x}" y="104" font-size="32">${eb}</text>`;if(i<a&&i<b)s+=`<path d="M${x+16} 48V70" stroke="#2f9e6a" stroke-width="3"/>`}return SV(400,116,s)};
+const TWOC=(a,b)=>SV(400,60,Array.from({length:a+b},(_,i)=>`<circle cx="${22+i*36}" cy="30" r="14" fill="${i<a?'#5b8def':'#ff9a3c'}"/>`).join(''));
+const NUMS=(from,to)=>SV(400,70,Array.from({length:to-from+1},(_,i)=>RC(6+i*(388/(to-from+1)),10,388/(to-from+1)-8,50,'#fff3c4',8,'#d9a520')+TX(6+i*(388/(to-from+1))+(388/(to-from+1)-8)/2,46,from+i,28)).join(''));
+const MS=(nm,x)=>nm==='Hình vuông'?`<rect x="${x}" y="8" width="40" height="40" fill="#5b8def"/>`:nm==='Hình tròn'?`<circle cx="${x+21}" cy="28" r="21" fill="#ff8fa3"/>`:nm==='Hình tam giác'?`<path d="M${x+22} 6L${x+44} 50H${x}z" fill="#ffcb47"/>`:`<rect x="${x}" y="14" width="48" height="28" fill="#7bc96f"/>`;
+const SHN=['Hình vuông','Hình tròn','Hình tam giác','Hình chữ nhật'];
+const MINIROW=l=>SV(420,60,l.map((n,i)=>MS(n,6+i*58)).join(''));
+Object.assign(G,{
+ count(lo,hi){return ()=>{const n=ri(lo,hi),[e,nm]=rand(ITM);return {q:n?`Có mấy ${nm}? Con đếm từng cái một.`:`Trong hình có mấy ${nm}?`,v:ROW(n,e),a:n,o:wrongs(n,[n+1,n-1,n+2,n-2,n+3]),h:n?`Đếm lần lượt: 1, 2, ... đến ${n}. Có ${n} ${nm}. Số cuối cùng đếm được là số lượng.`:'Không có cái nào thì là số 0.'}}},
+ more(){const a=ri(1,8);let b=ri(1,8);if(Math.random()<.2)b=a;const [[ea,na],[eb,nb]]=shuffle(ITM).slice(0,2);const t=Math.random()<.5;const ans=a===b?'Bằng nhau':(a>b)===t?'Hàng trên':'Hàng dưới';return {q:t?`Hàng nào nhiều hơn?`:`Hàng nào ít hơn?`,v:PAIR(a,ea,b,eb),a:ans,o:['Hàng trên','Hàng dưới','Bằng nhau'],h:'Nối từng cặp một. Hàng nào còn thừa ra là hàng nhiều hơn, hàng kia ít hơn. Không thừa là bằng nhau.'}},
+ cmp10(){let a=ri(0,10),b=Math.random()<.15?a:ri(0,10);const ans=a>b?'>':a<b?'<':'=';return {q:`So sánh ${a} và ${b}. Con chọn dấu nào?`,show:`${a} ◯ ${b}`,v:ROW2(a,'🔵',b,'🟠'),a:ans,o:['>','<','='],h:a===b?`${a} và ${b} bằng nhau nên dùng dấu =.`:`${Math.max(a,b)} lớn hơn ${Math.min(a,b)}. Dấu há miệng về phía số lớn: ${a} ${ans} ${b}.`}},
+ seq10(){const s=ri(0,6),k=ri(0,3),ans=s+k;const arr=[0,1,2,3].map(i=>i===k?'?':s+i);return {q:'Tìm số còn thiếu.',show:arr.join('  '),v:'',a:ans,o:wrongs(ans,[ans+1,ans-1,ans+2,ans-2]),h:`Đếm lên: mỗi số hơn số đứng trước 1. Số cần tìm là ${ans}.`}},
+ max10(){const l=shuffle([0,1,2,3,4,5,6,7,8,9,10]).slice(0,3),big=Math.random()<.5,ans=big?Math.max(...l):Math.min(...l);return {q:`Trong ba số ${l.join(', ')}, số nào ${big?'lớn':'bé'} nhất?`,v:'',a:ans,o:l,h:`Số đứng càng xa số 0 trên dãy số thì càng lớn. Số ${big?'lớn':'bé'} nhất là ${ans}.`}},
+ decomp(){const n=ri(2,10),a=ri(1,n-1),b=n-a;return {q:`${n} gồm ${a} và mấy?`,show:`${n} = ${a} + ?`,v:TWOC(a,b),a:b,o:wrongs(b,[b+1,b-1,b+2]),h:`${n} tách thành ${a} và ${b}. Đếm hạt xanh ${a}, hạt cam ${b}.`}},
+ shape2d(){const names=shuffle(SHN),ans=names[0];return {q:'Đây là hình gì?',v:SHP(ans),a:ans,o:names.slice(0,3),h:'Hình vuông có 4 cạnh bằng nhau. Hình chữ nhật có 4 cạnh, dài ngắn khác nhau. Hình tam giác có 3 cạnh. Hình tròn không có cạnh.'}},
+ shpobj(){const L=[['Mặt đồng hồ treo tường','Hình tròn'],['Mặt bàn học','Hình chữ nhật'],['Khăn quàng đỏ','Hình tam giác'],['Ô cửa sổ vuông','Hình vuông'],['Cái đĩa','Hình tròn'],['Quyển sách','Hình chữ nhật'],['Viên gạch lát nền','Hình vuông'],['Biển báo nguy hiểm','Hình tam giác'],['Mặt trống','Hình tròn'],['Tờ giấy kiểm tra','Hình chữ nhật']];const [t,ans]=rand(L);return {q:`${t} có dạng hình gì?`,v:'',a:ans,o:shuffle(SHN.filter(x=>x!==ans)).slice(0,2).concat(ans),h:`${t} giống ${ans.toLowerCase()}.`,hv:SHP(ans)}},
+ shpcount(){const t=rand(SHN),n=ri(1,5);const list=shuffle([...Array(n).fill(t),...Array.from({length:ri(2,4)},()=>rand(SHN.filter(x=>x!==t)))]);return {q:`Có mấy ${t.toLowerCase()}?`,v:MINIROW(list),a:n,o:wrongs(n,[n+1,n-1,n+2]),h:`Chỉ đếm ${t.toLowerCase()}, bỏ qua các hình khác. Có ${n} hình.`}},
+ shape3d(){const names=shuffle(['Khối lập phương','Khối hộp chữ nhật']),ans=names[0];return {q:'Đây là khối gì?',v:SHP(ans),a:ans,o:names,h:'Khối lập phương có các mặt đều là hình vuông, như viên xúc xắc. Khối hộp chữ nhật như cái hộp sữa, hộp bánh.'}},
+ shp3obj(){const L=[['Viên xúc xắc','Khối lập phương'],['Hộp sữa','Khối hộp chữ nhật'],['Khối rubik','Khối lập phương'],['Hộp bánh','Khối hộp chữ nhật'],['Hộp bút','Khối hộp chữ nhật'],['Hộp quà hình vuông','Khối lập phương']];const [t,ans]=rand(L);return {q:`${t} giống khối nào?`,v:'',a:ans,o:['Khối lập phương','Khối hộp chữ nhật'],h:`${t} giống ${ans.toLowerCase()}.`,hv:SHP(ans)}},
+ posh(){const [a,b,c]=shuffle(ITM).slice(0,3);const w=rand(['trái','giữa','phải']);const ans=w==='trái'?a:w==='giữa'?b:c;const v=SV(400,76,[a,b,c].map(([e],i)=>`<text x="${70+i*130}" y="56" font-size="46">${e}</text>`).join(''));return {q:w==='giữa'?'Ở giữa là gì?':`Bên ${w} cùng là gì?`,v,a:ans[1],o:[a[1],b[1],c[1]],h:`Nhìn từ trái sang phải: ${a[1]}, ${b[1]}, ${c[1]}. ${w==='giữa'?'Ở giữa':'Bên '+w+' cùng'} là ${ans[1]}.`}},
+ posv(){const [a,b]=shuffle(ITM).slice(0,2),up=Math.random()<.5;const v=SV(200,150,`<text x="70" y="60" font-size="46">${a[0]}</text><path d="M20 80h160" stroke="#8a5a3a" stroke-width="6"/><text x="70" y="136" font-size="46">${b[0]}</text>`);return {q:`${up?'Phía trên':'Phía dưới'} là gì?`,v,a:(up?a:b)[1],o:[a[1],b[1]],h:`Trên là ${a[1]}, dưới là ${b[1]}.`}},
+ addp(){const a=ri(1,8),b=ri(1,10-a),[e,nm]=rand(ITM);return {q:`Có ${a} ${nm}, thêm ${b} ${nm}. Có tất cả mấy ${nm}?`,show:`${a} + ${b} = ?`,v:ROW(a+b,e),a:a+b,o:wrongs(a+b,[a+b+1,a+b-1,a,a+b+2]),h:`Thêm vào là gộp lại: ${a} + ${b} = ${a+b}.`}},
+ subp(){const a=ri(3,10),b=ri(1,a-1),[e,nm]=rand(ITM);return {q:`Có ${a} ${nm}, bớt đi ${b} ${nm}. Còn lại mấy ${nm}?`,show:`${a} − ${b} = ?`,v:ROW(a,e,b),a:a-b,o:wrongs(a-b,[a-b+1,a-b-1,a,a-b+2]),h:`Bớt đi là lấy ra: ${a} − ${b} = ${a-b}. Các hình mờ là phần bị bớt.`}},
+ zero(){const n=ri(1,9),k=ri(0,3),q=[[`${n} + 0 = ?`,n,'Cộng với 0 thì giữ nguyên.'],[`0 + ${n} = ?`,n,'0 cộng một số thì bằng chính số đó.'],[`${n} − 0 = ?`,n,'Trừ đi 0 thì giữ nguyên.'],[`${n} − ${n} = ?`,0,'Bớt hết thì còn 0.']][k];return {q:q[0],show:q[0],v:'',a:q[1],o:wrongs(q[1],[q[1]+1,q[1]+2,q[1]-1,n]),h:q[2]}},
+ miss(){const n=ri(4,10),a=ri(1,n-1),b=n-a,l=Math.random()<.5;return {q:l?`${a} + ? = ${n}`:`? + ${a} = ${n}`,show:l?`${a} + ? = ${n}`:`? + ${a} = ${n}`,v:TWOC(a,b),a:b,o:wrongs(b,[b+1,b-1,b+2,a]),h:`${n} bớt ${a} còn ${b}. Vậy số cần tìm là ${b}.`}},
+ fact(){const n=ri(4,10),a=ri(1,n-1),b=n-a,k=ri(0,2);const L=[[`${a} + ${b} = ${n}. Vậy ${b} + ${a} = ?`,n,'Đổi chỗ hai số, kết quả cộng vẫn như vậy.'],[`${a} + ${b} = ${n}. Vậy ${n} − ${a} = ?`,b,'Biết phép cộng thì suy ra phép trừ: lấy tổng bớt một số hạng.'],[`${a} + ${b} = ${n}. Vậy ${n} − ${b} = ?`,a,'Lấy tổng bớt số hạng kia, được số hạng còn lại.']][k];return {q:L[0],show:L[0].split('.')[1].trim(),v:TWOC(a,b),a:L[1],o:wrongs(L[1],[L[1]+1,L[1]-1,n,L[1]+2]),h:L[2]}},
+ w10(){const [x,y]=nm2(),[e,nm]=rand(ITM),add=Math.random()<.5;const X=x[0].toUpperCase()+x.slice(1);if(add){const a=ri(2,6),b=ri(1,10-a);return {q:`${X} có ${a} ${nm}. ${y[0].toUpperCase()+y.slice(1)} cho thêm ${b} ${nm}. Hỏi ${x} có tất cả mấy ${nm}?`,show:`${a} + ${b} = ?`,v:ROW(a+b,e),a:a+b,o:wrongs(a+b,[a+b+1,a+b-1,a,a+b+2]),h:`Cho thêm là gộp lại: ${a} + ${b} = ${a+b}.`}}const a=ri(4,10),b=ri(1,a-1);return {q:`${X} có ${a} ${nm}, đã cho ${y} ${b} ${nm}. Hỏi ${x} còn mấy ${nm}?`,show:`${a} − ${b} = ?`,v:ROW(a,e,b),a:a-b,o:wrongs(a-b,[a-b+1,a-b-1,a,a-b+2]),h:`Cho đi là bớt đi: ${a} − ${b} = ${a-b}.`}},
+ cmpop(){const a=ri(1,5),b=ri(1,5),c=ri(2,9);const l=a+b,ans=l>c?'>':l<c?'<':'=';return {q:`Tính rồi so sánh: ${a} + ${b} ◯ ${c}`,show:`${a} + ${b} ◯ ${c}`,v:'',a:ans,o:['>','<','='],h:`${a} + ${b} = ${l}. So ${l} với ${c}: ${l} ${ans} ${c}.`}}
+});
+G.count05=G.count(0,5);G.count610=G.count(6,10);G.count10=G.count(0,10);
+Object.assign(M2,{
+1:['Các số 0, 1, 2, 3, 4, 5',[[ROW(1,'🐥'),'Có một con gà con. Số lượng một viết là số 1.'],[ROW(3,'🍎'),'Đếm từng quả: 1, 2, 3. Có ba quả táo, viết số 3. Số cuối cùng đếm được cho biết có bao nhiêu.'],[ROW(5,'⭐'),'Có năm ngôi sao: số 5. Mỗi lần thêm một thì số lớn lên 1.'],[ROW(0,'🍎'),'Cái rổ không có quả táo nào. Không có gì thì gọi là số 0. Số 0 bé nhất.']],G.count(0,5),'Con đếm đồ vật trong nhà từ 1 đến 5.'],
+2:['Các số 6, 7, 8, 9, 10',[[ROW(6,'🐟'),'Một bàn tay có 5 ngón, thêm 1 ngón nữa là 6.'],[ROW(8,'🎈'),'Đếm 1, 2, 3 ... đến 8. Có tám quả bóng bay, viết số 8.'],[ROW(10,'🍪'),'Hai bàn tay có 10 ngón. Mười viết là 10, gồm chữ số 1 và chữ số 0.'],[NUMS(6,10),'Năm số nối nhau 6, 7, 8, 9, 10. Số sau hơn số trước đúng 1.']],G.count(6,10),'Con đếm 10 ngón tay của con.'],
+3:['Nhiều hơn, ít hơn, bằng nhau',[[PAIR(3,'🐸',3,'🍃'),'Nối mỗi con ếch với một chiếc lá. Vừa đủ, không thừa: số ếch bằng số lá.'],[PAIR(4,'🐰',2,'🥕'),'Nối từng cặp. Còn thừa 2 con thỏ. Số thỏ nhiều hơn số cà rốt, số cà rốt ít hơn số thỏ.']],G.more,'Con thấy trong nhà thứ gì nhiều hơn, thứ gì ít hơn?'],
+4:['So sánh số',[[ROW2(4,'🔵',3,'🟠'),'4 hạt xanh, 3 hạt cam. Bốn lớn hơn ba, viết 4 > 3. Ba bé hơn bốn, viết 3 < 4.'],[ROW2(3,'🔵',3,'🟠'),'Hai hàng bằng nhau thì hai số bằng nhau, viết dấu =: 3 = 3.'],[NUMS(0,10),'Trên dãy số, số đứng bên phải thì lớn hơn. Số 0 đứng đầu nên là số bé nhất.']],G.cmp10,'Con so sánh số tuổi của con và của em Kem.'],
+5:['Mấy và mấy',[[TWOC(2,3),'5 hạt chia làm 2 hạt xanh và 3 hạt cam. Vậy 5 gồm 2 và 3. Gộp lại 2 và 3 được 5.'],[TWOC(4,2),'6 gồm 4 và 2. Một số có thể tách thành hai phần nhiều cách khác nhau.'],[TWOC(1,9),'10 gồm 1 và 9, cũng gồm 5 và 5. Con tách số cho giỏi thì cộng trừ sẽ nhanh.']],G.decomp,'10 gồm mấy và mấy? Nói được mấy cách?'],
+6:['Luyện tập chung',[[NUMS(0,10),'Mình ôn lại các số từ 0 đến 10, đếm, so sánh và tách số.']],pick1('count05','cmp10','seq10','decomp','max10','more'),'Con đếm từ 0 đến 10 và đếm ngược từ 10 về 0.'],
+7:['Hình vuông, hình tròn, hình tam giác, hình chữ nhật',[[SHP('Hình vuông'),'Hình vuông có 4 cạnh bằng nhau. Viên gạch lát nền thường là hình vuông.'],[SHP('Hình tròn'),'Hình tròn tròn đều, không có cạnh và không có góc nhọn. Mặt đồng hồ, cái đĩa là hình tròn.'],[SHP('Hình tam giác'),'Hình tam giác có 3 cạnh. Khăn quàng đỏ của các bạn lớp lớn có dạng hình tam giác.'],[SHP('Hình chữ nhật'),'Hình chữ nhật có 4 cạnh, hai cạnh dài và hai cạnh ngắn. Quyển sách, mặt bàn là hình chữ nhật.']],pick1('shape2d','shpobj','shpcount'),'Con tìm trong nhà vật hình tròn, hình chữ nhật.'],
+8:['Thực hành lắp ghép, xếp hình',[[MINIROW(['Hình tam giác','Hình tam giác','Hình vuông']),'Có thể ghép hai hình tam giác thành hình vuông hoặc hình to hơn. Con thử xếp bằng mảnh giấy cắt sẵn.'],[MINIROW(['Hình vuông','Hình vuông','Hình chữ nhật']),'Ghép hai hình vuông cạnh nhau được hình chữ nhật. Các hình nhỏ ghép lại thành hình mới, như ngôi nhà, con thuyền.']],pick1('shpcount','shape2d','shpobj'),'Con xếp một ngôi nhà bằng các hình đã học.'],
+9:['Luyện tập chung',[[MINIROW(['Hình vuông','Hình tròn','Hình tam giác','Hình chữ nhật']),'Mình ôn bốn hình phẳng: vuông, tròn, tam giác, chữ nhật.']],pick1('shape2d','shpobj','shpcount'),'Con tìm hình tam giác quanh nhà.'],
+10:['Phép cộng trong phạm vi 10',[[ROW2(2,'🍎',1,'🍎'),'Có 2 quả táo, thêm 1 quả. Gộp lại thành 3 quả. Viết 2 + 1 = 3. Dấu cộng + nghĩa là gộp lại.'],[TWOC(3,4),'3 hạt xanh và 4 hạt cam. Đếm tất cả: 7. Vậy 3 + 4 = 7.'],[ROW(6,'🎈'),'Cộng với 0: 6 + 0 = 6. Thêm 0 thì không thay đổi. Cộng hai số đổi chỗ vẫn cùng kết quả: 3 + 4 = 4 + 3.']],pick1('addp','addp','zero','w10','miss'),'Con kể một chuyện thêm vào: có 4, thêm 3 thì thành mấy.'],
+11:['Phép trừ trong phạm vi 10',[[ROW(5,'🍪',2),'Có 5 cái bánh, Su ăn 2 cái. Bớt đi 2, còn 3 cái. Viết 5 − 2 = 3. Dấu trừ − nghĩa là bớt đi.'],[ROW(8,'🎈',3),'8 quả bóng bay, bay mất 3 quả, còn 5 quả: 8 − 3 = 5.'],[ROW(4,'⭐',4),'Bớt hết thì còn 0: 4 − 4 = 0. Bớt đi 0 thì giữ nguyên: 4 − 0 = 4.']],pick1('subp','subp','zero','w10'),'Có 7 cái kẹo, cho em Kem 2 cái. Còn mấy cái?'],
+12:['Bảng cộng, bảng trừ trong phạm vi 10',[[TWOC(3,4),'Ba số 3, 4, 7 đi cùng nhau: 3 + 4 = 7 và 4 + 3 = 7.'],[TWOC(3,4),'Từ đó có phép trừ: 7 − 3 = 4 và 7 − 4 = 3. Nhớ cả nhóm bốn phép tính thì tính rất nhanh.']],pick1('fact','miss','addp','subp'),'Con đọc thuộc: 2 + 3, 3 + 3, 4 + 3 bằng mấy?'],
+13:['Luyện tập chung',[[TWOC(5,5),'Mình ôn cộng, trừ trong phạm vi 10, tìm số thiếu và so sánh kết quả.']],pick1('addp','subp','fact','miss','w10','cmpop','zero'),'Con tự nghĩ một phép cộng và một phép trừ.'],
+14:['Khối lập phương, khối hộp chữ nhật',[[SHP('Khối lập phương'),'Khối lập phương có 6 mặt đều là hình vuông, giống viên xúc xắc, khối rubik.'],[SHP('Khối hộp chữ nhật'),'Khối hộp chữ nhật có các mặt là hình chữ nhật, giống hộp sữa, hộp bánh, hộp bút.']],pick1('shape3d','shp3obj'),'Con tìm trong nhà vật giống khối hộp chữ nhật.'],
+15:['Vị trí, định hướng trong không gian',[[SV(400,76,`<text x="70" y="56" font-size="46">🐥</text><text x="200" y="56" font-size="46">🌸</text><text x="330" y="56" font-size="46">🍎</text>`),'Nhìn từ trái sang phải: gà con ở bên trái, bông hoa ở giữa, quả táo ở bên phải.'],[SV(200,150,`<text x="70" y="60" font-size="46">⭐</text><path d="M20 80h160" stroke="#8a5a3a" stroke-width="6"/><text x="70" y="136" font-size="46">🐟</text>`),'Ngôi sao ở trên, con cá ở dưới. Còn có trước, sau và giữa: người đứng đầu hàng là đứng trước.']],pick1('posh','posv','posh'),'Con tả vị trí đồ vật trên bàn học của con.'],
+16:['Luyện tập chung',[[SHP('Khối lập phương'),'Mình ôn khối và vị trí: trên, dưới, trái, phải, giữa.']],pick1('shape3d','shp3obj','posh','posv','shape2d'),'Con chỉ vật ở bên trái và bên phải con.'],
+17:['Ôn tập các số trong phạm vi 10',[[NUMS(0,10),'Ôn lại các số từ 0 đến 10: đếm, đọc, viết, so sánh, tách số.']],pick1('count10','cmp10','seq10','max10','decomp','more'),'Con đếm xuôi từ 0 đến 10 và đếm ngược.'],
+18:['Ôn tập phép cộng, phép trừ trong phạm vi 10',[[TWOC(6,3),'Cộng là gộp lại, trừ là bớt đi. Nhớ 6 + 3 = 9 thì biết 9 − 3 = 6.']],pick1('addp','subp','fact','miss','w10','zero','cmpop'),'Con nói một bài toán thêm và một bài toán bớt.'],
+19:['Ôn tập hình học',[[MINIROW(['Hình vuông','Hình tròn','Hình tam giác','Hình chữ nhật']),'Hình phẳng: vuông, tròn, tam giác, chữ nhật. Hình khối: lập phương và hộp chữ nhật.']],pick1('shape2d','shpobj','shpcount','shape3d','shp3obj','posh'),'Con tìm hình vuông và khối lập phương quanh nhà.'],
+20:['Ôn tập chung',[[NUMS(0,10),'Ôn tất cả những gì con đã học ở học kì 1.']],pick1('count10','cmp10','decomp','addp','subp','miss','shape2d','shape3d','posh','w10'),'Bài nào trong học kì 1 con thích nhất?']
+});
+G.count05=G.count(0,5);G.count610=G.count(6,10);G.count10=G.count(0,10);
+// ===== Đạo đức 1 (30 bài, theo mục lục sách Kết nối tri thức) =====
+const QQ=(q,r,w,h)=>[q,[r,...w],r,h];
+const Y=(q,ok,h)=>[q+' Việc làm này nên hay không nên?',['Nên làm','Không nên làm'],ok?'Nên làm':'Không nên làm',h];
+const DD={name:'Đạo đức',icon:'💗',topics:[
+['Chủ đề 1: Tự chăm sóc bản thân',[1,2,3,4]],['Chủ đề 2: Yêu thương gia đình',[5]],['Chủ đề 3: Quan tâm, chăm sóc người thân trong gia đình',[6,7,8,9]],['Chủ đề 4: Thực hiện nội quy trường, lớp',[10,11,12,13,14]],['Chủ đề 5: Sinh hoạt nền nếp',[15,16]],['Chủ đề 6: Tự giác làm việc của mình',[17,18,19]],['Chủ đề 7: Thật thà',[20,21,22,23]],['Chủ đề 8: Phòng, tránh tai nạn, thương tích',[24,25,26,27,28,29,30]]],
+L:{
+1:['Em giữ sạch đôi tay',6,'🧼',['Đôi tay của Su làm rất nhiều việc: cầm bút, chơi đất, cầm đồ ăn. Trên tay có những vi trùng nhỏ xíu mắt không nhìn thấy. Nếu tay bẩn mà cầm đồ ăn, vi trùng vào bụng làm Su đau bụng.','Muốn tay sạch, Su rửa bằng xà phòng và nước sạch: làm ướt tay, xoa xà phòng, chà lòng bàn tay, mu bàn tay, kẽ ngón và móng tay, xả sạch rồi lau khô. Rửa tay trước khi ăn, sau khi đi vệ sinh và sau khi chơi bẩn.'],
+ [QQ('Khi nào Su cần rửa tay?','Trước khi ăn, sau khi đi vệ sinh',['Chỉ khi mẹ nhắc','Chỉ khi tay đã rất bẩn'],'Phải rửa tay trước khi ăn và sau khi đi vệ sinh, dù tay nhìn có vẻ sạch.'),Y('Nam chơi đất xong, đi ăn bánh luôn mà không rửa tay.',false,'Tay dính đất có vi trùng, ăn bánh sẽ làm Nam đau bụng.'),QQ('Rửa tay đúng cách là dùng gì?','Xà phòng và nước sạch',['Chỉ lau vào áo','Chỉ phủi tay'],'Xà phòng và nước sạch mới rửa trôi vi trùng.'),Y('Mai rửa tay bằng xà phòng, chà cả kẽ ngón và móng tay.',true,'Kẽ ngón và móng tay hay có bẩn, rửa kĩ thì tay mới sạch.')],'Con rửa tay vào những lúc nào?','Hôm nay Su rửa tay bằng xà phòng trước mỗi bữa ăn.'],
+2:['Em giữ sạch răng miệng',8,'🦷',['Sau khi ăn, thức ăn còn dính ở răng. Nếu không đánh răng, vi trùng làm răng bị sâu, đau và hơi thở có mùi. Răng sâu thì Su ăn không ngon và không dám cười.','Su đánh răng hai lần mỗi ngày: buổi sáng khi ngủ dậy và buổi tối trước khi đi ngủ. Chải nhẹ nhàng mặt ngoài, mặt trong và mặt nhai, rồi súc miệng sạch. Ăn kẹo bánh ít thôi để răng khoẻ.'],
+ [QQ('Su nên đánh răng mấy lần mỗi ngày?','Ít nhất hai lần: sáng và tối',['Một tuần một lần','Chỉ khi răng đau'],'Sáng khi ngủ dậy và tối trước khi đi ngủ.'),Y('Bin ăn kẹo xong, đi ngủ luôn không đánh răng.',false,'Kẹo còn dính ở răng cả đêm sẽ làm sâu răng.'),QQ('Răng bị sâu thì sẽ thế nào?','Đau răng, ăn không ngon',['Răng khoẻ hơn','Không sao cả'],'Sâu răng gây đau và khó ăn.'),Y('Lan súc miệng sạch sau khi ăn cơm.',true,'Súc miệng giúp lấy thức ăn thừa trong miệng.')],'Con đánh răng lúc nào trong ngày?','Hôm nay Su đánh răng buổi sáng và buổi tối, rồi khoe với bố mẹ.'],
+3:['Em tắm, gội sạch sẽ',10,'🛁',['Cả ngày Su chơi, chạy nhảy, đổ mồ hôi nên người bẩn và có mùi. Nếu không tắm gội, da ngứa, đầu có gàu và dễ bị bệnh ngoài da.','Su tắm gội hằng ngày bằng nước sạch và xà phòng, gội đầu bằng dầu gội dành cho trẻ em. Tắm xong lau khô người, mặc quần áo sạch. Su dùng khăn tắm của riêng mình.'],
+ [QQ('Vì sao cần tắm, gội mỗi ngày?','Để người sạch sẽ, thơm tho, không bị bệnh da',['Để mất thời gian','Chỉ để được mặc đồ mới'],'Tắm gội sạch giúp da khoẻ, không ngứa.'),Y('Thành đổ mồ hôi cả ngày mà tối không tắm.',false,'Mồ hôi và bụi bẩn bám trên da gây ngứa và có mùi.'),QQ('Tắm xong Su nên làm gì?','Lau khô người, mặc quần áo sạch',['Mặc lại áo bẩn','Ra ngoài chơi ngay khi ướt'],'Lau khô và mặc đồ sạch để khỏi bị lạnh.'),Y('Mai dùng khăn tắm riêng của mình.',true,'Dùng khăn riêng giữ vệ sinh và tránh lây bệnh.')],'Con tắm, gội vào lúc nào? Con tự làm được những gì?','Hôm nay Su tự tắm gội sạch sẽ và tự lau khô người.'],
+4:['Em giữ trang phục gọn gàng, sạch sẽ',12,'👕',['Quần áo sạch sẽ, gọn gàng làm Su thoải mái và đáng yêu. Áo nhăn nhúm, dính bẩn, cài sai cúc làm Su xấu đi và dễ bị bạn chê.','Su mặc quần áo vừa người, hợp thời tiết, tự cài cúc, buộc dây giày cẩn thận. Quần áo bẩn Su bỏ vào giỏ để mẹ giặt, quần áo sạch Su gấp gọn cất vào tủ.'],
+ [QQ('Trang phục gọn gàng là thế nào?','Sạch sẽ, cài cúc ngay ngắn',['Bẩn nhưng vừa người','Áo ngược, cúc lệch'],'Gọn gàng là sạch sẽ và mặc ngay ngắn.'),Y('Tuấn cởi áo vứt xuống sân trường để đá bóng.',false,'Áo bị bẩn và dễ mất. Nên gấp gọn cất vào cặp.'),QQ('Quần áo bẩn nên làm gì?','Bỏ vào giỏ đồ cần giặt',['Vứt xuống sàn','Nhét vào cặp sách'],'Để quần áo bẩn đúng chỗ giúp mẹ dễ giặt.'),Y('Su tự cài cúc áo và buộc dây giày trước khi đến lớp.',true,'Tự làm được việc của mình, Su đã lớn rồi.')],'Con chọn quần áo cho ngày mai như thế nào?','Hôm nay Su tự gấp quần áo sạch của mình cất vào tủ.'],
+5:['Gia đình của em',14,'👨‍👩‍👧‍👦',['Gia đình Su có ông bà nội, bố Linh, mẹ Hằng, Su, em Kem và em Thành. Gia đình là nơi mọi người sống cùng nhau, yêu thương và chăm sóc nhau.','Nếu không có gia đình, Su sẽ thiếu người chăm sóc, dạy bảo. Su thể hiện tình yêu thương bằng lời nói dịu dàng, việc làm giúp đỡ và cái ôm. Anh chị lớn nhường nhịn em nhỏ, em nhỏ nghe lời anh chị.'],
+ [QQ('Gia đình là nơi như thế nào?','Mọi người yêu thương, chăm sóc nhau',['Nơi mọi người cãi nhau','Nơi chỉ có người lớn'],'Gia đình là nơi ta được yêu thương, che chở.'),QQ('Việc nào thể hiện tình yêu thương người thân?','Nói lời dịu dàng và giúp đỡ việc nhà',['Hét to với em','Không chào ai'],'Lời nói tử tế và việc làm giúp đỡ thể hiện tình thương.'),Y('Su nhường em Kem chiếc bánh ngon nhất.',true,'Nhường nhịn em nhỏ là thương yêu em.'),Y('Su giành đồ chơi của em Thành rồi đẩy em ngã.',false,'Làm em đau và khóc là không thương em.')],'Con kể tên mọi người trong gia đình mình.','Hôm nay Su nói một lời yêu thương và ôm một người thân.'],
+6:['Lễ phép, vâng lời ông bà, cha mẹ, anh chị',20,'🙏',['Lễ phép là nói năng kính trọng với người lớn: chào hỏi khi gặp và khi đi ra ngoài, mời cơm ông bà trước khi ăn, nói "dạ", "vâng", "ạ", "cảm ơn", "xin lỗi".','Vâng lời là nghe và làm theo lời dặn của ông bà, bố mẹ, anh chị khi điều đó đúng. Su làm theo ngay, không cãi lại, không làm mặt giận.'],
+ [QQ('Trước khi ăn cơm, Su nên làm gì?','Mời ông bà, bố mẹ ăn cơm',['Ăn luôn','Đòi món ngon nhất'],'Mời người lớn trước là lễ phép.'),Y('Mẹ nhờ nhặt rau, Mai vâng ạ rồi làm ngay.',true,'Vâng lời và làm ngay là ngoan.'),Y('Ông bảo nhỏ tiếng ti vi một chút, Nam nói "Không! Phim đang hay!"',false,'Cãi lại ông là thiếu lễ phép. Nên nói: "Dạ" rồi hạ nhỏ tiếng.'),QQ('Bố đi làm về, Su nên nói gì?','Con chào bố ạ, con mời bố uống nước',['Im lặng chơi tiếp','Bố đưa quà đây'],'Chào hỏi, quan tâm bố là lễ phép.')],'Con đã chào ông bà, bố mẹ thế nào hôm nay?','Hôm nay Su mời ông bà, bố mẹ trước khi ăn cơm.'],
+7:['Quan tâm, chăm sóc ông bà',22,'👵',['Ông bà đã nuôi lớn bố mẹ và thương Su rất nhiều. Khi ông bà già yếu, Su cần quan tâm, chăm sóc để ông bà vui khoẻ.','Su có thể đấm lưng, lấy nước, nhặt kính cho ông bà, hỏi thăm sức khoẻ, kể chuyện ở lớp cho ông bà nghe. Ông nội đưa Su đi học mỗi ngày, bà nội ở nhà trông em, Su nhớ cảm ơn ông bà.'],
+ [QQ('Vì sao cần quan tâm, chăm sóc ông bà?','Vì ông bà yêu thương và đã nuôi dạy cả nhà',['Vì ông bà cho tiền','Vì bị bắt buộc'],'Ta biết ơn và hiếu thảo với ông bà.'),Y('Su rót nước mời ông khi ông đi làm về.',true,'Đó là việc làm quan tâm ông.'),Y('Bà gọi lấy hộ chiếc kính, Nam bảo: "Bà tự đi mà lấy."',false,'Nên giúp bà vì bà đã già, đi lại khó.'),QQ('Ông nội đưa Su đến trường, Su nên nói gì?','Con cảm ơn ông ạ',['Không nói gì','Ông đi nhanh lên'],'Lời cảm ơn làm ông vui.')],'Con đã làm gì cho ông bà hôm nay?','Hôm nay Su làm một việc nhỏ giúp ông bà (lấy nước, đấm lưng).'],
+8:['Quan tâm, chăm sóc cha mẹ',24,'🤱',['Bố mẹ đi làm vất vả, lo cơm áo và dạy Su học. Khi bố mẹ mệt, ốm, Su cần quan tâm, hỏi thăm và giúp đỡ.','Su có thể lấy nước, đưa khăn, giúp mẹ nhặt rau, xếp giày dép, nói nhỏ khi mẹ nghỉ, tự học bài để bố mẹ đỡ lo. Làm tốt việc của mình cũng là thương bố mẹ.'],
+ [QQ('Mẹ ốm, Su nên làm gì?','Hỏi thăm, lấy nước, giữ yên tĩnh',['Bật ti vi to','Chạy nhảy ồn ào'],'Mẹ ốm cần nghỉ ngơi và được quan tâm.'),Y('Bố đi làm về, Su đưa dép và hỏi: "Bố có mệt không ạ?"',true,'Hỏi thăm khiến bố vui.'),Y('Mẹ đang nằm nghỉ, Bin chạy nhảy hát to.',false,'Làm ồn khi mẹ nghỉ ngơi là không quan tâm mẹ.'),QQ('Việc nào Su tự làm được để bố mẹ đỡ vất vả?','Tự thu dọn đồ chơi, tự học bài',['Để đồ bừa bãi','Chờ mẹ dọn'],'Tự làm việc của mình là chăm sóc bố mẹ.')],'Con giúp được bố mẹ việc gì?','Hôm nay Su tự dọn đồ chơi và giúp mẹ một việc nhà.'],
+9:['Chăm sóc, giúp đỡ em nhỏ',26,'👧',['Su là chị lớn, có em Kem và em Thành. Em nhỏ còn bé, cần chị chăm sóc và nhường nhịn. Chị thương em thì em sẽ yêu quý chị.','Su có thể chơi với em, đọc truyện cho em nghe, chia bánh cho em, nhắc em rửa tay, lấy giúp em đồ vật. Khi em khóc, chị dỗ em và gọi người lớn giúp. Không đánh, không trêu chọc em.'],
+ [QQ('Em Kem đang khóc, Su nên làm gì?','Dỗ dành em và gọi người lớn',['Mặc kệ em','Trêu cho em khóc to hơn'],'Chị thương em, dỗ em nín.'),Y('Su đọc truyện cho em Kem nghe.',true,'Chơi cùng em và đọc truyện cho em là việc tốt.'),Y('Nam giật đồ chơi khỏi tay em và nói: "Anh lớn, anh phải được nhiều hơn."',false,'Anh chị nên nhường em nhỏ.'),QQ('Em Thành chưa biết đi vững, Su nên làm gì?','Đỡ em và cẩn thận không để em ngã',['Đẩy em chạy','Để em đi một mình ra cầu thang'],'Em bé còn yếu, cần chị bảo vệ.')],'Con đã chơi và giúp em Kem thế nào?','Hôm nay Su chia sẻ một món đồ chơi cho em Kem.'],
+10:['Đi học đúng giờ',28,'⏰',['Đi học đúng giờ giúp Su nghe được cả bài giảng, không bị mất bài và không làm phiền cô giáo và các bạn. Đến muộn thì Su vội vàng, lo lắng và bỡ ngỡ.','Để đi học đúng giờ, buổi tối Su sắp cặp sách, đi ngủ sớm, sáng dậy đúng giờ, ăn sáng và mặc quần áo nhanh. Ông nội đưa Su đến trường, Su sẵn sàng đúng giờ để ông không phải chờ.'],
+ [QQ('Đi học đúng giờ có lợi gì?','Nghe được cả bài, không làm phiền lớp',['Được ngủ thêm','Không phải học bài'],'Đến đúng giờ để học đầy đủ.'),Y('Nam ngủ dậy muộn, mẹ gọi vẫn nằm thêm một chút.',false,'Ngủ dậy muộn làm đi học muộn.'),Y('Su sắp cặp sách đầy đủ từ tối hôm trước.',true,'Chuẩn bị sớm giúp sáng không bị vội.'),QQ('Việc nào giúp Su đi học đúng giờ?','Đi ngủ sớm, dậy đúng giờ',['Xem phim khuya','Chơi game đến đêm'],'Ngủ đủ, dậy đúng giờ thì đi học không muộn.')],'Sáng nay con chuẩn bị đi học như thế nào?','Hôm nay Su dậy đúng giờ và sẵn sàng khi ông nội đến đưa đi học.'],
+11:['Học bài và làm bài đầy đủ',30,'📚',['Học bài, làm bài đầy đủ giúp Su nhớ lâu, hiểu bài và được cô khen. Nếu quên làm bài, Su sẽ không theo kịp các bạn và buồn.','Về nhà, Su nghỉ một chút rồi làm bài tập, đọc bài, chuẩn bị đồ dùng cho hôm sau. Su chưa hiểu thì hỏi bố mẹ hoặc cô. Học xong mới đi chơi.'],
+ [QQ('Học bài, làm bài đầy đủ có lợi gì?','Hiểu bài, nhớ lâu, được cô khen',['Bị bạn chê','Quên hết bài'],'Làm bài đủ giúp Su tiến bộ.'),Y('Sơn rủ Nam đá bóng, Nam nói: "Tớ làm bài xong đã rồi chơi."',true,'Làm bài trước, chơi sau là đúng.'),Y('Mai chưa làm bài tập mà đã bật ti vi xem.',false,'Phải làm bài xong mới xem ti vi.'),QQ('Gặp bài khó chưa hiểu, Su nên làm gì?','Hỏi bố mẹ hoặc cô giáo',['Bỏ không làm','Chép của bạn'],'Hỏi để hiểu bài mới là học thật.')],'Hôm nay con học bài gì? Con làm bài thế nào?','Hôm nay Su làm bài tập xong rồi mới chơi.'],
+12:['Giữ trật tự trong trường, lớp',32,'🤫',['Trong lớp, khi cô giảng bài Su ngồi ngay ngắn, nghe cô, không nói chuyện riêng. Khi muốn nói, Su giơ tay xin phép. Giữ trật tự giúp cả lớp học tốt.','Ở trường, Su xếp hàng khi ra vào lớp, đi nhẹ nói khẽ ở hành lang, không xô đẩy, không la hét. Giờ ra chơi Su chơi vui nhưng không làm ai bị đau.'],
+ [QQ('Khi cô giảng bài, Su nên làm gì?','Ngồi ngay ngắn, chú ý nghe cô',['Nói chuyện với bạn','Chạy ra ngoài'],'Nghe cô giảng thì mới hiểu bài.'),QQ('Muốn phát biểu, Su nên làm gì?','Giơ tay xin phép',['Hét to','Đứng dậy bỏ đi'],'Giơ tay chờ cô cho phép là lịch sự.'),Y('Nam xếp hàng ngay ngắn khi ra khỏi lớp.',true,'Xếp hàng giúp không chen lấn.'),Y('Bin xô đẩy bạn ở cầu thang để chạy trước.',false,'Xô đẩy rất nguy hiểm, có thể làm ngã bạn.')],'Ở lớp con giữ trật tự như thế nào?','Hôm nay Su giơ tay xin phép khi muốn nói ở lớp.'],
+13:['Giữ gìn tài sản của trường, lớp',34,'🏫',['Bàn ghế, quạt, sách thư viện, cây cối, sân trường là tài sản chung của cả trường. Nếu bị hỏng thì các bạn sau không có để dùng.','Su giữ gìn bằng cách không vẽ bậy lên bàn ghế và tường, không bẻ cành hái hoa, dùng xong cất đồ gọn gàng, trả sách thư viện đúng chỗ. Thấy bạn làm hỏng thì nhắc bạn.'],
+ [QQ('Đồ nào là tài sản của trường, lớp?','Bàn ghế, quạt, sách thư viện',['Đồ chơi của riêng Nam','Mũ của Su'],'Tài sản chung là đồ cả lớp, cả trường dùng.'),Y('Bạn Khoa vẽ bậy lên tường lớp học.',false,'Làm bẩn tường, mọi người phải mất công lau.'),Y('Su đặt sách thư viện lại đúng chỗ sau khi đọc.',true,'Giữ gìn sách để bạn khác cùng đọc.'),QQ('Thấy bạn đang hái hoa trong vườn trường, Su nên làm gì?','Nhắc bạn không hái vì hoa là của chung',['Hái cùng bạn','Lờ đi'],'Nhắc nhở bạn nhẹ nhàng.')],'Con giữ gìn đồ dùng ở lớp như thế nào?','Hôm nay Su xếp ghế ngay ngắn và cất đồ dùng đúng chỗ.'],
+14:['Giữ vệ sinh trường, lớp',36,'🧹',['Trường lớp sạch đẹp giúp Su khoẻ mạnh, học vui hơn. Rác bừa bãi làm ruồi muỗi nhiều và dễ sinh bệnh.','Su bỏ rác vào thùng, không xả rác ra sân, cùng các bạn quét lớp, lau bàn, tưới cây. Thấy rác thì nhặt bỏ vào thùng, không đợi ai nhắc.'],
+ [QQ('Rác nên bỏ ở đâu?','Vào thùng rác',['Xuống sân trường','Dưới gầm bàn'],'Bỏ rác đúng chỗ để trường sạch.'),Y('Mai ăn bánh xong, vứt vỏ bánh ra sân.',false,'Vứt rác bừa bãi làm bẩn trường.'),Y('Su nhặt vỏ kẹo rơi ở sân và bỏ vào thùng rác.',true,'Nhặt rác là việc làm tốt.'),QQ('Vì sao cần giữ vệ sinh trường, lớp?','Để môi trường sạch đẹp, mọi người khoẻ',['Để cô giáo vui','Để không phải học'],'Sạch sẽ giúp ta không bị bệnh.')],'Hôm nay con làm gì để lớp sạch?','Hôm nay Su nhặt một vỏ rác và bỏ đúng thùng.'],
+15:['Gọn gàng, ngăn nắp',38,'🧺',['Đồ dùng sắp xếp gọn gàng, ngăn nắp thì khi cần Su tìm thấy ngay, không mất thời gian. Phòng sạch đẹp ai nhìn cũng vui.','Su cất sách vở vào cặp, bút vào hộp, đồ chơi vào giỏ, giày dép lên kệ. Dùng xong thứ gì thì cất về chỗ cũ.'],
+ [QQ('Sắp xếp đồ dùng gọn gàng giúp gì?','Dễ tìm khi cần, nhìn đẹp mắt',['Làm mất đồ','Chật chội'],'Đồ có chỗ riêng thì dễ thấy.'),Y('Chơi xong, Su cất đồ chơi vào giỏ.',true,'Cất về chỗ cũ là ngăn nắp.'),Y('Nam để sách vở bừa trên giường, sáng ra không tìm thấy bút.',false,'Để lung tung sẽ khó tìm và dễ mất.'),QQ('Giày dép nên để ở đâu?','Trên kệ giày dép',['Giữa nhà','Trên bàn ăn'],'Giày dép có chỗ để riêng.')],'Góc học tập của con được sắp xếp thế nào?','Hôm nay Su dọn gọn bàn học trước khi đi ngủ.'],
+16:['Học tập, sinh hoạt đúng giờ',40,'🕗',['Mỗi ngày Su có giờ dậy, giờ ăn, giờ học, giờ chơi, giờ ngủ. Làm đúng giờ giúp Su khoẻ, vui và không bị bỏ sót việc.','Su cùng bố mẹ làm thời gian biểu, rồi làm theo: sáng dậy đúng giờ, tối làm bài, 8 rưỡi đi ngủ. Việc nào ra việc đó, không chơi lúc học.'],
+ [QQ('Thời gian biểu giúp Su điều gì?','Làm việc đúng giờ, không quên việc',['Hết giờ chơi','Không phải học'],'Thời gian biểu nhắc Su làm từng việc.'),Y('Su ăn cơm, đi ngủ đúng giờ mỗi ngày.',true,'Sinh hoạt đúng giờ giúp cơ thể khoẻ.'),Y('Mai thức khuya xem ti vi, sáng không dậy được.',false,'Thức khuya làm mệt và đi học muộn.'),QQ('Giờ học thì Su làm gì?','Tập trung học, không chơi',['Vừa học vừa chơi game','Xem phim'],'Giờ nào việc nấy.')],'Một ngày của con có những việc gì, vào giờ nào?','Hôm nay Su làm theo thời gian biểu và tự tick từng việc.'],
+17:['Tự giác học tập',42,'✏️',['Tự giác là tự mình làm việc mà không cần ai nhắc. Su tự giác học bài, làm bài, soạn cặp thì bố mẹ đỡ lo và Su tiến bộ nhanh.','Su đặt báo thức trong đầu: đến giờ học là ngồi vào bàn. Su đọc bài, làm bài, kiểm tra lại. Không hiểu thì hỏi. Học xong tự thấy vui vì mình giỏi.'],
+ [QQ('Tự giác học tập là gì?','Tự học mà không cần nhắc',['Học khi bị mắng','Chỉ học khi có người ngồi cạnh'],'Tự giác nghĩa là tự biết việc mình cần làm.'),Y('Su đến giờ là tự ngồi vào bàn làm bài.',true,'Tự giác là ngoan.'),Y('Nam chỉ làm bài khi mẹ quát.',false,'Phải tự giác, không đợi nhắc.'),QQ('Tự giác học giúp Su thế nào?','Giỏi hơn, bố mẹ đỡ lo',['Mệt hơn','Quên bài hơn'],'Học đều mỗi ngày thì tiến bộ.')],'Con đã tự học việc gì hôm nay?','Hôm nay Su tự mở sách ra học, không cần ai nhắc.'],
+18:['Tự giác tham gia các hoạt động ở trường',44,'🎉',['Ở trường có nhiều hoạt động: trực nhật, tập thể dục, văn nghệ, trồng cây. Su tự giác tham gia thì được vui, được rèn luyện và có thêm bạn.','Su xung phong làm trực nhật, giúp cô phát vở, chơi cùng các bạn, không đứng ngoài nhìn. Việc gì phù hợp với sức mình Su đều tham gia.'],
+ [QQ('Hoạt động nào ở trường Su nên tham gia?','Tập thể dục, trực nhật, văn nghệ',['Trốn tránh việc lớp','Ngồi một mình'],'Tham gia giúp Su khoẻ và vui.'),Y('Đến phiên trực nhật, Mai tự giác quét lớp.',true,'Làm đúng phiên của mình.'),Y('Đến giờ tập thể dục, Bin trốn trong lớp.',false,'Nên tham gia cùng cả lớp.'),QQ('Cô cần người giúp phát vở, Su nên làm gì?','Xung phong giúp cô',['Giả vờ không nghe','Trốn ra ngoài'],'Xung phong làm việc tốt.')],'Ở trường con đã tham gia hoạt động gì?','Hôm nay Su xung phong giúp cô hoặc các bạn một việc ở lớp.'],
+19:['Tự giác làm việc nhà',46,'🏠',['Nhà là nơi cả gia đình sống, ai cũng nên cùng làm việc nhà. Su còn nhỏ nên làm việc vừa sức: xếp giày dép, quét nhà, nhặt rau, lau bàn, tưới cây.','Su tự nhìn thấy việc thì làm, không đợi mẹ nói. Làm xong Su thấy vui vì mình giúp được cả nhà.'],
+ [QQ('Việc nhà nào hợp với Su?','Xếp giày dép, lau bàn, nhặt rau',['Dùng dao sắc','Bê nồi nước nóng'],'Chỉ làm việc vừa sức, an toàn.'),Y('Su tự cất đồ chơi sau khi chơi xong.',true,'Tự giác dọn dẹp.'),Y('Nam để bát đũa bẩn trên bàn rồi đi chơi.',false,'Nên mang bát ra bồn và dọn bàn.'),QQ('Thấy mẹ đang bận nấu cơm, Su nên làm gì?','Hỏi mẹ có cần giúp gì không',['Giục mẹ nhanh lên','Bỏ đi chơi'],'Chủ động giúp mẹ.')],'Con giúp việc nhà gì?','Hôm nay Su tự giác làm một việc nhà vừa sức.'],
+20:['Không nói dối',48,'🤥',['Nói dối là nói không đúng sự thật để người khác tin. Nói dối nhiều thì không ai tin mình nữa, mọi người buồn và mình cũng áy náy.','Su luôn nói thật, kể cả khi lỡ làm sai. Nói thật là dũng cảm. Nhận lỗi và sửa thì mọi người sẽ tha thứ và yêu quý Su hơn.'],
+ [QQ('Nói thật là gì?','Nói đúng những gì đã xảy ra',['Nói không đúng để khỏi bị mắng','Giấu lỗi'],'Nói thật giúp mọi người tin mình.'),Y('Nam làm vỡ cốc, mẹ hỏi, Nam nói thật là do mình làm.',true,'Nói thật là dũng cảm.'),Y('Mai chưa làm bài mà nói với cô là đã làm.',false,'Nói dối làm cô mất tin.'),QQ('Nói dối nhiều lần thì sao?','Không ai tin mình nữa',['Ai cũng tin','Được khen'],'Như chú bé chăn cừu trong bài học.')],'Con có bao giờ nói dối chưa? Sau đó con thấy thế nào?','Hôm nay Su luôn nói thật, kể cả khi lỡ làm sai.'],
+21:['Không tự ý lấy và sử dụng đồ của người khác',50,'🧸',['Đồ của ai là của người đó. Su chưa xin phép mà lấy đồ chơi, bút, bánh kẹo của người khác là tự ý lấy, như vậy là không tốt.','Muốn dùng đồ của bạn, Su hỏi: "Cho tớ mượn được không?". Bạn đồng ý mới dùng, dùng xong cảm ơn và trả lại, giữ gìn cẩn thận.'],
+ [QQ('Muốn mượn bút của bạn, Su nên làm gì?','Xin phép và cảm ơn bạn',['Lấy luôn khi bạn không để ý','Giấu đi'],'Phải xin phép trước khi mượn.'),Y('Bin lấy kẹo trong cặp bạn mà không hỏi.',false,'Không xin phép là tự ý lấy.'),Y('Su mượn truyện của Hân, đọc xong trả lại và cảm ơn.',true,'Mượn đúng cách và trả đúng hẹn.'),QQ('Bạn không cho mượn đồ chơi, Su nên làm gì?','Không giận, hỏi bạn khác chơi',['Giật lấy','Phá đồ chơi'],'Đồ của bạn, bạn có quyền không cho.')],'Con mượn đồ của người khác phải nói gì?','Hôm nay Su xin phép trước khi dùng đồ của ai đó.'],
+22:['Nhặt được của rơi trả lại người đánh mất',52,'👛',['Nhặt được của rơi, nếu giữ lại thì người đánh mất sẽ lo lắng và buồn. Mình cũng sẽ không vui. Trả lại là việc làm trung thực.','Nhặt được đồ ở lớp, Su đưa cho cô giáo. Nhặt ở ngoài đường, Su đưa cho người lớn hoặc chú công an để tìm người mất. Su không giữ lại và không đòi quà.'],
+ [QQ('Nhặt được ví của ai đó, Su nên làm gì?','Đưa cho người lớn hoặc cô giáo để trả lại',['Giữ lại cho mình','Vứt đi'],'Người mất sẽ rất lo, hãy giúp họ.'),Y('Mai nhặt được chiếc bút của bạn, đưa cho cô.',true,'Trả lại đồ đánh rơi là trung thực.'),Y('Nam nhặt được tiền ở sân trường và bỏ vào túi.',false,'Tiền không phải của mình, phải trả lại.'),QQ('Su trả lại đồ cho người mất, người đó sẽ thế nào?','Vui và cảm ơn Su',['Buồn','Giận Su'],'Trả lại của rơi khiến mọi người vui.')],'Con đã bao giờ nhặt được đồ chưa? Con làm gì?','Hôm nay Su kể lại một việc làm trung thực mà Su biết.'],
+23:['Biết nhận lỗi',54,'🙇',['Ai cũng có lúc làm sai. Điều quan trọng là Su biết nhận lỗi, nói lời xin lỗi và sửa sai. Che giấu lỗi làm mọi chuyện tệ hơn.','Khi làm sai, Su nói: "Con xin lỗi ạ" hoặc "Tớ xin lỗi bạn". Su kể đúng chuyện, sửa lỗi và rút kinh nghiệm để không làm lại.'],
+ [QQ('Làm bạn đau, Su nên nói gì?','Tớ xin lỗi bạn',['Kệ bạn','Tại bạn đứng đó'],'Biết nhận lỗi là dũng cảm.'),Y('Su làm đổ nước, nói với mẹ và cùng mẹ lau sạch.',true,'Nhận lỗi và sửa lỗi là tốt.'),Y('Bin làm hỏng đồ của bạn rồi đổ lỗi cho bạn khác.',false,'Đổ lỗi cho người khác là không trung thực.'),QQ('Sau khi xin lỗi, Su cần làm gì nữa?','Sửa lỗi để không lặp lại',['Quên luôn','Lại làm như cũ'],'Xin lỗi phải đi cùng việc sửa sai.')],'Con có lần nào nhận lỗi chưa? Kể cho bố mẹ nghe.','Hôm nay nếu lỡ làm sai, Su nói lời xin lỗi.'],
+24:['Phòng, tránh tai nạn giao thông',56,'🚦',['Đường phố có nhiều xe nên rất nguy hiểm. Đèn đỏ phải dừng, đèn vàng đi chậm lại, đèn xanh mới được đi. Su qua đường phải có người lớn dắt tay.','Đi xe máy, ô tô Su ngồi ngay ngắn, đội mũ bảo hiểm, thắt dây an toàn, không thò tay chân ra ngoài. Đi bộ trên vỉa hè, không chơi, không chạy ngoài lòng đường.'],
+ [QQ('Đèn đỏ có nghĩa là gì?','Phải dừng lại',['Được đi','Chạy thật nhanh'],'Đỏ dừng, xanh đi, vàng chậm lại.'),Y('Su đi xe máy cùng bố nhớ đội mũ bảo hiểm.',true,'Mũ bảo hiểm bảo vệ đầu khi có tai nạn.'),Y('Nam một mình chạy qua đường để nhặt bóng.',false,'Qua đường phải có người lớn dắt.'),QQ('Đi bộ, Su nên đi ở đâu?','Trên vỉa hè',['Giữa đường','Sát bánh xe'],'Vỉa hè dành cho người đi bộ.')],'Khi qua đường, con làm gì?','Hôm nay Su nhắc người nhà đội mũ bảo hiểm khi đi xe máy.'],
+25:['Phòng, tránh đuối nước',58,'🏊',['Sông, hồ, ao, giếng, bể nước, xô nước đầy đều có thể làm trẻ em đuối nước. Su không biết bơi thì rất nguy hiểm.','Su không tự ra ao hồ chơi, không xuống nước khi không có người lớn. Khi đi bơi phải có người lớn và phao. Thấy bạn rơi xuống nước, Su không nhảy xuống mà hét to gọi người lớn.'],
+ [QQ('Su có nên ra ao, hồ chơi một mình không?','Không, rất nguy hiểm',['Có, nước mát','Có, nếu muốn bắt cá'],'Ao hồ sâu, dễ đuối nước.'),Y('Bin đi bơi cùng bố và có phao.',true,'Có người lớn và phao là an toàn.'),Y('Nam trèo ra bờ ao để nhặt quả bóng.',false,'Bờ ao trơn, dễ ngã.'),QQ('Thấy bạn rơi xuống nước, Su nên làm gì?','Hét to gọi người lớn đến giúp',['Nhảy xuống cứu bạn','Bỏ chạy'],'Trẻ nhỏ nhảy xuống sẽ cùng nguy hiểm, hãy gọi người lớn.')],'Nhà mình có chỗ nào nước sâu cần tránh?','Hôm nay Su nhắc em Kem không chơi gần chỗ có nước.'],
+26:['Phòng, tránh bỏng',60,'🔥',['Nước sôi, nồi canh nóng, bếp lửa, bàn là, phích nước, nến đều làm Su bị bỏng đau và để lại sẹo.','Su không chơi trong bếp, không lại gần nồi nóng, không cầm bật lửa, diêm. Khi uống canh nóng Su thổi nguội. Nếu bị bỏng, Su xả nước mát chỗ bỏng và gọi người lớn ngay.'],
+ [QQ('Đồ nào dễ làm Su bị bỏng?','Nồi canh nóng, phích nước sôi',['Cái gối','Quyển sách'],'Đồ nóng cần tránh xa.'),Y('Mai chạy nhảy trong bếp khi mẹ nấu cơm.',false,'Dễ va vào nồi nóng.'),Y('Su thổi nguội bát canh trước khi ăn.',true,'Canh nóng có thể làm bỏng miệng.'),QQ('Bị bỏng tay, Su làm gì đầu tiên?','Xả nước mát và gọi người lớn',['Bôi kem đánh răng','Giấu đi'],'Nước mát làm dịu và giảm bỏng.')],'Ở nhà, đồ nào nóng con không được chạm vào?','Hôm nay Su cùng bố mẹ kiểm tra: đồ nóng ở nhà để chỗ nào an toàn.'],
+27:['Phòng, tránh thương tích do ngã',62,'🤕',['Sàn nhà ướt, cầu thang, ghế cao, sân trường trơn, chạy nhảy vội vàng đều làm Su dễ ngã, trầy xước hoặc gãy tay chân.','Su đi chậm khi sàn ướt, không chạy trên cầu thang, không trèo lên ghế cao, đi dép chắc chân, chơi ở chỗ an toàn. Bị ngã đau, Su báo ngay cho người lớn.'],
+ [QQ('Sàn nhà ướt, Su nên làm gì?','Đi chậm hoặc đợi lau khô',['Chạy nhanh','Trượt chân chơi'],'Sàn ướt rất trơn.'),Y('Bin chạy xuống cầu thang rất nhanh.',false,'Chạy trên cầu thang dễ ngã.'),Y('Su đi từng bước và vịn tay vịn khi xuống cầu thang.',true,'Vịn tay vịn thì an toàn.'),QQ('Bị ngã đau, Su nên làm gì?','Nói với người lớn',['Giấu không nói','Cười lên'],'Nói để người lớn giúp xem vết thương.')],'Ở nhà mình chỗ nào dễ trượt ngã?','Hôm nay Su đi chậm ở chỗ trơn và vịn tay vịn khi đi cầu thang.'],
+28:['Phòng, tránh điện giật',64,'⚡',['Điện giúp nhà sáng, quạt quay, ti vi chạy, nhưng điện cũng rất nguy hiểm. Chạm vào ổ điện, dây điện hở có thể bị điện giật rất nặng.','Su không nghịch ổ cắm, không cắm tay hay vật nhọn vào lỗ điện, không chạm dây điện hở, không dùng đồ điện khi tay ướt. Thấy dây điện đứt, Su tránh xa và báo người lớn.'],
+ [QQ('Su có được cắm vật nhọn vào ổ điện không?','Không, rất nguy hiểm',['Có, thử xem sao','Có, nếu không ai biết'],'Ổ điện có điện mạnh.'),Y('Nam bật quạt khi tay đang ướt.',false,'Tay ướt dễ bị điện giật.'),Y('Su thấy dây điện hở liền báo ngay cho bố mẹ.',true,'Báo người lớn xử lý.'),QQ('Thấy dây điện đứt rơi trên đất, Su nên làm gì?','Tránh xa và báo người lớn',['Nhặt lên xem','Chạm vào thử'],'Dây điện đứt có thể có điện.')],'Nhà mình có ổ điện ở đâu? Con đã tránh xa chưa?','Hôm nay Su cùng bố mẹ kiểm tra ổ điện đã có nắp che chưa.'],
+29:['Phòng, tránh ngộ độc thực phẩm',66,'🤢',['Thức ăn hỏng, ôi thiu, nấm lạ, hoa quả chưa rửa, thuốc, hoá chất có thể làm Su đau bụng, nôn mửa, thậm chí nguy hiểm.','Su ăn chín uống sôi, rửa tay và rửa rau quả trước khi ăn. Không ăn thức ăn có mùi lạ, không ăn quả lạ, không uống thuốc hay nước tẩy khi không có người lớn. Bị đau bụng là báo ngay bố mẹ.'],
+ [QQ('Thức ăn có mùi lạ, Su nên làm gì?','Không ăn và báo người lớn',['Ăn thử một miếng','Cho em ăn'],'Thức ăn ôi thiu gây đau bụng.'),Y('Su rửa tay và rửa quả táo trước khi ăn.',true,'Rửa sạch giúp tránh vi trùng.'),Y('Bin ăn quả lạ hái ngoài vườn mà không hỏi.',false,'Quả lạ có thể có độc.'),QQ('Su thấy chai thuốc để trên bàn, Su nên làm gì?','Không động vào, nói với người lớn',['Uống thử','Cho búp bê uống'],'Thuốc chỉ dùng khi người lớn cho phép.')],'Con ăn uống thế nào để không đau bụng?','Hôm nay Su ăn chín uống sôi và rửa tay trước khi ăn.'],
+30:['Phòng, tránh xâm hại',68,'🛡️',['Cơ thể Su là của riêng Su. Không ai, kể cả người quen, được chạm vào chỗ kín của Su hoặc làm Su sợ hãi, khó chịu. Su có quyền nói "Không!".','Nếu có ai làm Su sợ, Su nói "Không", bỏ đi ngay, chạy đến chỗ có nhiều người, rồi kể ngay cho bố mẹ hoặc cô giáo. Su không nhận quà và không đi theo người lạ. Su nhớ số điện thoại của bố mẹ.'],
+ [QQ('Có người lạ rủ Su đi theo để cho quà, Su nên làm gì?','Nói "Không", bỏ đi và báo người lớn',['Đi theo vì được quà','Đi nhưng không nói ai'],'Không đi theo, không nhận quà từ người lạ.'),Y('Có người chạm vào chỗ kín của Su, Su nói "Không" rồi kể với mẹ ngay.',true,'Kể ngay cho người lớn tin cậy.'),Y('Bin giữ bí mật khi có người làm bạn sợ hãi.',false,'Chuyện làm mình sợ cần kể với bố mẹ hoặc cô.'),QQ('Ai là người Su có thể kể khi gặp chuyện sợ hãi?','Bố mẹ, ông bà, cô giáo',['Người lạ','Không ai cả'],'Su luôn có người thương Su để kể.')],'Con kể được 3 người con tin để chia sẻ khi sợ hãi chứ?','Hôm nay Su nhắc lại số điện thoại của bố mẹ.']
+}};
+// ===== Tự nhiên và Xã hội 1 (28 bài, theo mục lục sách Kết nối tri thức) =====
+const TN={name:'Tự nhiên và Xã hội',icon:'🌍',topics:[
+['Chủ đề 1: Gia đình',[1,2,3,4,5]],['Chủ đề 2: Trường học',[6,7,8,9]],['Chủ đề 3: Cộng đồng địa phương',[10,11,12,13,14]],['Chủ đề 4: Thực vật và động vật',[15,16,17,18,19]],['Chủ đề 5: Con người và sức khoẻ',[20,21,22,23,24,25]],['Chủ đề 6: Trái Đất và bầu trời',[26,27,28]]],
+L:{
+1:['Kể về gia đình',8,'👨‍👩‍👧‍👦',['Gia đình là những người ruột thịt sống cùng nhau. Gia đình Su có ông bà nội, bố Linh, mẹ Hằng, Su, em Kem và em Thành. Mỗi người có một tên riêng và một công việc.','Khi kể về gia đình, Su nói: nhà mình có mấy người, đó là những ai, mỗi người làm gì và Su yêu thương mọi người thế nào. Mọi người trong nhà yêu thương, chăm sóc và giúp đỡ nhau.'],
+ [QQ('Những người sống cùng nhau, yêu thương nhau là gì?','Gia đình',['Lớp học','Cửa hàng'],'Gia đình là những người thân sống cùng nhau.'),QQ('Khi kể về gia đình, Su cần kể gì?','Có những ai, mỗi người làm gì',['Giá tiền đồ đạc','Thời tiết hôm nay'],'Kể về từng người thân và công việc của họ.'),QQ('Mọi người trong gia đình cư xử với nhau thế nào?','Yêu thương, giúp đỡ nhau',['Cãi nhau','Không nói chuyện'],'Gia đình là tổ ấm.'),QQ('Người sinh ra bố hoặc mẹ của Su gọi là gì?','Ông bà',['Cô giáo','Hàng xóm'],'Ông bà là bố mẹ của bố hoặc mẹ.')],'Con kể gia đình mình có mấy người, là những ai?','Hôm nay Su kể cho cả nhà nghe về một người thân mà Su yêu.'],
+2:['Ngôi nhà của em',10,'🏠',['Ngôi nhà là nơi gia đình ở, che nắng, che mưa, giữ ấm. Nhà có nhiều kiểu: nhà mái ngói, nhà cao tầng, nhà sàn, nhà bè trên sông.','Trong nhà có nhiều phòng: phòng khách, phòng ngủ, phòng bếp, phòng tắm. Mỗi phòng dùng để làm một việc. Địa chỉ nhà Su gồm số nhà, tên đường (hoặc thôn xóm), phường (xã), quận (huyện), thành phố (tỉnh).'],
+ [QQ('Ngôi nhà giúp gia đình điều gì?','Che nắng, che mưa, ở và nghỉ ngơi',['Làm trời nắng hơn','Chỉ để chơi'],'Nhà là nơi trú ngụ an toàn.'),QQ('Phòng nào để nấu ăn?','Phòng bếp',['Phòng ngủ','Phòng khách'],'Bếp dùng để nấu ăn.'),QQ('Phòng nào để ngủ nghỉ?','Phòng ngủ',['Phòng bếp','Phòng tắm'],'Ngủ ở phòng ngủ.'),QQ('Nhà sàn thường có ở đâu?','Vùng núi',['Giữa biển','Trên mặt trăng'],'Nhà sàn của đồng bào miền núi.')],'Địa chỉ nhà mình là gì? Con có nhớ không?','Hôm nay Su tập nhớ địa chỉ nhà mình.'],
+3:['Đồ dùng trong nhà',14,'🛋️',['Trong nhà có nhiều đồ dùng: giường để ngủ, bàn ghế để ngồi, tủ để cất quần áo, nồi để nấu ăn, bát đũa để ăn, ti vi để xem, quạt để làm mát.','Mỗi đồ dùng có công dụng riêng. Su cần giữ gìn đồ dùng sạch sẽ, dùng xong cất đúng chỗ. Đồ dùng được làm từ gỗ, nhựa, kim loại, thuỷ tinh, vải.'],
+ [QQ('Cái tủ dùng để làm gì?','Cất quần áo, đồ đạc',['Để nấu ăn','Để ngủ'],'Tủ để cất giữ đồ.'),QQ('Đồ dùng nào để nấu ăn?','Nồi',['Gối','Ti vi'],'Nồi dùng nấu thức ăn.'),QQ('Quạt điện dùng để làm gì?','Làm mát',['Nấu cơm','Đựng quần áo'],'Quạt thổi gió làm mát.'),QQ('Dùng đồ xong, Su nên làm gì?','Cất đúng chỗ',['Vứt bừa bãi','Để dưới sàn'],'Gọn gàng, ngăn nắp.')],'Con dùng những đồ dùng nào mỗi ngày?','Hôm nay Su cất đồ dùng cá nhân đúng chỗ.'],
+4:['An toàn khi sử dụng đồ dùng trong nhà',18,'⚠️',['Một số đồ dùng trong nhà có thể làm Su bị thương: dao, kéo, nồi nóng, bàn là, phích nước sôi, ổ điện, thuốc, hoá chất.','Su không nghịch những đồ này. Dùng kéo phải có người lớn hướng dẫn, kéo cầm đầu tù trao cho người khác. Thấy đồ nguy hiểm Su báo người lớn. Su biết gọi số điện thoại bố mẹ khi cần.'],
+ [QQ('Đồ dùng nào dễ làm Su đứt tay?','Dao, kéo',['Gối','Khăn'],'Đồ sắc nhọn cần cẩn thận.'),QQ('Phích nước sôi dễ gây gì?','Bỏng',['Ngứa','Lạnh'],'Nước sôi làm bỏng da.'),QQ('Su có nên nghịch ổ điện không?','Không, rất nguy hiểm',['Có','Có, nếu tò mò'],'Có thể bị điện giật.'),QQ('Thấy đồ nguy hiểm trong tầm tay em nhỏ, Su làm gì?','Cất đi hoặc báo người lớn',['Cho em chơi','Giấu em'],'Bảo vệ em nhỏ.')],'Đồ nào ở nhà con không được tự ý dùng?','Hôm nay Su cùng bố mẹ tìm đồ nguy hiểm ở nhà và cất đúng chỗ.'],
+5:['Ôn tập chủ đề Gia đình',22,'👪',['Ôn lại: gia đình có nhiều thành viên yêu thương nhau, nhà ở có nhiều phòng, đồ dùng có công dụng riêng và phải dùng an toàn.','Su nhớ địa chỉ nhà, nhớ tên những người thân, biết cách giữ gìn đồ dùng và tránh nguy hiểm trong nhà.'],
+ [QQ('Gia đình gồm những ai?','Ông bà, bố mẹ, anh chị em',['Chỉ bạn bè','Chỉ hàng xóm'],'Người thân ruột thịt.'),QQ('Phòng nào để ngủ?','Phòng ngủ',['Phòng bếp','Phòng khách'],'Ngủ ở phòng ngủ.'),QQ('Đồ dùng nào có thể làm bỏng tay?','Nồi nước sôi',['Chiếc gối','Quyển truyện'],'Tránh xa đồ nóng.'),QQ('Dùng đồ xong Su nên làm gì?','Cất đúng chỗ',['Để lung tung','Vứt đi'],'Gọn gàng.')],'Con giải thích cho em Kem: vì sao không nghịch ổ điện?','Hôm nay Su dạy em Kem một điều an toàn trong nhà.'],
+6:['Lớp học của em',24,'🏫',['Lớp học là nơi Su học cùng cô giáo và các bạn. Trong lớp có bảng, bàn ghế, quạt, sách vở, đồ dùng học tập. Lớp Su có cô giáo và nhiều bạn cùng học.','Su giữ gìn bàn ghế, đồ dùng của lớp, giữ lớp sạch sẽ, đoàn kết giúp đỡ bạn bè. Su biết tên cô giáo, tên các bạn ngồi cạnh và tên lớp mình.'],
+ [QQ('Ở lớp, ai dạy Su học?','Cô giáo',['Bác bảo vệ','Bạn cùng lớp'],'Cô giáo dạy chúng ta.'),QQ('Đồ nào là đồ dùng học tập?','Bút, vở, thước',['Nồi','Quạt'],'Dùng để học bài.'),QQ('Su nên đối xử với các bạn thế nào?','Thân thiện, giúp đỡ nhau',['Trêu chọc','Không chơi cùng ai'],'Đoàn kết với bạn.'),QQ('Cần làm gì để giữ lớp sạch?','Bỏ rác vào thùng',['Xả rác bừa','Vẽ lên bàn'],'Lớp sạch thì học vui.')],'Lớp con tên là gì? Cô giáo con tên là gì?','Hôm nay Su giúp cô hoặc bạn một việc nhỏ ở lớp.'],
+7:['Cùng khám phá trường học',30,'🏞️',['Trường học có nhiều nơi: sân trường, lớp học, thư viện, phòng y tế, phòng bảo vệ, nhà vệ sinh, căng tin. Mỗi nơi có việc riêng.','Ở trường có cô giáo, thầy hiệu trưởng, nhân viên y tế, bác bảo vệ. Mỗi người làm một việc để trường học an toàn và vui. Su nhớ cảm ơn và chào hỏi mọi người.'],
+ [QQ('Muốn đọc sách ở trường, Su đến đâu?','Thư viện',['Căng tin','Phòng y tế'],'Thư viện có nhiều sách.'),QQ('Su bị ốm ở trường, đến đâu?','Phòng y tế',['Thư viện','Sân trường'],'Nhân viên y tế sẽ giúp.'),QQ('Ai trông giữ an toàn cổng trường?','Bác bảo vệ',['Cô giáo chủ nhiệm','Bạn lớp trưởng'],'Bảo vệ giữ trật tự cổng trường.'),QQ('Ở sân trường Su nên làm gì?','Chơi cẩn thận, không xô đẩy',['Chạy hết tốc lực','Xô bạn'],'An toàn khi chơi.')],'Ở trường con thích nơi nào nhất?','Hôm nay Su chào hỏi cô giáo và bác bảo vệ khi đến trường.'],
+8:['Cùng vui ở trường',38,'⚽',['Ở trường, giờ ra chơi Su được vui chơi: nhảy dây, đá cầu, chơi cờ, kể chuyện. Có hoạt động chung như văn nghệ, tập thể dục, lễ khai giảng.','Khi chơi, Su chơi đúng luật, nhường bạn, không đánh nhau, giữ an toàn, chơi xong thu dọn đồ chơi. Chơi cùng bạn làm Su vui và khoẻ mạnh.'],
+ [QQ('Khi chơi cùng bạn, Su nên thế nào?','Chơi đúng luật, nhường nhịn',['Giành đồ chơi','Đánh bạn'],'Chơi vui, đoàn kết.'),QQ('Trò chơi nào an toàn ở sân trường?','Nhảy dây, đá cầu',['Leo cây cao','Chạy ra đường'],'Chọn trò an toàn.'),QQ('Đến giờ vào lớp, Su làm gì?','Xếp hàng vào lớp',['Chơi tiếp','Trốn ở sân'],'Nghe tiếng trống thì vào lớp.'),QQ('Chơi xong, Su nên làm gì?','Cất đồ chơi gọn gàng',['Vứt đồ chơi','Để lại sân'],'Gọn gàng ngăn nắp.')],'Giờ ra chơi con chơi trò gì cùng bạn?','Hôm nay Su rủ một bạn chưa có bạn cùng chơi.'],
+9:['Ôn tập chủ đề Trường học',40,'🎒',['Ôn lại: lớp học có cô giáo, bạn bè, đồ dùng học tập. Trường có nhiều nơi và nhiều người làm việc.','Su giữ gìn trường lớp, vui chơi an toàn, thân thiện với bạn, kính trọng cô giáo và các cô chú nhân viên.'],
+ [QQ('Ai làm việc trong trường học?','Cô giáo, nhân viên y tế, bác bảo vệ',['Chỉ học sinh','Không ai'],'Nhiều người cùng làm việc.'),QQ('Nơi có nhiều sách để đọc?','Thư viện',['Sân chơi','Cổng trường'],'Đọc sách ở thư viện.'),QQ('Giữ gìn đồ dùng của trường là làm gì?','Dùng cẩn thận, cất đúng chỗ',['Làm hỏng','Vẽ bẩn'],'Tài sản của chung.'),QQ('Gặp cô giáo, Su nói gì?','Em chào cô ạ',['Không nói','Chạy qua'],'Lễ phép.')],'Con kể lại ngày học ở trường hôm nay.','Hôm nay Su kể cho bà nội nghe một điều vui ở trường.'],
+10:['Cùng khám phá quang cảnh xung quanh',42,'🌆',['Quanh nhà Su có nhiều cảnh vật: ở nông thôn có cánh đồng, ao, vườn, đường làng; ở thành phố có nhà cao tầng, đường phố, công viên, cửa hàng.','Su quan sát nơi mình sống: có những gì, ai sống ở đó, nơi nào để vui chơi, mua sắm, chữa bệnh. Su giữ gìn quang cảnh sạch đẹp, không xả rác.'],
+ [QQ('Cánh đồng lúa thường có ở đâu?','Nông thôn',['Giữa phố đông','Trên sa mạc'],'Nông thôn có ruộng đồng.'),QQ('Nhà cao tầng thường có ở đâu?','Thành phố',['Giữa ruộng','Trên núi cao'],'Thành phố nhiều nhà cao.'),QQ('Nơi nào để chữa bệnh?','Bệnh viện, trạm y tế',['Chợ','Công viên'],'Bác sĩ chữa bệnh.'),QQ('Su giữ quang cảnh xung quanh sạch đẹp bằng cách nào?','Bỏ rác vào thùng',['Xả rác ra đường','Bẻ cây'],'Sạch đẹp giúp mọi người khoẻ.')],'Quanh nhà con có những gì?','Hôm nay Su cùng bố mẹ đi dạo và kể tên những thứ Su nhìn thấy quanh nhà.'],
+11:['Con người nơi em sống',46,'👷',['Nơi Su sống có nhiều người làm nhiều nghề: bác sĩ chữa bệnh, cô giáo dạy học, công an giữ bình yên, nông dân trồng lúa, thợ xây xây nhà, bác lao công quét dọn, cô bán hàng ở chợ.','Mỗi nghề đều có ích cho mọi người. Su kính trọng người lao động, chào hỏi hàng xóm lễ phép và cùng giữ gìn xóm làng bình yên.'],
+ [QQ('Ai chữa bệnh cho chúng ta?','Bác sĩ',['Thợ xây','Nông dân'],'Bác sĩ chữa bệnh.'),QQ('Ai giữ cho phố phường bình yên?','Chú công an',['Bác lao công','Cô bán hàng'],'Công an giữ an ninh.'),QQ('Ai trồng lúa, rau cho chúng ta ăn?','Nông dân',['Thợ xây','Bác sĩ'],'Nông dân làm ra lương thực.'),QQ('Gặp hàng xóm, Su nên làm gì?','Chào hỏi lễ phép',['Đi qua không nói','Trêu bạn'],'Lễ phép với mọi người.')],'Bố mẹ con làm nghề gì?','Hôm nay Su cảm ơn một người lao động mà Su gặp (bác lao công, chú bảo vệ...).'],
+12:['Vui đón Tết',50,'🧧',['Tết Nguyên Đán là Tết cổ truyền của người Việt, vào cuối đông sang xuân. Trước Tết, gia đình dọn nhà, trang trí hoa đào, hoa mai, gói bánh chưng, sắm quần áo mới.','Ngày Tết, cả nhà sum họp, chúc Tết ông bà, nhận lì xì, ăn bánh chưng, thăm họ hàng. Su chào hỏi, nói lời chúc đẹp, lễ phép, cùng chơi vui và giữ an toàn khi đốt hoặc xem pháo hoa.'],
+ [QQ('Tết Nguyên Đán diễn ra vào mùa nào?','Mùa xuân (đầu năm)',['Mùa hè','Mùa thu'],'Tết đến cũng là lúc xuân về.'),QQ('Món ăn truyền thống ngày Tết?','Bánh chưng',['Bánh kem','Kẹo cao su'],'Bánh chưng là món Tết.'),QQ('Ngày Tết, Su chúc ông bà thế nào?','Chúc ông bà sức khoẻ, sống lâu',['Không chúc','Đòi quà trước'],'Lời chúc đẹp thể hiện kính trọng.'),QQ('Hoa nào thường trang trí ngày Tết?','Hoa đào, hoa mai',['Hoa sen','Hoa sữa'],'Đào miền Bắc, mai miền Nam.')],'Tết nhà con có những món gì? Con làm gì?','Hôm nay Su tập nói một câu chúc Tết ông bà.'],
+13:['An toàn trên đường',54,'🚸',['Đi đường có nhiều xe nên phải cẩn thận. Su đi bộ trên vỉa hè, qua đường ở nơi có vạch kẻ đường hoặc đèn tín hiệu và phải có người lớn dắt tay.','Đèn đỏ dừng, đèn vàng chậm lại, đèn xanh được đi. Ngồi xe máy phải đội mũ bảo hiểm, ngồi ô tô phải thắt dây an toàn. Không chơi, không chạy ngoài đường.'],
+ [QQ('Đèn đỏ báo hiệu gì?','Dừng lại',['Đi tiếp','Chạy nhanh'],'Đỏ là dừng.'),QQ('Qua đường Su cần ai dắt?','Người lớn',['Một mình','Bạn nhỏ'],'Có người lớn mới an toàn.'),QQ('Ngồi xe máy cần gì để an toàn?','Mũ bảo hiểm',['Nón vải','Không cần gì'],'Mũ bảo hiểm bảo vệ đầu.'),QQ('Nên đi bộ ở đâu?','Vỉa hè',['Giữa đường','Sát xe'],'Vỉa hè an toàn cho người đi bộ.')],'Con qua đường như thế nào?','Hôm nay Su nhìn đèn giao thông và đợi đèn xanh khi qua đường cùng người lớn.'],
+14:['Ôn tập chủ đề Cộng đồng địa phương',58,'🏘️',['Ôn lại: quang cảnh nơi em sống, những người lao động, ngày Tết và an toàn trên đường.','Su biết kính trọng người lao động, yêu quê hương và an toàn khi ra đường.'],
+ [QQ('Nông dân làm công việc gì?','Trồng lúa, rau, nuôi gà vịt',['Chữa bệnh','Dạy học'],'Nông dân làm ra lương thực.'),QQ('Đèn xanh nghĩa là gì?','Được đi (khi an toàn)',['Dừng','Quay đầu'],'Xanh là đi.'),QQ('Tết là dịp để làm gì?','Sum họp gia đình',['Đi học','Làm bài'],'Cả nhà đoàn tụ.'),QQ('Rác nên bỏ ở đâu?','Thùng rác',['Ra đường','Xuống ao'],'Giữ xóm sạch.')],'Con kể một nghề mà con thích và vì sao.','Hôm nay Su kể cho em Kem nghe về nghề mà Su thích.'],
+15:['Cây xung quanh em',60,'🌳',['Cây có nhiều loại: cây rau, cây ăn quả, cây hoa, cây lấy gỗ, cây bóng mát. Cây nào cũng có rễ, thân, lá, hoa và quả.','Rễ hút nước và giữ cây đứng vững, thân đưa nước nuôi cây, lá giúp cây ăn nắng, hoa sẽ thành quả. Cây cho Su bóng mát, không khí trong lành, thức ăn và gỗ.'],
+ [QQ('Bộ phận nào của cây hút nước từ đất?','Rễ',['Lá','Hoa'],'Rễ nằm dưới đất hút nước.'),QQ('Cây cam, cây xoài thuộc loại nào?','Cây ăn quả',['Cây rau','Cây hoa'],'Cho quả ngọt.'),QQ('Cây bóng mát cho ta gì?','Bóng râm mát, không khí trong lành',['Nhiều tiếng ồn','Khói bụi'],'Cây giúp không khí sạch.'),QQ('Rau cải thuộc loại cây nào?','Cây rau',['Cây gỗ','Cây hoa'],'Ta ăn lá rau cải.')],'Con kể tên 3 loại cây con biết.','Hôm nay Su quan sát một cái cây và đếm xem nó có mấy bộ phận.'],
+16:['Chăm sóc và bảo vệ cây trồng',66,'🪴',['Cây cần được chăm sóc: tưới nước, nhổ cỏ, bón phân, bắt sâu, cho cây có ánh sáng. Cây được chăm sóc thì lớn nhanh, xanh tốt.','Su không bẻ cành, hái hoa, giẫm lên cỏ, vẽ bậy lên thân cây. Su cùng bà trồng cây, tưới cây và nhắc bạn bảo vệ cây xanh.'],
+ [QQ('Cây cần gì để sống tốt?','Nước, ánh sáng, đất tốt',['Chỉ bóng tối','Chỉ kẹo'],'Cây cũng cần được chăm sóc.'),QQ('Việc làm nào bảo vệ cây?','Tưới nước, nhổ cỏ',['Bẻ cành','Giẫm lên cây'],'Bảo vệ cây xanh.'),QQ('Thấy bạn bẻ cành cây trong vườn trường, Su làm gì?','Nhắc bạn không bẻ',['Bẻ cùng bạn','Làm ngơ'],'Nhắc nhở nhẹ nhàng.'),QQ('Vì sao cần trồng nhiều cây xanh?','Cho bóng mát, không khí sạch',['Để cây đổ','Để nhà chật'],'Cây xanh có ích.')],'Nhà con có cây gì? Ai chăm sóc?','Hôm nay Su tưới một chậu cây cùng bà nội.'],
+17:['Con vật quanh em',70,'🐶',['Có nhiều loại con vật: con vật nuôi trong nhà như chó, mèo, gà, lợn; con vật sống trong rừng như hổ, voi, khỉ; con vật sống dưới nước như cá, tôm, cua.','Con vật có các bộ phận: đầu, mình, chân (hoặc vây, cánh), đuôi. Có con bay, có con bơi, có con chạy, có con bò. Có con ăn cỏ, có con ăn thịt.'],
+ [QQ('Con vật nào là vật nuôi trong nhà?','Con mèo',['Con hổ','Con voi'],'Mèo nuôi trong nhà.'),QQ('Con nào sống dưới nước?','Con cá',['Con gà','Con chim'],'Cá sống dưới nước.'),QQ('Con nào biết bay?','Con chim',['Con chó','Con cá'],'Chim có cánh để bay.'),QQ('Con trâu, con bò ăn gì?','Cỏ',['Thịt','Cá'],'Trâu bò ăn cỏ.')],'Con kể tên con vật con thích và vì sao.','Hôm nay Su vẽ một con vật rồi kể cho bố mẹ nghe về nó.'],
+18:['Chăm sóc và bảo vệ vật nuôi',76,'🐕',['Vật nuôi như chó, mèo, gà, lợn cần được cho ăn, uống nước sạch, dọn chuồng, tắm cho sạch, tiêm phòng khi bị bệnh. Chăm sóc vật nuôi tốt thì chúng khoẻ mạnh.','Su yêu quý vật nuôi nhưng cũng phải cẩn thận: không trêu chó mèo khi đang ăn, không lại gần chó lạ, rửa tay sau khi chơi với vật nuôi.'],
+ [QQ('Vật nuôi cần gì mỗi ngày?','Thức ăn, nước sạch, chuồng sạch',['Chỉ đồ chơi','Bị bỏ đói'],'Chăm sóc vật nuôi.'),QQ('Sau khi chơi với chó mèo, Su phải làm gì?','Rửa tay sạch',['Ăn luôn','Lau tay vào áo'],'Giữ vệ sinh.'),QQ('Gặp chó lạ, Su nên làm gì?','Không lại gần',['Vuốt ve','Trêu chọc'],'Chó lạ có thể cắn.'),QQ('Việc làm nào là yêu quý vật nuôi?','Cho ăn đúng giờ, tắm sạch',['Đánh chó','Nhốt mãi không cho nước'],'Đối xử tốt với vật nuôi.')],'Nhà con có con vật nuôi nào? Con chăm sóc thế nào?','Hôm nay Su giúp cho vật nuôi ăn hoặc uống nước (nếu nhà có).'],
+19:['Ôn tập chủ đề Thực vật và động vật',80,'🌿',['Ôn lại: cây có rễ, thân, lá, hoa, quả; con vật có nhiều loại; ta phải chăm sóc và bảo vệ cây trồng, vật nuôi.','Cây xanh và con vật làm cuộc sống thêm tươi đẹp. Su yêu thiên nhiên, yêu thương con vật.'],
+ [QQ('Bộ phận nào giúp cây đứng vững?','Rễ',['Hoa','Quả'],'Rễ bám chặt vào đất.'),QQ('Con vật nào là vật nuôi?','Con gà',['Con hổ','Con voi'],'Gà nuôi trong nhà.'),QQ('Việc làm nào bảo vệ cây?','Tưới nước',['Bẻ cành','Giẫm cỏ'],'Chăm sóc cây.'),QQ('Nên cư xử với vật nuôi thế nào?','Yêu thương, cho ăn đủ',['Đánh đập','Bỏ đói'],'Yêu thương vật nuôi.')],'Con thích cây nào, con vật nào nhất?','Hôm nay Su làm một việc tốt cho cây hoặc con vật.'],
+20:['Cơ thể em',82,'🧍',['Cơ thể Su có ba phần chính: đầu, mình và tay chân. Đầu có mắt, mũi, miệng, tai. Mình có ngực, bụng, lưng. Tay có bàn tay, ngón tay; chân có bàn chân, ngón chân.','Mỗi bộ phận làm một việc: mắt để nhìn, tai để nghe, mũi để ngửi, miệng để nói và ăn, tay để cầm nắm, chân để đi. Su giữ gìn cơ thể sạch sẽ, khoẻ mạnh.'],
+ [QQ('Cơ thể có mấy phần chính?','3 phần: đầu, mình, tay chân',['2 phần','5 phần'],'Đầu, mình và tay chân.'),QQ('Mắt dùng để làm gì?','Nhìn',['Nghe','Ngửi'],'Mắt nhìn thấy.'),QQ('Chân dùng để làm gì?','Đi, đứng, chạy',['Nhìn','Nghe'],'Chân giúp ta di chuyển.'),QQ('Để cơ thể khoẻ mạnh Su cần làm gì?','Ăn uống đủ, tập thể dục, vệ sinh',['Thức khuya','Ăn nhiều kẹo'],'Chăm sóc cơ thể.')],'Con chỉ và gọi tên các bộ phận cơ thể.','Hôm nay Su vừa hát vừa chỉ các bộ phận cơ thể cho em Kem.'],
+21:['Các giác quan của cơ thể',88,'👀',['Su có 5 giác quan: mắt nhìn, tai nghe, mũi ngửi, lưỡi nếm và da cảm nhận nóng lạnh, mềm cứng. Nhờ giác quan, Su biết mọi thứ xung quanh.','Su bảo vệ giác quan: không dụi mắt bằng tay bẩn, không đọc sách chỗ thiếu sáng, không ngoáy tai, không xem ti vi quá lâu, tránh tiếng ồn, không đưa vật lạ vào mũi.'],
+ [QQ('Mũi giúp Su làm gì?','Ngửi mùi',['Nhìn','Nghe'],'Mũi ngửi mùi hương.'),QQ('Lưỡi giúp Su biết gì?','Vị ngọt, mặn, chua, đắng',['Màu sắc','Âm thanh'],'Lưỡi nếm.'),QQ('Việc nào giữ gìn đôi mắt?','Đọc sách nơi đủ sáng',['Xem ti vi thật lâu','Dụi mắt bằng tay bẩn'],'Bảo vệ mắt.'),QQ('Da giúp Su biết điều gì?','Nóng, lạnh, đau',['Mùi','Âm thanh'],'Da cảm nhận.')],'Su dùng giác quan nào để nghe mẹ gọi?','Hôm nay Su nhắm mắt, đoán vật bằng tai hoặc mũi cùng bố mẹ.'],
+22:['Ăn, uống hằng ngày',94,'🍚',['Mỗi ngày Su cần ăn nhiều loại thức ăn: cơm, bánh mì (cho năng lượng), thịt cá trứng sữa (cho cơ thể lớn), rau củ quả (cho cơ thể khoẻ). Su cần uống đủ nước.','Su ăn đủ ba bữa, ăn chậm nhai kĩ, rửa tay trước khi ăn, ăn rau và hoa quả, uống nước sạch, ăn ít bánh kẹo, nước ngọt. Không ăn đồ ôi thiu.'],
+ [QQ('Thức ăn nào giúp cơ thể lớn lên?','Thịt, cá, trứng, sữa',['Chỉ kẹo','Chỉ nước ngọt'],'Đạm giúp cơ thể phát triển.'),QQ('Rau, củ, quả giúp Su điều gì?','Khoẻ mạnh, ít ốm',['Béo phì','Đau bụng'],'Rau quả cung cấp vitamin.'),QQ('Su nên uống gì mỗi ngày?','Nước sạch',['Nước ngọt thật nhiều','Không uống gì'],'Nước sạch rất tốt.'),QQ('Trước khi ăn, Su phải làm gì?','Rửa tay sạch',['Chơi đất','Ngậm tay'],'Vệ sinh khi ăn.')],'Hôm nay con ăn những món gì?','Hôm nay Su ăn đủ rau và uống đủ nước.'],
+23:['Vận động và nghỉ ngơi',98,'🏃',['Vận động như chạy nhảy, đá bóng, nhảy dây, tập thể dục giúp cơ thể khoẻ, xương chắc, cao lớn. Nghỉ ngơi và ngủ giúp cơ thể hết mệt và phát triển.','Su chơi vừa sức, không chơi quá lâu, giờ nào việc nấy. Ban đêm ngủ đủ giấc (khoảng 10 tiếng), ban ngày có thể nghỉ trưa. Ngồi học đúng tư thế, không nằm đọc sách.'],
+ [QQ('Vận động giúp cơ thể thế nào?','Khoẻ mạnh, nhanh nhẹn',['Yếu đi','Mệt hơn'],'Vận động rèn luyện cơ thể.'),QQ('Su nên ngủ thế nào?','Đủ giấc, đúng giờ',['Thức khuya','Ngủ ít'],'Ngủ giúp cơ thể phát triển.'),QQ('Khi mệt sau khi chơi, Su nên làm gì?','Nghỉ ngơi, uống nước',['Chơi tiếp thật mạnh','Nhịn uống'],'Nghỉ để lấy sức.'),QQ('Ngồi học đúng tư thế là thế nào?','Lưng thẳng, mắt cách vở một gang tay',['Nằm đọc','Cúi sát vở'],'Bảo vệ mắt và cột sống.')],'Con chơi những trò vận động nào mỗi ngày?','Hôm nay Su tập thể dục 10 phút cùng cả nhà.'],
+24:['Tự bảo vệ mình',102,'🛡️',['Su cần biết tự bảo vệ mình: không đi theo người lạ, không nhận quà của người lạ, không để ai chạm vào chỗ kín, không ở một mình ở nơi vắng, biết gọi người lớn khi gặp nguy hiểm.','Su nhớ tên, địa chỉ, số điện thoại của bố mẹ. Khi bị lạc, Su đứng yên tại chỗ hoặc đến chỗ có đông người, nhờ cô chú công an, cô bán hàng hoặc bảo vệ giúp. Su không sợ, kể với người lớn mọi chuyện.'],
+ [QQ('Người lạ rủ Su đi theo, Su nên làm gì?','Nói "Không" và tìm người lớn',['Đi theo','Nhận quà rồi đi theo'],'Không đi theo người lạ.'),QQ('Khi bị lạc, Su nên nhờ ai?','Chú công an hoặc người bán hàng',['Người lạ ngoài chợ','Không ai'],'Tìm người đáng tin.'),QQ('Su cần nhớ gì để khi lạc còn gọi được bố mẹ?','Số điện thoại của bố mẹ',['Giá tiền món ăn','Tên con vật'],'Số điện thoại rất quan trọng.'),QQ('Có người làm Su sợ hãi, Su làm gì?','Kể ngay cho bố mẹ hoặc cô giáo',['Giữ bí mật','Không nói với ai'],'Người lớn sẽ bảo vệ Su.')],'Con còn nhớ số điện thoại của bố mẹ không?','Hôm nay Su đọc lại tên, địa chỉ và số điện thoại của bố hoặc mẹ.'],
+25:['Ôn tập chủ đề Con người và sức khoẻ',106,'💪',['Ôn lại: cơ thể có ba phần, năm giác quan, cần ăn uống đủ chất, vận động, nghỉ ngơi và biết tự bảo vệ mình.','Su giữ cơ thể sạch sẽ, ăn uống lành mạnh, vận động, ngủ đủ và luôn cảnh giác với người lạ.'],
+ [QQ('Cơ quan nào giúp Su nghe?','Tai',['Mắt','Mũi'],'Tai nghe âm thanh.'),QQ('Cần uống gì để khoẻ?','Nước sạch',['Chỉ nước ngọt','Không uống'],'Uống đủ nước.'),QQ('Ngủ đủ giấc giúp gì?','Cơ thể phát triển, khoẻ mạnh',['Mệt hơn','Dễ ốm'],'Ngủ rất quan trọng.'),QQ('Người lạ rủ đi chơi, Su làm gì?','Từ chối và báo người lớn',['Đi theo','Nhận quà'],'Tự bảo vệ mình.')],'Con giữ cơ thể khoẻ mạnh bằng cách nào?','Hôm nay Su thực hiện 3 việc: rửa tay, ăn rau, ngủ đúng giờ.'],
+26:['Cùng khám phá bầu trời',108,'☀️',['Ban ngày Su nhìn thấy Mặt Trời toả sáng và sưởi ấm, thấy mây trắng trên trời. Ban đêm, Su thấy Mặt Trăng, các vì sao lấp lánh.','Mặt Trời mọc ở hướng đông, lặn ở hướng tây. Mặt Trời cho ánh sáng và hơi ấm, rất cần cho cây, con vật và con người. Su không nhìn thẳng vào Mặt Trời vì sẽ hại mắt.'],
+ [QQ('Ban ngày trên trời có gì sáng nhất?','Mặt Trời',['Mặt Trăng','Ngôi sao'],'Mặt Trời cho ánh sáng ban ngày.'),QQ('Ban đêm Su thấy gì trên bầu trời?','Mặt Trăng và các vì sao',['Mặt Trời','Cầu vồng'],'Đêm có trăng sao.'),QQ('Mặt Trời mọc ở hướng nào?','Hướng đông',['Hướng tây','Hướng nam'],'Đông mọc, tây lặn.'),QQ('Su có nên nhìn thẳng vào Mặt Trời không?','Không, hại mắt',['Có, nhìn thật lâu','Có, nhìn qua kính thường'],'Ánh nắng mạnh làm đau mắt.')],'Con thấy Mặt Trăng và các ngôi sao lúc nào?','Hôm nay Su cùng bố mẹ ngắm bầu trời buổi tối.'],
+27:['Thời tiết luôn thay đổi',114,'🌦️',['Thời tiết có thể nắng, mưa, nhiều mây, gió, nóng, lạnh. Thời tiết thay đổi theo ngày và theo mùa trong năm.','Su mặc áo phù hợp: trời nóng mặc đồ mỏng, đội mũ; trời lạnh mặc áo ấm; trời mưa mang ô, áo mưa. Su xem dự báo thời tiết để biết mặc gì, ra ngoài thế nào. Khi có giông sấm, Su vào nhà, không trú dưới gốc cây.'],
+ [QQ('Trời nắng nóng, Su nên làm gì?','Mặc đồ mỏng, đội mũ, uống nước',['Mặc áo bông dày','Ra phơi nắng lâu'],'Tránh say nắng.'),QQ('Trời lạnh, Su nên mặc gì?','Áo ấm',['Áo mỏng','Không mặc gì'],'Giữ ấm cơ thể.'),QQ('Trời mưa to, Su nên mang theo gì?','Ô hoặc áo mưa',['Mũ rơm','Kính râm'],'Tránh bị ướt.'),QQ('Có giông sấm sét, Su nên ở đâu?','Trong nhà',['Dưới gốc cây','Ngoài đồng'],'Sét nguy hiểm ngoài trời.')],'Hôm nay thời tiết thế nào? Con mặc gì?','Hôm nay Su nhìn trời rồi chọn quần áo phù hợp.'],
+28:['Ôn tập chủ đề Trái Đất và bầu trời',120,'🌈',['Ôn lại: Mặt Trời, Mặt Trăng, ngôi sao trên bầu trời và các kiểu thời tiết.','Su biết ăn mặc theo thời tiết và giữ an toàn khi trời nắng, mưa, giông.'],
+ [QQ('Mặt Trời cho chúng ta gì?','Ánh sáng và hơi ấm',['Mưa','Tiếng ồn'],'Cây, con vật, con người cần Mặt Trời.'),QQ('Mây đen, sấm chớp thường báo trước gì?','Mưa giông',['Trời nắng đẹp','Tuyết'],'Giông bão sắp đến.'),QQ('Trời lạnh nên làm gì?','Mặc áo ấm',['Mặc áo mỏng','Ra ngoài tắm'],'Giữ ấm.'),QQ('Ban đêm trên trời có gì?','Trăng và sao',['Mặt Trời','Cầu vồng'],'Đêm có trăng sao.')],'Con thích thời tiết nào nhất? Vì sao?','Hôm nay Su vẽ bầu trời mà Su thích.']
+}};
+// ===== Bộ máy chung cho Đạo đức, Tự nhiên và Xã hội =====
+function subjList(D){screen(`Su chọn bài ${D.name} nhé.`);
+  D.topics.forEach(([t,ks])=>{topic(t);ks.forEach(k=>lesson(`Bài ${k}. ${D.L[k][0]} · sách trang ${D.L[k][1]}`,()=>subj(D,k,0)))})}
+function subj(D,key,k=0,wrong=0){
+  const L=D.L[key],why=L[3],qs=L[4];$('#play').className='choice';
+  if(k<why.length){clear(-1,'vui');$('#play').className='choice';
+    $('#play').append(el('div','label',`${D.name}. Bài ${key}: ${L[0]}`),el('div','eq',L[2]));say(why[k]);
+    return btn(k<why.length-1?'Tiếp theo ▶':'Su làm bài ▶','go',()=>subj(D,key,k+1,wrong))}
+  const i=k-why.length;
+  if(i>=qs.length){clear(-1,'hao');const title=`${D.name}: ${L[0]}`,first=!stat().done.some(d=>d.t===title);
+    logDone(title,L[5]);if(first){const t=load('tasks',[]);if(!t.some(x=>x.t===`${D.name}${key}`)){t.push({t:`${D.name}${key}`,icon:'⭐',task:L[6]});store('tasks',t)}}
+    $('#play').append(el('div','hero me',bear.replace('id="friend"','')),el('div','stars','★'.repeat(Math.max(1,3-Math.floor(wrong/2)))),el('div','parent',`<b>Bố mẹ hỏi con:</b> ${L[5]}<br><b>Việc làm hôm nay:</b> ${L[6]}`));
+    say(wrong?'Su làm xong rồi. Mình cùng nhớ lại những chỗ chưa chắc nhé.':'Su làm đúng cả. Cô khen Su!');
+    btn('Làm lại','soft',()=>subj(D,key,0));btn('Bài khác','go',()=>subjList(D));return}
+  clear(-1,'nghi');const [q,o,r,h]=qs[i];let miss=false;
+  $('#play').append(el('div','label',`${D.name}. Câu ${i+1} / ${qs.length}`),el('div','eq',L[2]),el('div','eq small',q));say(q);
+  choices(o,r,()=>{$('#foot').innerHTML='';say(`Đúng rồi! ${h}`);btn('Tiếp ▶','go',()=>subj(D,key,k+1,wrong+(miss?1:0)))},()=>{miss=true;say(`Su nghĩ lại nhé. ${h}`)});
+}
+// Tiếng Việt tập hai: bài học bám sách. Câu hỏi, từ giải nghĩa, ví dụ do cô soạn; con mở sách để đọc bài.
+const TVL={
+'1.1':{title:'Tôi là học sinh lớp 1',page:4,
+ mo:'Su mở sách Tiếng Việt trang 4. Nhìn tranh bạn nhỏ chống cằm. Su kể cho cô nghe: từ khi đi học, Su thích điều gì và chưa thích điều gì?',
+ doc:'Giờ Su đọc bài "Tôi là học sinh lớp 1" ở trang 4. Su đọc to, tay chỉ từng chữ. Gặp chữ khó thì đọc chậm lại. Đọc xong, Su chạm vào từng từ mới để nghe cô giải thích.',
+ tu:[['đồng phục','Quần áo giống nhau mà cả trường cùng mặc.'],['hãnh diện','Thấy vui và tự hào về mình.'],['chững chạc','Trông đứng đắn, như một bạn đã lớn.']],
+ hoi:[['Bạn Nam đang học ở lớp nào?',['Lớp 1A','Lớp 2A','Lớp 3B'],'Lớp 1A','Bạn Nam học lớp 1A.'],
+  ['Lúc mới vào lớp 1, bạn Nam học gì trước?',['Học chữ cái','Học đi xe đạp','Học bơi'],'Học chữ cái','Đầu năm học, bạn Nam mới học chữ cái.'],
+  ['Bây giờ bạn Nam làm được những gì?',['Đọc truyện tranh và làm toán','Chưa biết gì cả','Chỉ biết chơi'],'Đọc truyện tranh và làm toán','Bây giờ bạn Nam đã đọc được truyện tranh và biết làm toán.']],
+ dien:['Su thấy rất ___ khi được mặc đồng phục đi học.',['hãnh diện','buồn bã','sợ hãi'],'hãnh diện'],
+ ct:[['s hay x?','_ách vở',['s','x'],'s','sách vở'],['s hay x?','_e đạp',['s','x'],'x','xe đạp'],['tr hay ch?','_ăm chỉ',['tr','ch'],'ch','chăm chỉ'],['tr hay ch?','_ường học',['tr','ch'],'tr','trường học']],
+ viet:'Su đi học lớp 1 rất vui.',
+ noi:'Từ khi học lớp 1, Su đã tiến bộ ở chỗ nào? Su kể với bố hoặc mẹ một điều thật nhé.',
+ ask:'Từ khi vào lớp 1, con đã giỏi lên điều gì?'}
+};
+
+TVL['1.2']={title:'Đôi tai xấu xí',page:8,
+ mo:'Su mở sách trang 8. Nhìn các con vật trong tranh. Mỗi con có điều gì đặc biệt? Su nói cho cô nghe nhé.',
+ doc:'Su đọc bài "Đôi tai xấu xí" ở trang 8. Đọc to, chậm, tay chỉ từng chữ. Xong rồi, Su chạm vào từng từ mới để nghe cô giải thích.',
+ tu:[['động viên','Nói để người khác vững tin và có thêm sức mạnh.'],['quên khuấy','Quên hẳn đi, không nhớ chút nào.'],['suỵt','Tiếng ra hiệu cho mọi người giữ im lặng.'],['tấm tắc','Khen mãi vì thấy rất thích.']],
+ hoi:[['Vì sao bạn thỏ buồn?',['Vì bị bạn chê đôi tai','Vì bị lạc mẹ','Vì bị ốm'],'Vì bị bạn chê đôi tai','Thỏ buồn vì bị các bạn chê đôi tai dài và to.'],
+  ['Khi cả nhóm quên đường về, thỏ làm gì?',['Dỏng tai nghe tiếng gọi','Ngồi khóc','Chạy thật nhanh'],'Dỏng tai nghe tiếng gọi','Thỏ dỏng tai lên nghe và nhận ra tiếng bố gọi.'],
+  ['Nhờ đâu cả nhóm tìm được đường về nhà?',['Nhờ đôi tai thính của thỏ','Nhờ trời sáng','Nhờ mặt trăng'],'Nhờ đôi tai thính của thỏ','Nhờ đôi tai thính của thỏ mà cả nhóm về được nhà.']],
+ dien:['Chú mèo có đôi tai ___ nên nghe được tiếng chuột.',['thính','buồn','chậm'],'thính'],
+ ct:[['ng hay ngh?','_ỉ ngơi',['ng','ngh'],'ngh','nghỉ ngơi'],['g hay gh?','_ế gỗ',['g','gh'],'gh','ghế gỗ'],['ng hay ngh?','_ày mai',['ng','ngh'],'ng','ngày mai']],
+ viet:'Đôi tai của thỏ rất thính.',
+ noi:'Su thấy mình có điều gì đặc biệt và đáng yêu? Su kể với bố hoặc mẹ nhé.',
+ ask:'Con thích điều gì ở bản thân mình?'};
+TVL['1.3']={title:'Bạn của gió',page:12,
+ mo:'Su mở sách trang 12. Nhìn ba bức tranh: chong chóng, cánh diều, thuyền buồm. Nhờ đâu mà chúng chuyển động được? Su nói cho cô nghe.',
+ doc:'Đây là một bài thơ. Su mở trang 12 và đọc to, ngắt nhịp ở cuối mỗi dòng thơ. Su đọc xong thì chạm vào từ mới để nghe cô giải thích.',
+ tu:[['lùa','Gió thổi len qua, làm cho cành lá lay động.'],['hoài','Mãi mãi, không thôi.'],['vòm lá','Chỗ lá cây xoè ra phủ lên như một cái mái.'],['biếc','Màu xanh đậm và đẹp.']],
+ hoi:[['Trong bài thơ, gió đi tìm bạn bằng cách nào?',['Bay theo cánh chim, lùa trong tán lá','Ngủ trong chăn','Ngồi chờ ở nhà'],'Bay theo cánh chim, lùa trong tán lá','Gió bay theo cánh chim và lùa qua tán lá để tìm bạn.'],
+  ['Gió làm gì khi nhớ bạn?',['Gõ cửa và đẩy sóng dâng cao','Đi ngủ','Khóc to'],'Gõ cửa và đẩy sóng dâng cao','Nhớ bạn quá, gió gõ cửa hoài và đẩy sóng lên cao.'],
+  ['Khi gió đi vắng thì lá thế nào?',['Buồn, lặng im','Reo vui','Chạy đi chơi'],'Buồn, lặng im','Gió đi vắng thì lá buồn và lặng im.']],
+ dien:['Nhờ có ___, cánh diều bay lên cao.',['gió','mưa','tuyết'],'gió'],
+ ct:[['c hay k?','_ái kéo',['c','k'],'c','cái kéo'],['c hay k?','_ẻ vở',['c','k'],'k','kẻ vở'],['ch hay tr?','_ái chổi',['ch','tr'],'ch','cái chổi']],
+ viet:'Gió làm cánh diều bay cao.',
+ noi:'Nếu gió là bạn của Su, Su sẽ nói gì với gió? Su nói với bố hoặc mẹ nhé.',
+ ask:'Con muốn nói gì với bạn gió?'};
+TVL['1.4']={title:'Giải thưởng tình bạn',page:14,
+ mo:'Su mở sách trang 14. Nhìn tranh hai bạn nhỏ đang chạy đua. Su đoán xem chuyện gì sẽ xảy ra?',
+ doc:'Su đọc bài "Giải thưởng tình bạn" ở trang 14 và 15. Đọc to, chậm, gặp chữ khó thì dừng lại đánh vần. Xong rồi chạm vào từ mới để nghe cô giải thích.',
+ tu:[['vạch xuất phát','Đường kẻ nơi mọi người đứng chuẩn bị chạy.'],['trọng tài','Người ra hiệu lệnh và chấm cuộc thi.'],['ngã oạch','Ngã mạnh xuống đất.']],
+ hoi:[['Hai bạn trong câu chuyện là ai?',['Nai và hoẵng','Thỏ và cáo','Gấu và voi'],'Nai và hoẵng','Đôi bạn trong chuyện là nai và hoẵng.'],
+  ['Vì sao hoẵng bị ngã?',['Vì vấp phải hòn đá','Vì trời mưa','Vì bị ốm'],'Vì vấp phải hòn đá','Hoẵng bị vấp phải một hòn đá nên ngã oạch.'],
+  ['Khi hoẵng ngã, nai đã làm gì?',['Dừng lại đỡ bạn dậy','Chạy thẳng về đích','Đứng cười'],'Dừng lại đỡ bạn dậy','Nai vội dừng lại, đỡ bạn đứng dậy.']],
+ dien:['Bạn ngã, em nên ___ bạn dậy.',['đỡ','chê','bỏ mặc'],'đỡ'],
+ ct:[['ch hay tr?','_ạy đua',['ch','tr'],'ch','chạy đua'],['ch hay tr?','_ọng tài',['ch','tr'],'tr','trọng tài'],['s hay x?','_uất phát',['s','x'],'x','xuất phát']],
+ viet:'Nai đỡ hoẵng đứng dậy.',
+ noi:'Có lần nào Su giúp một người bạn khi bạn bị ngã hoặc gặp khó khăn không? Su kể với bố mẹ nhé.',
+ ask:'Con đã giúp bạn việc gì?'};
+TVL['1.5']={title:'Sinh nhật của voi con',page:18,
+ mo:'Su mở sách trang 18. Nhìn tranh các con vật. Su nói tên từng con vật và nói xem chúng đang làm gì.',
+ doc:'Su đọc bài "Sinh nhật của voi con" ở trang 18 và 19. Đọc to, rõ, ngắt nghỉ ở dấu chấm. Xong rồi chạm vào từ mới để nghe cô giải thích.',
+ tu:[['ngoạm','Há miệng cắn một miếng to.'],['tiết mục','Một phần biểu diễn trong buổi vui.'],['mỏ khoằm','Mỏ cong cong như cái móc.'],['huơ vòi','Voi đưa vòi qua lại trên không.']],
+ hoi:[['Hôm đó là ngày gì của voi con?',['Sinh nhật','Tết','Ngày đi học'],'Sinh nhật','Hôm đó là sinh nhật của voi con.'],
+  ['Voi con làm gì để cảm ơn các bạn?',['Huơ vòi mấy vòng','Chạy đi mất','Ngủ say'],'Huơ vòi mấy vòng','Voi con huơ vòi mấy vòng để cảm ơn các bạn.'],
+  ['Sinh nhật của voi con như thế nào?',['Rất vui','Rất buồn','Rất vắng vẻ'],'Rất vui','Sinh nhật của voi con vui ơi là vui.']],
+ dien:['Em rất ___ khi được các bạn chúc mừng sinh nhật.',['vui','giận','sợ'],'vui'],
+ ct:[['ch hay tr?','_úc mừng',['ch','tr'],'ch','chúc mừng'],['d hay gi?','_ành quà',['d','gi'],'d','dành quà'],['s hay x?','_inh nhật',['s','x'],'s','sinh nhật']],
+ viet:'Các bạn chúc mừng sinh nhật voi con.',
+ noi:'Su thử nói một lời chúc mừng sinh nhật tặng một người bạn của Su nhé. Nói với bố hoặc mẹ.',
+ ask:'Con đã chúc bạn câu gì?'};
+TVL['2.1']={title:'Nụ hôn trên bàn tay',page:24,
+ mo:'Su mở sách trang 24. Nhìn tranh mẹ và bạn nhỏ. Su đoán xem bạn nhỏ đang cảm thấy thế nào?',
+ doc:'Su đọc bài "Nụ hôn trên bàn tay" ở trang 24 và 25. Đọc to, rõ, gặp lời nói của mẹ và của Nam thì đọc bằng giọng nhẹ nhàng. Xong rồi chạm vào từ mới nhé.',
+ tu:[['hồi hộp','Tim đập nhanh vì chờ đợi hoặc lo lắng.'],['nhẹ nhàng','Làm rất khẽ, rất dịu dàng.'],['thủ thỉ','Nói nhỏ nhẹ, thân mật.'],['tung tăng','Vui vẻ, nhảy nhót bước đi.']],
+ hoi:[['Ngày đầu đi học, bạn Nam cảm thấy thế nào?',['Rất hồi hộp','Rất buồn ngủ','Rất tức giận'],'Rất hồi hộp','Ngày đầu đi học, Nam hồi hộp lắm.'],
+  ['Mẹ dặn Nam làm gì khi lo lắng?',['Úp bàn tay có nụ hôn lên má','Khóc thật to','Chạy về nhà'],'Úp bàn tay có nụ hôn lên má','Mẹ dặn: khi lo lắng, hãy úp bàn tay có nụ hôn lên má.'],
+  ['Sau khi nghe mẹ dặn, Nam làm gì cho mẹ?',['Đặt một nụ hôn vào bàn tay mẹ','Tặng mẹ một bông hoa','Vẽ tranh tặng mẹ'],'Đặt một nụ hôn vào bàn tay mẹ','Nam cũng đặt một nụ hôn vào bàn tay mẹ.']],
+ dien:['Mỗi khi em bị ốm, mẹ rất ___ chăm sóc em.',['dịu dàng','giận dữ','lười biếng'],'dịu dàng'],
+ ct:[['ng hay ngh?','_ày đầu tiên',['ng','ngh'],'ng','ngày đầu tiên'],['ch hay tr?','_ào mẹ',['ch','tr'],'ch','chào mẹ'],['g hay gh?','_ần mẹ',['g','gh'],'g','gần mẹ']],
+ viet:'Mẹ đặt nụ hôn vào bàn tay con.',
+ noi:'Mẹ hoặc người thân đã làm gì để Su thấy ấm áp, yên tâm? Su kể với bố mẹ nhé.',
+ ask:'Ai làm cho con thấy ấm áp và yên tâm?'};
+TVL['2.2']={title:'Làm anh',page:28,
+ mo:'Su mở sách trang 28. Nhìn tranh hai anh em. Su đoán xem người anh và em bé đang nói gì với nhau.',
+ doc:'Đây là bài thơ. Su đọc to bài "Làm anh" ở trang 28, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['dỗ dành','Nói dịu dàng để em bé nín khóc.'],['dịu dàng','Nhẹ nhàng, dễ thương.']],
+ hoi:[['Khi em bé khóc, người anh làm gì?',['Dỗ dành em','Bỏ đi chỗ khác','Khóc theo'],'Dỗ dành em','Em bé khóc thì anh phải dỗ dành.'],
+  ['Khi mẹ cho quà bánh, người anh làm gì?',['Chia cho em phần hơn','Giữ hết cho mình','Giấu đi'],'Chia cho em phần hơn','Anh chia cho em phần hơn.'],
+  ['Theo bài thơ, làm anh thế nào?',['Khó nhưng vui','Chỉ toàn buồn','Rất dễ, không cần cố'],'Khó nhưng vui','Bài thơ nói làm anh khó nhưng vui.']],
+ dien:['Chị phải ___ em khi em bị ngã.',['đỡ dậy','chê','bỏ mặc'],'đỡ dậy'],
+ ct:[['d hay gi?','_ỗ dành',['d','gi'],'d','dỗ dành'],['d hay gi?','_ịu dàng',['d','gi'],'d','dịu dàng'],['ch hay tr?','_ơi đồ chơi',['ch','tr'],'ch','chơi đồ chơi']],
+ viet:'Chị yêu em, em yêu chị.',
+ noi:'Su kể cho bố mẹ nghe: Su đã làm gì để giúp em Kem và em Thành?',
+ ask:'Con đã giúp em việc gì?'};
+TVL['2.3']={title:'Cả nhà đi chơi núi',page:30,
+ mo:'Su mở sách trang 30. Nhìn tranh gia đình. Gia đình trong tranh có những ai? Họ có vui không? Su nói cho cô nghe.',
+ doc:'Su đọc bài "Cả nhà đi chơi núi" ở trang 30 và 31. Đọc to, chậm, ngắt ở dấu chấm. Xong rồi chạm vào từ mới nhé.',
+ tu:[['tuýp thuốc','Ống nhỏ đựng thuốc.'],['côn trùng','Những con vật nhỏ như muỗi, kiến.'],['huỳnh huỵch','Tiếng chạy bước nặng và nhanh.'],['khúc khuỷu','Đường cong gập ghềnh, không thẳng.']],
+ hoi:[['Hai anh em Nam và Đức được bố mẹ cho đi đâu?',['Đi chơi núi','Đi biển','Đi siêu thị'],'Đi chơi núi','Bố mẹ cho Nam và Đức đi chơi núi.'],
+  ['Hôm trước, mẹ thức khuya để làm gì?',['Chuẩn bị đồ cho chuyến đi','Xem ti vi','Làm bài tập'],'Chuẩn bị đồ cho chuyến đi','Mẹ thức khuya chuẩn bị quần áo, đồ ăn, nước uống cho chuyến đi.'],
+  ['Đường dốc và khúc khuỷu thì bố làm gì?',['Cõng bạn Đức','Bế mẹ','Dừng lại nghỉ'],'Cõng bạn Đức','Bố phải cõng Đức.']],
+ dien:['Đường lên núi rất ___, phải đi chậm.',['dốc','phẳng','mịn'],'dốc'],
+ ct:[['s hay x?','_ách ba lô',['s','x'],'x','xách ba lô'],['ch hay tr?','_ân núi',['ch','tr'],'ch','chân núi'],['s hay x?','_ung sướng',['s','x'],'s','sung sướng']],
+ viet:'Cả nhà đi chơi núi rất vui.',
+ noi:'Su kể một lần Su đi chơi cùng gia đình. Su đi đâu? Su thích nhất điều gì?',
+ ask:'Con thích nhất điều gì khi đi chơi cùng cả nhà?'};
+TVL['2.4']={title:'Quạt cho bà ngủ',page:34,
+ mo:'Su mở sách trang 34. Nhìn tranh. Su thấy cảnh gì? Khi người thân bị ốm, Su thường làm gì?',
+ doc:'Đây là bài thơ. Su đọc to bài "Quạt cho bà ngủ" ở trang 34, giọng nhẹ nhàng như sợ làm bà thức giấc. Xong rồi chạm vào từ mới nhé.',
+ tu:[['thiu thiu','Gần như ngủ, mắt sắp nhắm lại.'],['lim dim','Mắt khép hờ, chưa ngủ hẳn.'],['lặng','Yên, không có tiếng động.']],
+ hoi:[['Bạn nhỏ nhờ chích chòe điều gì?',['Đừng hót nữa để bà ngủ','Hót to lên','Bay đi chơi'],'Đừng hót nữa để bà ngủ','Bà đang ốm nên bạn nhỏ xin chích chòe đừng hót.'],
+  ['Bạn nhỏ làm gì lúc bà ngủ?',['Quạt cho bà','Chơi đùa','Xem ti vi'],'Quạt cho bà','Bạn nhỏ vẫy quạt thật đều cho bà ngủ.'],
+  ['Bạn nhỏ trong bài thơ là người thế nào?',['Thương bà, biết chăm sóc','Hay làm ồn','Không quan tâm'],'Thương bà, biết chăm sóc','Bạn nhỏ rất thương bà và biết chăm sóc bà.']],
+ dien:['Bà ốm, em khẽ khàng quạt cho bà ___.',['ngủ','chạy','hát to'],'ngủ'],
+ ct:[['ng hay ngh?','_ủ ngon',['ng','ngh'],'ng','ngủ ngon'],['ch hay tr?','_ăm sóc',['ch','tr'],'ch','chăm sóc'],['ng hay ngh?','_ỉ ngơi',['ng','ngh'],'ngh','nghỉ ngơi']],
+ viet:'Cháu quạt cho bà ngủ.',
+ noi:'Su thương bà thế nào? Su kể một việc Su làm khi bà hoặc người thân mệt.',
+ ask:'Con đã làm gì khi người thân mệt?'};
+TVL['2.5']={title:'Bữa cơm gia đình',page:36,
+ mo:'Su mở sách trang 36. Nhìn tranh. Su thấy cả nhà làm gì? Su có thích bữa cơm gia đình không?',
+ doc:'Su đọc bài "Bữa cơm gia đình" ở trang 36 và 37. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['liên hoan','Cùng nhau ăn uống vui vẻ trong dịp đặc biệt.'],['quây quần','Cùng ngồi bên nhau, ấm cúng.']],
+ hoi:[['Ngày Gia đình Việt Nam là ngày nào?',['Ngày 28 tháng 6','Ngày 1 tháng 1','Ngày 5 tháng 9'],'Ngày 28 tháng 6','Ngày Gia đình Việt Nam là ngày 28 tháng 6.'],
+  ['Hôm đó, bố làm việc gì?',['Dọn nhà, rửa xoong nồi','Đi chợ','Đọc báo'],'Dọn nhà, rửa xoong nồi','Bố dọn nhà, rửa xoong nồi, cốc chén.'],
+  ['Vì sao bạn Chi rất vui?',['Cả nhà quây quần bên nhau','Được đi chơi xa','Được nghỉ học'],'Cả nhà quây quần bên nhau','Cả nhà quây quần bên nhau nên Chi rất vui.']],
+ dien:['Buổi tối, cả nhà em ___ bên mâm cơm.',['quây quần','chạy nhảy','cãi nhau'],'quây quần'],
+ ct:[['ng hay ngh?','_ày lễ',['ng','ngh'],'ng','ngày lễ'],['x hay s?','_oong nồi',['x','s'],'x','xoong nồi'],['ch hay tr?','_ợ rau',['ch','tr'],'ch','chợ rau']],
+ viet:'Cả nhà quây quần bên mâm cơm.',
+ noi:'Bữa cơm nhà mình có những ai? Mỗi người làm một việc gì? Su kể với bố mẹ nhé.',
+ ask:'Cả nhà mình giúp nhau làm gì trong bữa cơm?'};
+TVL['2.6']={title:'Ngôi nhà',page:40,
+ mo:'Su mở sách trang 40. Su đọc câu đố ở đầu bài rồi đoán xem: cái gì giúp mình tránh nắng, tránh mưa?',
+ doc:'Đây là bài thơ. Su đọc to bài "Ngôi nhà" ở trang 40 và 41, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['xao xuyến','Lòng thấy rung động, bồi hồi.'],['lảnh lót','Tiếng chim hót cao, trong và vui tai.'],['mộc mạc','Giản dị, không cầu kỳ.']],
+ hoi:[['Trước ngõ nhà bạn nhỏ có gì?',['Hàng xoan','Cái ao','Cây cầu'],'Hàng xoan','Trước ngõ nhà bạn nhỏ có hàng xoan.'],
+  ['Tiếng chim hót ở đầu hồi thế nào?',['Lảnh lót','Rất khàn','Rất nhỏ'],'Lảnh lót','Tiếng chim hót lảnh lót.'],
+  ['Bạn nhỏ yêu ngôi nhà như yêu gì?',['Đất nước','Con đường','Chiếc xe'],'Đất nước','Bạn nhỏ yêu ngôi nhà như yêu đất nước.']],
+ dien:['Em yêu ngôi nhà ___ của em.',['mộc mạc','ồn ào','lạnh lẽo'],'mộc mạc'],
+ ct:[['ch hay tr?','_im hót',['ch','tr'],'ch','chim hót'],['s hay x?','_ây nhà',['s','x'],'x','xây nhà'],['ng hay ngh?','_õ nhà',['ng','ngh'],'ng','ngõ nhà']],
+ viet:'Em yêu ngôi nhà của em.',
+ noi:'Su thích nhất điều gì ở ngôi nhà của Su? Su kể với bố hoặc mẹ nhé.',
+ ask:'Con thích nhất điều gì ở nhà mình?'};
+
+TVL['3.1']={title:'Tôi đi học',page:44,
+ mo:'Su mở sách trang 44. Nhìn tranh. Bạn nào giống Su trong ngày đầu đi học? Ngày đầu đi học của Su có gì đáng nhớ? Su kể cho cô nghe.',
+ doc:'Su đọc bài "Tôi đi học" ở trang 45. Đọc to, chậm, nhẹ nhàng như đang nhớ lại. Xong rồi chạm vào từ mới nhé.',
+ tu:[['buổi mai','Buổi sáng sớm.'],['âu yếm','Thương yêu, dịu dàng.'],['bỡ ngỡ','Lạ lẫm, chưa quen.'],['nép','Đứng sát vào người khác vì ngại.']],
+ hoi:[['Ngày đầu đi học, bạn nhỏ thấy cảnh vật xung quanh thế nào?',['Có nhiều thay đổi, thấy lạ','Vẫn y như mọi ngày','Rất đáng sợ'],'Có nhiều thay đổi, thấy lạ','Cảnh vật xung quanh đều thay đổi, bạn nhỏ thấy lạ.'],
+  ['Các học trò mới bỡ ngỡ đã làm gì?',['Đứng nép bên người thân','Chạy khắp sân','Khóc ầm lên'],'Đứng nép bên người thân','Các bạn bỡ ngỡ đứng nép bên người thân.'],
+  ['Bạn nhỏ thấy người bạn ngồi bên thế nào?',['Chưa quen nhưng không thấy xa lạ','Rất đáng ghét','Rất đáng sợ'],'Chưa quen nhưng không thấy xa lạ','Bạn nhỏ thấy bạn ngồi bên chưa quen mà không xa lạ.']],
+ dien:['Cô giáo ___ nhìn các bạn chơi ở sân trường.',['âu yếm','giận dữ','lạnh lùng'],'âu yếm'],
+ ct:[['s hay x?','_ân trường',['s','x'],'s','sân trường'],['ch hay tr?','_ường làng',['ch','tr'],'tr','trường làng'],['g hay gh?','_ế ngồi',['g','gh'],'gh','ghế ngồi']],
+ viet:'Hôm nay em đi học.',
+ noi:'Ngày đầu đi học lớp 1, Su thấy thế nào? Ai đưa Su đi? Su kể với bố mẹ nhé.',
+ ask:'Ngày đầu đi học con nhớ nhất điều gì?'};
+TVL['3.2']={title:'Đi học',page:48,
+ mo:'Su mở sách trang 48. Nhìn tranh các bạn nhỏ đi đến trường. Các bạn trông như thế nào? Su nói về cảm xúc của Su mỗi ngày đi học.',
+ doc:'Đây là bài thơ. Su đọc to bài "Đi học" ở trang 48, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['nương','Đất trồng trọt ở vùng đồi núi.'],['thầm thì','Nói rất nhỏ, như thì thầm.']],
+ hoi:[['Vì sao hôm nay bạn nhỏ đi học một mình?',['Vì mẹ đi làm nương','Vì bạn nhỏ trốn học','Vì được nghỉ'],'Vì mẹ đi làm nương','Hôm nay mẹ đi nương nên bạn nhỏ đi học một mình.'],
+  ['Trường của bạn nhỏ như thế nào?',['Nhỏ, nằm giữa rừng cây','To, giữa thành phố','Ở trên biển'],'Nhỏ, nằm giữa rừng cây','Trường nhỏ nằm lặng giữa rừng cây.'],
+  ['Trên đường đi học bạn nhỏ thấy gì?',['Hương rừng thơm, nước suối trong','Xe cộ đông đúc','Nhiều cửa hàng'],'Hương rừng thơm, nước suối trong','Đường đi học có hương rừng thơm, nước suối trong thầm thì.']],
+ dien:['Bạn nhỏ rất ___ khi được cô giáo dạy hát.',['vui','sợ','chán'],'vui'],
+ ct:[['ng hay ngh?','_ỉ hè',['ng','ngh'],'ngh','nghỉ hè'],['ch hay tr?','_ưa nắng',['ch','tr'],'tr','trưa nắng'],['c hay k?','_ẻ chỉ',['c','k'],'k','kẻ chỉ']],
+ viet:'Em đi học mỗi ngày.',
+ noi:'Mỗi ngày đi học, Su thấy vui nhất lúc nào? Su kể với bố hoặc mẹ nhé.',
+ ask:'Con vui nhất lúc nào ở trường?'};
+TVL['3.3']={title:'Hoa yêu thương',page:50,
+ mo:'Su mở sách trang 50. Nhìn tranh cô giáo và các bạn. Cô giáo trong tranh đang làm gì? Su nói về cô giáo của Su nhé.',
+ doc:'Su đọc bài "Hoa yêu thương" ở trang 50 và 51. Đọc to, rõ, ngắt ở dấu chấm. Xong rồi chạm vào từ mới nhé.',
+ tu:[['hí hoáy','Làm việc chăm chú, tay cử động liên tục.'],['tỉ mỉ','Làm cẩn thận từng chút một.'],['nhuỵ hoa','Phần ở giữa bông hoa.'],['nắn nót','Viết hoặc vẽ cẩn thận, đẹp.'],['sáng tạo','Nghĩ ra điều mới mẻ.']],
+ hoi:[['Lớp của bạn nhỏ có mấy tổ?',['4 tổ','2 tổ','10 tổ'],'4 tổ','Bông hoa có bốn cánh, mỗi cánh ghi tên một tổ, nên lớp có 4 tổ.'],
+  ['Ở giữa nhuỵ bông hoa là hình ai?',['Cô giáo','Mẹ','Bạn Hà'],'Cô giáo','Giữa nhuỵ hoa là cô giáo cười rất tươi.'],
+  ['Bức tranh bông hoa bốn cánh được đặt tên là gì?',['Hoa yêu thương','Hoa hướng dương','Bông hoa đẹp'],'Hoa yêu thương','Bức tranh có dòng chữ Hoa yêu thương.']],
+ dien:['Bạn Hà ngắm nhìn dòng chữ ___ trên bảng.',['nắn nót','nguệch ngoạc','mờ nhạt'],'nắn nót'],
+ ct:[['ch hay tr?','_anh vẽ',['ch','tr'],'tr','tranh vẽ'],['s hay x?','_áng tạo',['s','x'],'s','sáng tạo'],['ng hay ngh?','_ắm nhìn',['ng','ngh'],'ng','ngắm nhìn']],
+ viet:'Cô giáo cười rất tươi.',
+ noi:'Nếu vẽ một bức tranh tặng lớp của Su, Su sẽ vẽ gì và đặt tên là gì? Su kể với bố mẹ nhé.',
+ ask:'Con sẽ vẽ gì tặng lớp?'};
+TVL['3.4']={title:'Cây bàng và lớp học',page:54,
+ mo:'Su mở sách trang 54. Nhìn cây trong tranh. Đó là cây gì? Su thường thấy cây này ở đâu?',
+ doc:'Đây là bài thơ. Su đọc to bài "Cây bàng và lớp học" ở trang 54 và 55, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['tán lá','Phần lá xoè rộng trên ngọn cây.'],['ngơ ngác','Ngạc nhiên, nhìn quanh như chưa hiểu.'],['tưng bừng','Rất vui và náo nhiệt.']],
+ hoi:[['Cây bàng ở cửa lớp học như thế nào?',['Già, tán lá xoè như ô xanh','Mới trồng, nhỏ xíu','Đã chết khô'],'Già, tán lá xoè như ô xanh','Cây bàng già, tán lá xoè ra như chiếc ô xanh.'],
+  ['Cây bàng ghé cửa lớp để làm gì?',['Nghe cô giảng bài','Ngủ một giấc','Chơi trò chơi'],'Nghe cô giảng bài','Cây bàng ghé cửa lớp nghe cô giảng bài.'],
+  ['Thứ Hai, khi mọi người trở lại, lớp học thế nào?',['Tưng bừng, vui vẻ','Vắng vẻ','Tối om'],'Tưng bừng, vui vẻ','Thứ Hai lớp học tưng bừng, cây bàng vui mừng chào các bạn.']],
+ dien:['Cuối tuần lớp vắng, tán bàng ___.',['ngơ ngác','vui đùa','hát to'],'ngơ ngác'],
+ ct:[['b hay v?','_àng già',['b','v'],'b','bàng già'],['ng hay ngh?','_he cô giảng',['ng','ngh'],'ngh','nghe cô giảng'],['ch hay tr?','_ào các bạn',['ch','tr'],'ch','chào các bạn']],
+ viet:'Cây bàng đứng ở cửa lớp.',
+ noi:'Ở trường của Su có cây gì? Su thích chơi dưới tán cây hay ở chỗ nào? Su kể với bố mẹ nhé.',
+ ask:'Trường con có cây gì?'};
+TVL['3.5']={title:'Bác trống trường',page:56,
+ mo:'Su mở sách trang 56. Nhìn tranh lễ khai giảng. Su thấy gì trong tranh? Đồ vật nào Su quen nhất? Nó dùng để làm gì?',
+ doc:'Su đọc bài "Bác trống trường" ở trang 56 và 57. Bài này do bác trống tự kể, Su đọc to và rõ nhé. Xong rồi chạm vào từ mới.',
+ tu:[['đẫy đà','Thân hình to tròn, đầy đặn.'],['nâu bóng','Màu nâu và sáng bóng.'],['báo hiệu','Cho mọi người biết điều sắp xảy ra.'],['dõng dạc','Giọng to, rõ, chắc chắn.']],
+ hoi:[['Trống trường có hình dáng thế nào?',['Thân to tròn, da nâu bóng','Nhỏ, màu đỏ','Dài và mỏng'],'Thân to tròn, da nâu bóng','Trống trường thân hình đẫy đà, nước da nâu bóng.'],
+  ['Hằng ngày, trống trường giúp học sinh việc gì?',['Ra vào lớp đúng giờ','Làm bài tập','Chơi nhảy dây'],'Ra vào lớp đúng giờ','Trống giúp học trò ra vào lớp đúng giờ.'],
+  ['Ngày khai trường, tiếng trống báo hiệu điều gì?',['Một năm học mới bắt đầu','Sắp có mưa','Đến giờ ăn cơm'],'Một năm học mới bắt đầu','Tiếng trống báo hiệu một năm học mới.']],
+ dien:['Năm nào chúng em cũng háo hức chờ ngày ___.',['khai trường','nghỉ hè','đi ngủ'],'khai trường'],
+ ct:[['ch hay tr?','_ống trường',['ch','tr'],'tr','trống trường'],['ng hay ngh?','_ày khai trường',['ng','ngh'],'ng','ngày khai trường'],['s hay x?','_ếp hàng',['s','x'],'x','xếp hàng']],
+ viet:'Trống trường báo giờ học.',
+ noi:'Ở lớp Su có những đồ vật nào quen thuộc? Su kể một đồ vật Su thích và nó giúp gì cho Su.',
+ ask:'Đồ vật nào ở lớp giúp con nhiều nhất?'};
+TVL['3.6']={title:'Giờ ra chơi',page:60,
+ mo:'Su mở sách trang 60. Su đọc câu đố ở đầu bài rồi đoán xem đó là vật gì. Su giải được thì nói cho cô nghe.',
+ doc:'Đây là bài thơ. Su đọc to bài "Giờ ra chơi" ở trang 60, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['nhịp nhàng','Đều đặn, đúng nhịp.'],['vun vút','Bay rất nhanh.']],
+ hoi:[['Trong bài thơ, các bạn gái chơi trò gì?',['Nhảy dây','Đá bóng','Chơi cờ'],'Nhảy dây','Các bạn gái vui nhảy dây nhịp nhàng.'],
+  ['Các bạn trai chơi trò gì?',['Đá cầu','Nhảy dây','Trốn tìm'],'Đá cầu','Các bạn trai đá cầu bay vun vút.'],
+  ['Giờ ra chơi của các bạn như thế nào?',['Rộn tiếng cười, rất vui','Buồn tẻ','Im lặng'],'Rộn tiếng cười, rất vui','Giờ chơi rộn tiếng cười hoà vang.']],
+ dien:['Hết giờ chơi, các bạn xếp hàng ___ vào lớp.',['nhanh','chậm chạp','lười biếng'],'nhanh'],
+ ct:[['ch hay tr?','_ò chơi',['ch','tr'],'tr','trò chơi'],['d hay gi?','_ờ ra chơi',['d','gi'],'gi','giờ ra chơi'],['s hay x?','_ếp sách vở',['s','x'],'x','xếp sách vở']],
+ viet:'Giờ ra chơi các bạn rất vui.',
+ noi:'Giờ ra chơi Su thích chơi trò gì nhất? Su chơi cùng ai? Su kể với bố mẹ nhé.',
+ ask:'Con thích chơi trò gì ở trường?'};
+
+TVL['4.1']={title:'Rửa tay trước khi ăn',page:64,
+ mo:'Su mở sách trang 64. Nhìn tranh các bạn đang rửa tay. Vì sao các bạn phải rửa tay? Su thường rửa tay khi nào?',
+ doc:'Su đọc bài "Rửa tay trước khi ăn" ở trang 64 và 65. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['vi trùng','Những sinh vật rất nhỏ, mắt thường không nhìn thấy, có thể làm ta bị bệnh.'],['tiếp xúc','Chạm vào nhau hoặc chạm vào vật.'],['mắc bệnh','Bị ốm, bị bệnh.'],['phòng bệnh','Giữ gìn để không bị bệnh.']],
+ hoi:[['Vi trùng đi vào cơ thể bằng cách nào?',['Theo thức ăn từ tay đi vào','Theo tiếng nói','Theo ánh sáng'],'Theo thức ăn từ tay đi vào','Tay cầm thức ăn, vi trùng từ tay theo thức ăn đi vào cơ thể.'],
+  ['Để phòng bệnh, chúng ta phải làm gì?',['Rửa tay trước khi ăn','Ăn thật nhiều kẹo','Ngủ cả ngày'],'Rửa tay trước khi ăn','Để phòng bệnh, chúng ta phải rửa tay trước khi ăn.'],
+  ['Cần rửa tay bằng gì?',['Xà phòng với nước sạch','Chỉ lau bằng áo','Chỉ lau bằng giấy'],'Xà phòng với nước sạch','Cần rửa tay bằng xà phòng với nước sạch.']],
+ dien:['Ăn chín, uống sôi để ___.',['phòng bệnh','đi chơi','ngủ ngon'],'phòng bệnh'],
+ ct:[['tr hay ch?','vi _ùng',['tr','ch'],'tr','vi trùng'],['x hay s?','_à phòng',['x','s'],'x','xà phòng'],['r hay d?','_ửa tay',['r','d'],'r','rửa tay']],
+ viet:'Em rửa tay trước khi ăn.',
+ noi:'Su rửa tay như thế nào cho đúng? Su làm mẫu động tác rửa tay cho bố mẹ xem nhé.',
+ ask:'Con rửa tay bằng gì và vào lúc nào?'};
+TVL['4.2']={title:'Lời chào',page:68,
+ mo:'Su mở sách trang 68. Nhìn tranh. Hai người trong tranh đang làm gì? Su thường chào những ai? Su chào như thế nào?',
+ doc:'Đây là bài thơ. Su đọc to bài "Lời chào" ở trang 68, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['lời chào','Lời nói khi gặp ai đó để hỏi thăm.'],['kết bạn','Làm quen và trở thành bạn.']],
+ hoi:[['Trong bài thơ, lời chào được ví như gì? Con chọn một ý đúng.',['Bông hoa nở từ lòng tốt','Một hòn đá','Cái bàn'],'Bông hoa nở từ lòng tốt','Bài thơ nói lời chào là hoa nở từ lòng tốt.'],
+  ['Lời chào giúp ta làm gì?',['Kết bạn, đường đi bớt xa','Đi chậm lại','Ngủ ngon'],'Kết bạn, đường đi bớt xa','Lời chào giúp ta kết bạn và thấy con đường bớt xa.'],
+  ['Em học được điều gì từ bài thơ?',['Nên chào hỏi mọi người','Không cần chào ai','Chỉ chào khi được nhắc'],'Nên chào hỏi mọi người','Ta nên chào hỏi lễ phép với mọi người.']],
+ dien:['Buổi sáng gặp cô giáo, em ___ cô ạ.',['chào','nhìn','tránh'],'chào'],
+ ct:[['ch hay tr?','_ào hỏi',['ch','tr'],'ch','chào hỏi'],['k hay c?','_ết bạn',['k','c'],'k','kết bạn'],['l hay n?','_ễ phép',['l','n'],'l','lễ phép']],
+ viet:'Em chào cô giáo ạ.',
+ noi:'Su chào ông bà, bố mẹ và cô giáo như thế nào mỗi ngày? Su thử chào thật lễ phép cho bố mẹ nghe nhé.',
+ ask:'Con chào ông, bà, cô giáo bằng câu gì?'};
+TVL['4.3']={title:'Khi mẹ vắng nhà',page:70,
+ mo:'Su mở sách trang 70. Nhìn tranh. Su thấy những gì? Theo Su, bạn nhỏ nên làm gì và vì sao?',
+ doc:'Su đọc bài "Khi mẹ vắng nhà" ở trang 70 và 71. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['giả giọng','Bắt chước giọng người khác để lừa.'],['tíu tít','Vui vẻ, nói cười rộn ràng.']],
+ hoi:[['Dê mẹ dặn đàn dê con chỉ mở cửa khi nào?',['Khi nghe đúng tiếng mẹ','Khi có ai gọi','Khi trời mưa'],'Khi nghe đúng tiếng mẹ','Dê mẹ dặn chỉ mở cửa khi nghe tiếng mẹ.'],
+  ['Khi dê mẹ vừa đi xa, sói làm gì?',['Gõ cửa và giả giọng dê mẹ','Chạy trốn ngay','Đi ngủ'],'Gõ cửa và giả giọng dê mẹ','Sói gõ cửa và giả giọng dê mẹ.'],
+  ['Vì sao đàn dê con không mở cửa cho sói?',['Vì nhớ lời mẹ, giọng không phải của mẹ','Vì dê con đang ngủ','Vì cửa bị hỏng'],'Vì nhớ lời mẹ, giọng không phải của mẹ','Dê con nhớ lời mẹ dặn và biết đó không phải giọng mẹ.']],
+ dien:['Khi ở nhà một mình, em không mở cửa cho ___.',['người lạ','mẹ','ông bà'],'người lạ'],
+ ct:[['ch hay tr?','_ả lời',['ch','tr'],'tr','trả lời'],['g hay gh?','_õ cửa',['g','gh'],'g','gõ cửa'],['x hay s?','_ói con',['x','s'],'s','sói con']],
+ viet:'Em không mở cửa cho người lạ.',
+ noi:'Khi ở nhà mà bố mẹ đi vắng, Su sẽ làm gì nếu có người lạ gọi cửa? Su nói với bố mẹ nhé.',
+ ask:'Có người lạ gọi cửa, con sẽ làm gì?'};
+TVL['4.4']={title:'Nếu không may bị lạc',page:74,
+ mo:'Su mở sách trang 74. Nhìn bạn nhỏ trong tranh. Bạn đang ở đâu? Vì sao bạn khóc? Nếu là Su, Su sẽ làm gì?',
+ doc:'Su đọc bài "Nếu không may bị lạc" ở trang 74 và 75. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['đông như hội','Rất nhiều người, rất đông vui.'],['mải mê','Say mê làm một việc, quên hết xung quanh.'],['ngoảnh lại','Quay đầu nhìn lại phía sau.'],['hoảng hốt','Rất sợ hãi, cuống lên.']],
+ hoi:[['Bố cho Nam và em đi chơi ở đâu?',['Ở công viên','Ở bãi biển','Ở sân bay'],'Ở công viên','Bố cho Nam và em đi công viên.'],
+  ['Khi vào cổng, bố dặn hai anh em điều gì?',['Nếu lạc thì nhớ đi ra cổng có lá cờ','Cứ đi chơi thoải mái','Nếu lạc thì ngồi khóc'],'Nếu lạc thì nhớ đi ra cổng có lá cờ','Bố dặn: nếu lạc nhớ đi ra cổng có lá cờ đỏ.'],
+  ['Nhớ lời bố dặn, Nam làm gì?',['Đi theo biển chỉ đường ra cổng','Chạy khắp nơi','Nhờ người lạ dẫn đi'],'Đi theo biển chỉ đường ra cổng','Nam đi theo biển chỉ đường ra cổng và gặp lại bố, em.']],
+ dien:['Bị lạc, em không được ___ đi theo người lạ.',['tự ý','vội vàng','chậm rãi'],'tự ý'],
+ ct:[['l hay n?','bị _ạc',['l','n'],'l','bị lạc'],['ch hay tr?','_ợt nhìn thấy',['ch','tr'],'ch','chợt nhìn thấy'],['ng hay ngh?','_oảnh lại',['ng','ngh'],'ng','ngoảnh lại']],
+ viet:'Nếu bị lạc, em đứng yên và nhờ cô chú công an.',
+ noi:'Su có nhớ số điện thoại của bố hoặc mẹ không? Nếu bị lạc, Su sẽ nhờ ai giúp? Su nói với bố mẹ nhé.',
+ ask:'Nếu bị lạc, con sẽ làm gì và nhờ ai?'};
+TVL['4.5']={title:'Đèn giao thông',page:78,
+ mo:'Su mở sách trang 78. Nhìn tranh và nói xem tranh vẽ cảnh gì.',
+ doc:'Su đọc bài "Đèn giao thông" ở trang 78 và 79. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['ngã ba, ngã tư','Chỗ hai hay nhiều con đường gặp nhau.'],['điều khiển','Chỉ dẫn để mọi người làm theo.'],['tuân thủ','Làm đúng theo quy định.']],
+ hoi:[['Đèn giao thông có mấy màu?',['3 màu: đỏ, vàng, xanh','2 màu','5 màu'],'3 màu: đỏ, vàng, xanh','Đèn giao thông có ba màu: đỏ, vàng, xanh.'],
+  ['Đèn đỏ báo hiệu điều gì?',['Phải dừng lại','Được đi tiếp','Đi nhanh lên'],'Phải dừng lại','Đèn đỏ báo hiệu phải dừng lại.'],
+  ['Đèn xanh báo hiệu điều gì?',['Được phép đi','Phải dừng lại','Phải quay đầu'],'Được phép đi','Đèn xanh báo hiệu được phép di chuyển.']],
+ dien:['Xe cộ phải dừng lại khi có ___.',['đèn đỏ','đèn xanh','trời nắng'],'đèn đỏ'],
+ ct:[['đ hay d?','_èn đỏ',['đ','d'],'đ','đèn đỏ'],['x hay s?','_e cộ',['x','s'],'x','xe cộ'],['ng hay ngh?','_ã tư',['ng','ngh'],'ng','ngã tư']],
+ viet:'Đèn đỏ thì em dừng lại.',
+ noi:'Khi đi qua đường cùng bố mẹ, Su nhìn đèn nào để biết lúc nào được đi? Su kể cho bố mẹ nghe.',
+ ask:'Đèn màu nào thì được đi, đèn màu nào thì phải dừng?'};
+
+TVL['5.1']={title:'Kiến và chim bồ câu',page:84,
+ mo:'Su mở sách trang 84. Nhìn tranh và nói xem những con vật trong tranh đang làm gì.',
+ doc:'Su đọc bài "Kiến và chim bồ câu" ở trang 84 và 85. Đọc to, rõ, gặp lời nói thì đọc bằng giọng của nhân vật. Xong rồi chạm vào từ mới nhé.',
+ tu:[['vùng vẫy','Cựa quậy thật mạnh để thoát ra.'],['nhanh trí','Nghĩ ra cách giải quyết thật nhanh.'],['thợ săn','Người đi bắt thú rừng, chim.']],
+ hoi:[['Bồ câu đã làm gì để cứu kiến?',['Nhặt chiếc lá thả xuống nước','Bay đi mất','Kêu to lên'],'Nhặt chiếc lá thả xuống nước','Bồ câu nhặt chiếc lá thả xuống nước, kiến bám vào để lên bờ.'],
+  ['Kiến đã làm gì để cứu bồ câu?',['Cắn vào chân người thợ săn','Gọi mọi người đến','Bay lên cao'],'Cắn vào chân người thợ săn','Kiến cắn vào chân người thợ săn, bồ câu thấy động liền bay đi.'],
+  ['Câu chuyện dạy em điều gì?',['Phải biết giúp đỡ lẫn nhau','Chỉ cần giúp bạn thân','Không cần ai giúp'],'Phải biết giúp đỡ lẫn nhau','Cả hai đều vui vì đã giúp nhau.']],
+ dien:['Em nên ___ khi thấy bạn gặp khó khăn.',['giúp đỡ','bỏ đi','chê cười'],'giúp đỡ'],
+ ct:[['ch hay tr?','_im bồ câu',['ch','tr'],'ch','chim bồ câu'],['x hay s?','_uống nước',['x','s'],'x','xuống nước'],['ng hay ngh?','_he tiếng kêu',['ng','ngh'],'ngh','nghe tiếng kêu']],
+ viet:'Kiến cứu bồ câu.',
+ noi:'Có lần nào Su được ai giúp, hoặc Su giúp ai không? Su kể cho bố mẹ nghe nhé.',
+ ask:'Con đã giúp ai, hoặc được ai giúp?'};
+TVL['5.2']={title:'Câu chuyện của rễ',page:88,
+ mo:'Su mở sách trang 88. Nhìn cái cây trong tranh. Cây có những bộ phận nào? Bộ phận nào khó nhìn thấy, vì sao?',
+ doc:'Đây là bài thơ. Su đọc to bài "Câu chuyện của rễ" ở trang 88 và 89, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['thắm','Màu đậm và tươi.'],['khiêm nhường','Không khoe khoang, sống giản dị.'],['rễ','Phần của cây ở dưới đất, hút nước nuôi cây.']],
+ hoi:[['Nhờ có rễ mà hoa, quả, lá thế nào?',['Hoa nở đẹp, quả sai, lá xanh','Hoa héo','Lá rụng hết'],'Hoa nở đẹp, quả sai, lá xanh','Rễ chìm trong đất giúp hoa nở đẹp, quả sai cành, lá biếc xanh.'],
+  ['Nếu không có rễ thì cây sẽ thế nào?',['Không đâm chồi, không ra trái','Vẫn xanh tốt','Mọc nhanh hơn'],'Không đâm chồi, không ra trái','Không có rễ, cây chẳng đâm chồi, chẳng ra trái ngọt.'],
+  ['Rễ cây có đức tính gì đáng quý?',['Âm thầm, khiêm nhường, lặng lẽ','Hay khoe khoang','Rất ồn ào'],'Âm thầm, khiêm nhường, lặng lẽ','Rễ âm thầm làm đẹp cho đời, khiêm nhường, lặng lẽ.']],
+ dien:['Rễ cây ___ làm việc dưới đất để nuôi cây.',['âm thầm','ồn ào','lười biếng'],'âm thầm'],
+ ct:[['r hay d?','_ễ cây',['r','d'],'r','rễ cây'],['ch hay tr?','_ồi non',['ch','tr'],'ch','chồi non'],['h hay kh?','_oe sắc màu',['h','kh'],'kh','khoe sắc màu']],
+ viet:'Rễ cây nuôi cây lớn.',
+ noi:'Ai là người âm thầm làm nhiều việc tốt cho Su, như rễ cây vậy? Su kể với bố mẹ nhé.',
+ ask:'Ai âm thầm làm nhiều điều tốt cho con?'};
+TVL['5.3']={title:'Câu hỏi của sói',page:90,
+ mo:'Su mở sách trang 90. Nhìn tranh các con vật. Su thấy các con vật thế nào?',
+ doc:'Su đọc bài "Câu hỏi của sói" ở trang 90 và 91. Đọc to, rõ, đọc lời sói và lời sóc bằng hai giọng khác nhau. Xong rồi chạm vào từ mới nhé.',
+ tu:[['gây gổ','Hay cãi nhau, đánh nhau.'],['buồn bực','Khó chịu, không vui.'],['van nài','Xin xỏ tha thiết.']],
+ hoi:[['Chuyện gì xảy ra khi sóc đang chuyền cành?',['Sóc trượt chân, rơi trúng đầu sói','Sóc bắt được hạt dẻ','Sóc gặp mẹ'],'Sóc trượt chân, rơi trúng đầu sói','Sóc trượt chân, rơi trúng đầu sói đang ngủ.'],
+  ['Sói hỏi sóc điều gì?',['Vì sao sóc luôn vui còn sói thì buồn','Sóc đang đi đâu','Sóc bao nhiêu tuổi'],'Vì sao sóc luôn vui còn sói thì buồn','Sói hỏi vì sao sóc vui đùa suốt ngày còn mình thì buồn bực.'],
+  ['Vì sao sói lúc nào cũng buồn bực?',['Vì sói hay gây gổ, không có bạn','Vì sói đói','Vì trời mưa'],'Vì sói hay gây gổ, không có bạn','Sói hay gây gổ nên không có bạn bè.']],
+ dien:['Người hay ___ thì sẽ không có bạn bè.',['gây gổ','giúp đỡ','nhường nhịn'],'gây gổ'],
+ ct:[['s hay x?','_ói',['s','x'],'s','sói'],['ch hay tr?','_ơi đùa',['ch','tr'],'ch','chơi đùa'],['g hay gh?','_ây gổ',['g','gh'],'g','gây gổ']],
+ viet:'Sóc có nhiều bạn tốt.',
+ noi:'Muốn có nhiều bạn tốt, Su cần cư xử thế nào với các bạn? Su nói với bố mẹ nhé.',
+ ask:'Con làm gì để có nhiều bạn tốt?'};
+TVL['5.4']={title:'Chú bé chăn cừu',page:94,
+ mo:'Su mở sách trang 94. Nhìn tranh và nói về chú bé, cảnh vật xung quanh.',
+ doc:'Su đọc bài "Chú bé chăn cừu" ở trang 94 và 95. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['tức tốc','Rất nhanh, ngay lập tức.'],['thản nhiên','Bình thản, không quan tâm.'],['thoả thuê','Thích thú, ăn no nê.']],
+ hoi:[['Ban đầu nghe tiếng kêu cứu, các bác nông dân làm gì?',['Tức tốc chạy tới','Đứng yên','Đóng cửa'],'Tức tốc chạy tới','Các bác nông dân tức tốc chạy tới giúp chú bé.'],
+  ['Vì sao bầy sói thoả thuê ăn thịt đàn cừu?',['Vì không ai tin chú bé và chạy tới','Vì cừu chạy chậm','Vì chú bé ngủ quên'],'Vì không ai tin chú bé và chạy tới','Chú bé nói dối nhiều lần nên khi sói đến thật, không ai đến cứu.'],
+  ['Câu chuyện dạy em bài học gì?',['Không nên nói dối','Phải nuôi nhiều cừu','Không nên đi một mình'],'Không nên nói dối','Nói dối nhiều lần thì không ai tin mình nữa.']],
+ dien:['Em luôn nói ___ để mọi người tin em.',['thật','dối','to'],'thật'],
+ ct:[['ch hay tr?','_ăn cừu',['ch','tr'],'ch','chăn cừu'],['s hay x?','_ói đến',['s','x'],'s','sói đến'],['d hay gi?','_ối trá',['d','gi'],'d','dối trá']],
+ viet:'Em không nói dối.',
+ noi:'Vì sao Su nên luôn nói thật? Su nói với bố mẹ, nếu lỡ nói sai thì Su sẽ làm gì?',
+ ask:'Con nghĩ vì sao phải nói thật?'};
+TVL['5.5']={title:'Tiếng vọng của núi',page:98,
+ mo:'Su mở sách trang 98. Nhìn hai nửa bức tranh. Su thấy gì? Hai nửa giống và khác nhau chỗ nào?',
+ doc:'Su đọc bài "Tiếng vọng của núi" ở trang 99. Đọc to, rõ, lời gấu con đọc bằng giọng vui hoặc giận tuỳ lúc. Xong rồi chạm vào từ mới nhé.',
+ tu:[['tiếng vọng','Tiếng dội lại từ vách núi hoặc nơi rỗng.'],['bực tức','Khó chịu, tức giận.'],['tủi thân','Thấy buồn vì nghĩ mình bị bỏ rơi.'],['quả nhiên','Đúng như điều đã nghĩ.']],
+ hoi:[['Khi gấu con reo lên "A!", điều gì xảy ra?',['Có tiếng "A!" vọng lại','Núi im lặng','Có chim bay đi'],'Có tiếng "A!" vọng lại','Gấu con reo "A!" thì có tiếng "A!" vọng lại.'],
+  ['Gấu mẹ bảo gấu con làm gì?',['Nói với núi "Tôi yêu bạn"','Chạy khỏi núi','Hét thật to'],'Nói với núi "Tôi yêu bạn"','Gấu mẹ bảo quay lại nói với núi: Tôi yêu bạn.'],
+  ['Sau khi làm theo lời mẹ, gấu con cảm thấy thế nào?',['Vui vẻ, bật cười','Buồn hơn','Sợ hãi'],'Vui vẻ, bật cười','Có tiếng vọng lại: Tôi yêu bạn, gấu con bật cười vui vẻ.']],
+ dien:['Hà luôn giúp đỡ bạn nên được cả lớp ___.',['yêu mến','ghét bỏ','xa lánh'],'yêu mến'],
+ ct:[['v hay d?','tiếng _ọng',['v','d'],'v','tiếng vọng'],['ch hay tr?','_ẻ con',['ch','tr'],'tr','trẻ con'],['y hay i?','_êu thương',['y','i'],'y','yêu thương']],
+ viet:'Em nói lời yêu thương với mọi người.',
+ noi:'Nếu Su nói lời tử tế với bạn thì bạn sẽ đáp lại thế nào? Su thử nói một lời yêu thương với bố mẹ nhé.',
+ ask:'Con đã nói lời yêu thương nào với bố mẹ?'};
+
+TVL['6.1']={title:'Loài chim của biển cả',page:104,
+ mo:'Su mở sách trang 104. Nhìn tranh chim và cá. Chim và cá khác nhau chỗ nào? Su nói cho cô nghe.',
+ doc:'Su đọc bài "Loài chim của biển cả" ở trang 104 và 105. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['sải cánh','Chiều dài khi chim xoè rộng hai cánh.'],['đại dương','Biển rất rộng lớn.'],['màng','Lớp da mỏng nối giữa các ngón chân.'],['dập dềnh','Nhấp nhô lên xuống theo sóng.'],['bão','Gió rất to kèm mưa lớn.']],
+ hoi:[['Hải âu bay xa như thế nào?',['Bay rất xa, vượt đại dương','Chỉ bay quanh nhà','Không biết bay'],'Bay rất xa, vượt đại dương','Hải âu có sải cánh lớn nên bay rất xa, vượt đại dương mênh mông.'],
+  ['Ngoài bay xa, hải âu còn có khả năng gì?',['Bơi rất giỏi','Chạy rất nhanh','Leo cây giỏi'],'Bơi rất giỏi','Chân có màng như chân vịt nên hải âu bơi rất giỏi.'],
+  ['Vì sao hải âu được gọi là loài chim báo bão?',['Vì trời sắp bão, chúng bay vào bờ tìm nơi trú','Vì chúng hót to','Vì chúng có màu xám'],'Vì trời sắp bão, chúng bay vào bờ tìm nơi trú','Khi trời sắp bão, chúng bay thành đàn tìm nơi trú ẩn.']],
+ dien:['Những con tàu lớn đi qua các ___ mênh mông.',['đại dương','con suối','ao nhỏ'],'đại dương'],
+ ct:[['s hay x?','_ải cánh',['s','x'],'s','sải cánh'],['b hay v?','_ão biển',['b','v'],'b','bão biển'],['ch hay tr?','_ân vịt',['ch','tr'],'ch','chân vịt']],
+ viet:'Hải âu là loài chim của biển cả.',
+ noi:'Theo Su, cần làm gì để bảo vệ các loài chim? Su nói với bố mẹ nhé.',
+ ask:'Con làm gì để bảo vệ các loài chim?'};
+TVL['6.2']={title:'Bảy sắc cầu vồng',page:108,
+ mo:'Su mở sách trang 108. Su đọc câu đố ở đầu bài rồi đoán xem đó là gì.',
+ doc:'Đây là bài thơ. Su đọc to bài "Bảy sắc cầu vồng" ở trang 108 và 109, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['ẩn hiện','Lúc hiện ra, lúc ẩn đi.'],['bừng tỉnh','Bỗng tỉnh dậy, sáng lên.'],['mưa rào','Mưa to và tạnh nhanh.']],
+ hoi:[['Cầu vồng thường xuất hiện khi nào?',['Khi vừa mưa xong lại nắng','Khi trời tối','Khi có gió to'],'Khi vừa mưa xong lại nắng','Cầu vồng xuất hiện khi vừa mưa lại nắng.'],
+  ['Cầu vồng có mấy màu?',['7 màu','3 màu','10 màu'],'7 màu','Cầu vồng có bảy màu: đỏ, cam, vàng, lục, lam, chàm, tím.'],
+  ['Cầu vồng xuất hiện và tan đi như thế nào?',['Xuất hiện rồi tan rất nhanh','Ở mãi cả ngày','Chỉ xuất hiện ban đêm'],'Xuất hiện rồi tan rất nhanh','Cầu vồng ẩn hiện rồi lại tan mau.']],
+ dien:['Sau cơn mưa rào, bầu trời có ___ bảy sắc.',['cầu vồng','tuyết','bão'],'cầu vồng'],
+ ct:[['v hay d?','cầu _ồng',['v','d'],'v','cầu vồng'],['m hay n?','_ưa rào',['m','n'],'m','mưa rào'],['t hay đ?','_ím hoa sim',['t','đ'],'t','tím hoa sim']],
+ viet:'Cầu vồng có bảy màu.',
+ noi:'Su thích màu nào nhất trong bảy màu cầu vồng? Su nói cho bố mẹ nghe và nói màu đó giống đồ vật nào.',
+ ask:'Con thích màu nào, vì sao?'};
+TVL['6.3']={title:'Chúa tể rừng xanh',page:110,
+ mo:'Su mở sách trang 110. Su đọc câu đố ở đầu bài, đoán xem đó là con vật nào.',
+ doc:'Su đọc bài "Chúa tể rừng xanh" ở trang 110 và 111. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['chúa tể','Người hoặc con vật đứng đầu, mạnh nhất.'],['vuốt','Móng nhọn và sắc của con thú.'],['hung dữ','Dữ tợn, hay tấn công.']],
+ hoi:[['Hổ ăn gì và sống ở đâu?',['Ăn thịt, sống trong rừng','Ăn cỏ, sống ở ao','Ăn cá, sống trong nhà'],'Ăn thịt, sống trong rừng','Hổ là loài thú dữ ăn thịt, sống trong rừng.'],
+  ['Đuôi hổ như thế nào?',['Dài và cứng như roi sắt','Ngắn và mềm','Xù như bông'],'Dài và cứng như roi sắt','Đuôi hổ dài và cứng như roi sắt.'],
+  ['Hổ có khả năng đặc biệt nào?',['Nhìn rõ trong đêm, nhảy xa, săn mồi giỏi','Bay trên trời','Bơi dưới biển'],'Nhìn rõ trong đêm, nhảy xa, săn mồi giỏi','Hổ nhìn rõ trong đêm tối, nhảy xa và săn mồi rất giỏi.']],
+ dien:['Gấu, khỉ, hổ, báo đều sống ___.',['trong rừng','trong nhà','dưới biển'],'trong rừng'],
+ ct:[['ch hay tr?','_úa tể',['ch','tr'],'ch','chúa tể'],['r hay d?','_ừng xanh',['r','d'],'r','rừng xanh'],['v hay d?','_uốt sắc',['v','d'],'v','vuốt sắc']],
+ viet:'Hổ là chúa tể rừng xanh.',
+ noi:'Hổ và mèo giống nhau và khác nhau chỗ nào? Su nói với bố mẹ nhé.',
+ ask:'Hổ và mèo khác nhau chỗ nào?'};
+TVL['6.4']={title:'Cuộc thi tài năng rừng xanh',page:114,
+ mo:'Su mở sách trang 114. Nhìn các con vật trong tranh. Su biết những con vật nào? Mỗi con có tài đặc biệt gì?',
+ doc:'Su đọc bài "Cuộc thi tài năng rừng xanh" ở trang 114 và 115. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['trầm trồ','Khen ngợi vì rất thích thú.'],['điêu luyện','Làm rất khéo vì đã tập nhiều.'],['chếnh choáng','Say say, lâng lâng.']],
+ hoi:[['Tiết mục mở đầu của cuộc thi là gì?',['Chim yểng bắt chước tiếng loài vật','Mèo rừng hát','Voọc đu cây'],'Chim yểng bắt chước tiếng loài vật','Cuộc thi mở đầu bằng tiết mục chim yểng bắt chước tiếng loài vật.'],
+  ['Gõ kiến biểu diễn tiết mục gì?',['Khoét tổ trong nháy mắt','Múa','Hát'],'Khoét tổ trong nháy mắt','Gõ kiến khoét được cái tổ xinh xắn chỉ trong nháy mắt.'],
+  ['Các con vật nhận được gì sau cuộc thi?',['Xứng đáng nhận phần thưởng','Bị phạt','Không ai khen'],'Xứng đáng nhận phần thưởng','Các con vật đều xứng đáng nhận phần thưởng.']],
+ dien:['Tiết mục múa của lớp 1A ___ được trao giải.',['xứng đáng','không','hiếm khi'],'xứng đáng'],
+ ct:[['t hay đ?','_ổ chức',['t','đ'],'t','tổ chức'],['ch hay tr?','_im công',['ch','tr'],'ch','chim công'],['s hay x?','_inh xắn',['s','x'],'x','xinh xắn']],
+ viet:'Chim công múa rất đẹp.',
+ noi:'Su có tài đặc biệt nào, như múa, hát, vẽ hay đọc thơ? Su biểu diễn cho bố mẹ xem một tiết mục nhé.',
+ ask:'Con có tài gì đặc biệt?'};
+TVL['6.5']={title:'Cây liễu dẻo dai',page:118,
+ mo:'Su mở sách trang 118. Nhìn tranh và nói cảnh Su thấy. Hai bạn nhỏ và cây liễu đang làm gì?',
+ doc:'Su đọc bài "Cây liễu dẻo dai" ở trang 118 và 119. Đọc to, rõ, lời mẹ và lời Nam đọc bằng hai giọng khác nhau. Xong rồi chạm vào từ mới nhé.',
+ tu:[['dẻo dai','Mềm mà bền, không dễ gãy.'],['lắc lư','Nghiêng qua nghiêng lại.'],['mềm mại','Mềm và dễ uốn.']],
+ hoi:[['Thân cây liễu có đặc điểm gì?',['Không to nhưng dẻo dai','Rất to và thô','Rất cao'],'Không to nhưng dẻo dai','Thân cây liễu không to nhưng dẻo dai.'],
+  ['Cành liễu có đặc điểm gì?',['Mềm mại, chuyển động theo chiều gió','Cứng như sắt','Có gai'],'Mềm mại, chuyển động theo chiều gió','Cành liễu mềm mại nên không dễ bị gãy khi gió thổi.'],
+  ['Vì sao nói liễu là loài cây dễ trồng?',['Chỉ cần cắm cành xuống đất là mọc','Phải trồng bằng hạt','Phải tưới mỗi giờ'],'Chỉ cần cắm cành xuống đất là mọc','Chỉ cần cắm cành xuống đất, liễu sẽ nhanh mọc cây non.']],
+ dien:['Cành liễu rủ trông ___ như một mái tóc.',['mềm mại','cứng nhắc','gai góc'],'mềm mại'],
+ ct:[['d hay gi?','_ẻo dai',['d','gi'],'d','dẻo dai'],['l hay n?','_ắc lư',['l','n'],'l','lắc lư'],['ch hay tr?','_ồng cây',['ch','tr'],'tr','trồng cây']],
+ viet:'Cây liễu rất dẻo dai.',
+ noi:'Su thích nhất bài đọc nào trong chủ đề Thiên nhiên kì thú? Vì sao? Su nói với bố mẹ nhé.',
+ ask:'Con thích nhất bài nào trong chủ đề này?'};
+
+TVL['7.1']={title:'Tia nắng đi đâu?',page:124,
+ mo:'Su mở sách trang 124. Nhìn tranh bạn nhỏ đón tia nắng buổi sáng. Su thấy tia nắng ở đâu? Su có thích tia nắng buổi sáng không, vì sao?',
+ doc:'Đây là bài thơ. Su đọc to bài "Tia nắng đi đâu?" ở trang 124 và 125, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['ngẫm nghĩ','Nghĩ kĩ, nghĩ lâu về một điều.'],['tia nắng','Ánh sáng mặt trời chiếu thành vệt nhỏ.']],
+ hoi:[['Buổi sáng thức dậy, bé thấy tia nắng ở đâu?',['Nhảy trong lòng tay, trên bàn học, trên tán cây','Dưới gầm giường','Trong tủ lạnh'],'Nhảy trong lòng tay, trên bàn học, trên tán cây','Tia nắng nhảy trong lòng tay, trên bàn học, trên tán cây.'],
+  ['Theo bé, buổi tối tia nắng đi đâu?',['Đi ngủ ở nhà nắng','Đi học','Đi chơi'],'Đi ngủ ở nhà nắng','Bé nghĩ tia nắng đi ngủ ở nhà nắng.'],
+  ['Cuối bài thơ, nắng ngủ rồi thì thế nào?',['Mai gặp lại nhau','Nắng đi mãi không về','Nắng biến mất'],'Mai gặp lại nhau','Nắng ngủ rồi, sáng mai bé và nắng lại gặp nhau.']],
+ dien:['Buổi sáng, ___ nhảy nhót trên bàn học.',['tia nắng','mưa đá','tuyết'],'tia nắng'],
+ ct:[['n hay l?','_ắng sớm',['n','l'],'n','nắng sớm'],['ng hay ngh?','_ẫm nghĩ',['ng','ngh'],'ng','ngẫm nghĩ'],['s hay x?','_áng sớm',['s','x'],'s','sáng sớm']],
+ viet:'Tia nắng nhảy trên bàn học.',
+ noi:'Su vẽ ông mặt trời và nói cho bố mẹ nghe bức tranh của Su nhé.',
+ ask:'Bức tranh ông mặt trời của con có gì?'};
+TVL['7.2']={title:'Trong giấc mơ buổi sáng',page:126,
+ mo:'Su mở sách trang 126. Nhìn tranh bạn nhỏ. Bạn đang làm gì? Su có hay nằm mơ không? Su hay mơ thấy gì?',
+ doc:'Đây là bài thơ. Su đọc to bài "Trong giấc mơ buổi sáng" ở trang 126 và 127, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['thảo nguyên','Cánh đồng cỏ rộng bao la.'],['ban mai','Buổi sáng sớm.']],
+ hoi:[['Trong giấc mơ, bạn nhỏ gặp ai?',['Ông mặt trời','Ông bụt','Chú bộ đội'],'Ông mặt trời','Bạn nhỏ gặp ông mặt trời, ông rắc hoa nắng vàng khắp nơi.'],
+  ['Trên thảo nguyên bạn nhỏ thấy gì?',['Rất nhiều hoa lạ','Nhiều nhà cao','Nhiều xe'],'Rất nhiều hoa lạ','Trên thảo nguyên xanh có rất nhiều hoa lạ.'],
+  ['Cuối giấc mơ, bạn nhỏ nghe thấy gì?',['Tiếng gà trống gọi dậy học bài','Tiếng mưa','Tiếng ô tô'],'Tiếng gà trống gọi dậy học bài','Bạn nhỏ nghe chú gà trống gọi: Dậy mau đi, học bài.']],
+ dien:['Sáng sớm, gà trống gáy gọi em ___.',['thức dậy','đi ngủ','chơi bóng'],'thức dậy'],
+ ct:[['ch hay tr?','_ú gà trống',['ch','tr'],'ch','chú gà trống'],['r hay d?','_ắc hoa',['r','d'],'r','rắc hoa'],['s hay x?','_anh xanh',['s','x'],'x','xanh xanh']],
+ viet:'Gà trống gáy gọi em dậy.',
+ noi:'Su kể cho bố mẹ nghe một giấc mơ của Su nhé.',
+ ask:'Con đã mơ thấy gì?'};
+TVL['7.3']={title:'Ngày mới bắt đầu',page:128,
+ mo:'Su mở sách trang 128. Nhìn tranh và nói những gì Su thấy. Cảnh vật và mọi người trong tranh thế nào?',
+ doc:'Su đọc bài "Ngày mới bắt đầu" ở trang 128 và 129. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['tinh mơ','Sáng sớm, trời mới hửng.'],['lục tục','Lần lượt, nối nhau ra hoặc vào.']],
+ hoi:[['Buổi sáng, cái gì đánh thức mọi vật?',['Những tia nắng','Tiếng sấm','Tiếng chuông'],'Những tia nắng','Những tia nắng toả khắp nơi, đánh thức mọi vật.'],
+  ['Sau khi thức giấc, các con vật làm gì?',['Chim hót, ong đi kiếm mật, gà đi kiếm mồi','Cùng đi ngủ tiếp','Chạy khỏi nhà'],'Chim hót, ong đi kiếm mật, gà đi kiếm mồi','Chim cất tiếng hót, ong đi kiếm mật, đàn gà đi kiếm mồi.'],
+  ['Bé làm gì sau khi thức dậy?',['Chuẩn bị đến trường','Xem ti vi','Đi ngủ tiếp'],'Chuẩn bị đến trường','Bé thức dậy rồi chuẩn bị đến trường.']],
+ dien:['Những ___ buổi sáng mở đầu một ngày mới.',['tia nắng','cơn bão','đám mây đen'],'tia nắng'],
+ ct:[['ch hay tr?','_im hót',['ch','tr'],'ch','chim hót'],['m hay n?','_ặt trời',['m','n'],'m','mặt trời'],['s hay x?','_ách cặp',['s','x'],'x','xách cặp']],
+ viet:'Một ngày mới bắt đầu.',
+ noi:'Buổi sáng Su thức dậy rồi làm những việc gì, theo thứ tự? Su kể với bố mẹ nhé.',
+ ask:'Buổi sáng con làm những việc gì?'};
+TVL['7.4']={title:'Hỏi mẹ',page:132,
+ mo:'Su mở sách trang 132. Nhìn tranh. Su thấy những gì? Su chọn một điều trong tranh và nói về nó.',
+ doc:'Đây là bài thơ. Su đọc to bài "Hỏi mẹ" ở trang 132, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['nhuộm','Làm cho có màu.'],['trăng rằm','Mặt trăng tròn vào giữa tháng.']],
+ hoi:[['Bạn nhỏ hỏi mẹ những điều gì?',['Ai quạt gió, ai nhuộm trời xanh','Hôm nay ăn gì','Mấy giờ rồi'],'Ai quạt gió, ai nhuộm trời xanh','Bạn nhỏ thắc mắc ai quạt thành gió, ai nhuộm bầu trời xanh.'],
+  ['Bạn nhỏ thấy chú Cuội ngồi ở đâu?',['Gốc đa trên mặt trăng','Trên tàu','Trong nhà'],'Gốc đa trên mặt trăng','Chú Cuội ngồi gốc đa trên mặt trăng.'],
+  ['Theo bạn nhỏ, chú phi công bay lên thăm Cuội vì sao?',['Vì Cuội buồn','Vì trời mưa','Vì đi chơi'],'Vì Cuội buồn','Bạn nhỏ nghĩ Cuội buồn nên chú phi công bay lên thăm.']],
+ dien:['Bạn nhỏ hay ___ mẹ nhiều điều về thiên nhiên.',['hỏi','giận','chê'],'hỏi'],
+ ct:[['tr hay ch?','_ăng rằm',['tr','ch'],'tr','trăng rằm'],['nh hay l?','_uộm xanh',['nh','l'],'nh','nhuộm xanh'],['th hay kh?','_ắc mắc',['th','kh'],'th','thắc mắc']],
+ viet:'Bạn nhỏ hỏi mẹ về mặt trăng.',
+ noi:'Su thấy thắc mắc về điều gì của thiên nhiên? Su hỏi bố mẹ một câu nhé.',
+ ask:'Con muốn biết thêm điều gì về thiên nhiên?'};
+TVL['7.5']={title:'Những cánh cò',page:134,
+ mo:'Su mở sách trang 134. Nhìn hai bức tranh. Su thấy gì trong mỗi bức? Su thích cảnh nào hơn, vì sao?',
+ doc:'Su đọc bài "Những cánh cò" ở trang 134 và 135. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['luỹ tre','Hàng tre trồng dày quanh làng.'],['cao vút','Cao lên rất cao.'],['cao tốc','Đường rộng cho xe chạy nhanh.'],['mịt mù','Mờ mịt, không nhìn rõ.']],
+ hoi:[['Hằng ngày, cò đi mò tôm, bắt cá ở đâu?',['Ở ao, hồ, đầm','Ở sân trường','Ở trong nhà'],'Ở ao, hồ, đầm','Cò đi mò tôm, bắt cá ở các ao, hồ, đầm.'],
+  ['Bây giờ ở quê bé, những gì thay thế ao, hồ, đầm?',['Nhà cao tầng, đường cao tốc, nhà máy','Cánh đồng lúa','Rừng cây'],'Nhà cao tầng, đường cao tốc, nhà máy','Ao hồ nhường chỗ cho nhà cao vút, đường cao tốc, nhà máy.'],
+  ['Điều gì khiến đàn cò sợ hãi bay đi?',['Những âm thanh ồn ào','Trời mưa','Tiếng chim hót'],'Những âm thanh ồn ào','Cò sợ những âm thanh ồn ào nên bay đi.']],
+ dien:['Đàn chim đậu trên những ngọn cây ___ vút.',['cao','thấp','tròn'],'cao'],
+ ct:[['c hay k?','_ánh cò',['c','k'],'c','cánh cò'],['a hay o?','_o hồ',['a','o'],'a','ao hồ'],['s hay x?','_ợ hãi',['s','x'],'s','sợ hãi']],
+ viet:'Những cánh cò bay trên đồng.',
+ noi:'Su thích nông thôn hay thành phố? Vì sao? Su nói với bố mẹ nhé. Và Su nên làm gì để giữ môi trường sạch đẹp?',
+ ask:'Con làm gì để bảo vệ môi trường?'};
+TVL['7.6']={title:'Buổi trưa hè',page:138,
+ mo:'Su mở sách trang 138. Nhìn tranh. Su thấy những gì? Cảnh vật và con người ở đây như thế nào?',
+ doc:'Đây là bài thơ. Su đọc to bài "Buổi trưa hè" ở trang 138, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['lim dim','Mắt khép hờ, buồn ngủ.'],['êm ả','Yên tĩnh, dễ chịu.'],['chập chờn','Lúc có lúc không, bay lên bay xuống.']],
+ hoi:[['Những con vật nào được nói tới trong bài thơ?',['Con bò, con bướm','Con voi','Con cá'],'Con bò, con bướm','Bài thơ nói tới con bò và con bướm.'],
+  ['Từ ngữ nào cho thấy buổi trưa hè rất yên tĩnh?',['lim dim, êm ả, im','ồn ào, náo nhiệt','tưng bừng'],'lim dim, êm ả, im','Các từ như lim dim, êm ả, im cho thấy buổi trưa rất yên tĩnh.'],
+  ['Hoa gì thơm trong buổi trưa hè?',['Hoa đại','Hoa mai','Hoa đào'],'Hoa đại','Hoa đại thơm hơn giữa giờ trưa vắng.']],
+ dien:['Buổi trưa hè rất ___, ai cũng muốn ngủ.',['yên tĩnh','ồn ào','náo nhiệt'],'yên tĩnh'],
+ ct:[['tr hay ch?','_ưa hè',['tr','ch'],'tr','trưa hè'],['b hay v?','_ướm bay',['b','v'],'b','bướm bay'],['ng hay ngh?','_ỉ trưa',['ng','ngh'],'ngh','nghỉ trưa']],
+ viet:'Buổi trưa hè rất yên tĩnh.',
+ noi:'Su thích điều gì ở mùa hè? Su nói với bố mẹ nhé.',
+ ask:'Con thích điều gì ở mùa hè?'};
+TVL['7.7']={title:'Hoa phượng',page:140,
+ mo:'Su mở sách trang 140. Su nhìn tranh hoa phượng. Su đã thấy hoa phượng chưa? Hoa phượng màu gì?',
+ doc:'Đây là bài thơ. Su đọc to bài "Hoa phượng" ở trang 140, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['lấm tấm','Có nhiều chấm nhỏ rải rác.'],['bừng','Bỗng sáng rực lên.'],['rừng rực','Đỏ và nóng như lửa cháy.']],
+ hoi:[['Hôm qua cây phượng còn như thế nào?',['Còn lấm tấm, lẫn màu lá xanh','Đỏ rực','Trụi lá'],'Còn lấm tấm, lẫn màu lá xanh','Hôm qua phượng còn lấm tấm lẫn trong màu lá xanh.'],
+  ['Sáng nay cây phượng thế nào?',['Bừng lửa thắm, rừng rực cháy','Héo rũ','Rụng hết hoa'],'Bừng lửa thắm, rừng rực cháy','Sáng nay hoa phượng nở đỏ rực như lửa cháy trên cành.'],
+  ['Bạn nhỏ thắc mắc điều gì?',['Phượng nở nhanh, nhờ gió hay mặt trời','Phượng nở ở đâu','Phượng giá bao nhiêu'],'Phượng nở nhanh, nhờ gió hay mặt trời','Bạn nhỏ thắc mắc vì sao phượng nở nhanh đến thế.']],
+ dien:['Hoa phượng nở ___ cả một góc trời.',['đỏ rực','tím nhạt','trắng xoá'],'đỏ rực'],
+ ct:[['ph hay f?','hoa _ượng',['ph','f'],'ph','hoa phượng'],['r hay d?','_ực rỡ',['r','d'],'r','rực rỡ'],['l hay n?','_ửa đỏ',['l','n'],'l','lửa đỏ']],
+ viet:'Hoa phượng đỏ rực cả sân trường.',
+ noi:'Su thấy hoa phượng, hoa sen hay hoa nào đẹp nhất? Su kể với bố mẹ nhé.',
+ ask:'Con thích loài hoa nào nhất?'};
+
+TVL['8.1']={title:'Cậu bé thông minh',page:144,
+ mo:'Su mở sách trang 144. Nhìn tranh các bạn đang chơi. Theo Su, các bạn cần làm gì để lấy được quả cầu rơi xuống chỗ khó?',
+ doc:'Su đọc bài "Cậu bé thông minh" ở trang 144 và 145. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['nuối tiếc','Tiếc vì mất một thứ gì đó.'],['thán phục','Rất khâm phục.'],['nhà toán học','Người giỏi và nghiên cứu về toán.'],['xuất sắc','Giỏi hơn hẳn mọi người.']],
+ hoi:[['Cậu bé Vinh và các bạn chơi trò gì?',['Chơi bóng','Chơi trốn tìm','Chơi cờ'],'Chơi bóng','Cậu bé Vinh đem quả bưởi làm bóng chơi với các bạn.'],
+  ['Vinh làm thế nào để lấy quả bóng ở dưới hố lên?',['Múc nước đổ đầy hố cho bóng nổi lên','Nhảy xuống hố','Chờ người lớn'],'Múc nước đổ đầy hố cho bóng nổi lên','Vinh rủ bạn mượn nón múc nước đổ đầy hố, bóng nổi lên.'],
+  ['Vì sao các bạn nhìn Vinh trầm trồ thán phục?',['Vì Vinh nghĩ ra cách hay','Vì Vinh chạy nhanh','Vì Vinh hát hay'],'Vì Vinh nghĩ ra cách hay','Vinh thông minh, nghĩ ra cách lấy bóng, nên các bạn thán phục.']],
+ dien:['Chúng tôi rất ___ vì đội bóng mình yêu thích bị thua.',['nuối tiếc','vui mừng','thán phục'],'nuối tiếc'],
+ ct:[['th hay kh?','_ông minh',['th','kh'],'th','thông minh'],['b hay v?','_ưởi',['b','v'],'b','bưởi'],['l hay n?','_ăn xuống hố',['l','n'],'l','lăn xuống hố']],
+ viet:'Vinh rất thông minh.',
+ noi:'Su có biết trò chơi nào khác như đánh quay hay ô ăn quan không? Su kể với bố mẹ nhé.',
+ ask:'Con thích chơi trò chơi nào?'};
+TVL['8.2']={title:'Lính cứu hoả',page:148,
+ mo:'Su mở sách trang 148. Nhìn tranh khu nhà cao tầng. Chuyện gì đang xảy ra? Khi có hoả hoạn, chúng ta phải làm gì?',
+ doc:'Su đọc bài "Lính cứu hoả" ở trang 148 và 149. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['cứu hoả','Dập tắt đám cháy.'],['ủng','Giày cao cổ, đi khi lội nước.'],['găng','Đồ đeo vào tay để bảo vệ.'],['hoả hoạn','Đám cháy lớn gây tai nạn.']],
+ hoi:[['Trang phục của lính cứu hoả gồm những gì?',['Quần áo chữa cháy, ủng, găng, mũ','Váy và dép','Áo mưa mỏng'],'Quần áo chữa cháy, ủng, găng, mũ','Họ mặc quần áo chữa cháy, đi ủng, đeo găng, đội mũ.'],
+  ['Lính cứu hoả dập tắt đám cháy bằng cách nào?',['Dùng vòi phun nước','Dùng quạt','Dùng đất'],'Dùng vòi phun nước','Họ dùng vòi phun nước dập tắt đám cháy.'],
+  ['Em nghĩ gì về những người lính cứu hoả?',['Rất dũng cảm','Rất lười','Rất sợ hãi'],'Rất dũng cảm','Họ dũng cảm quên mình cứu người và tài sản.']],
+ dien:['Chúng ta cần bảo vệ ___ của nhà trường.',['tài sản','màu sắc','tiếng ồn'],'tài sản'],
+ ct:[['ch hay tr?','_áy nhà',['ch','tr'],'ch','cháy nhà'],['c hay k?','_ứu hoả',['c','k'],'c','cứu hoả'],['d hay gi?','_ũng cảm',['d','gi'],'d','dũng cảm']],
+ viet:'Lính cứu hoả rất dũng cảm.',
+ noi:'Khi nghe chuông báo cháy, Su sẽ làm gì? Su nói với bố mẹ nhé.',
+ ask:'Nếu có cháy, con sẽ làm gì?'};
+TVL['8.3']={title:'Lớn lên bạn làm gì?',page:152,
+ mo:'Su mở sách trang 152. Nhìn các hình. Mỗi người trong hình làm nghề gì?',
+ doc:'Đây là bài thơ. Su đọc to bài "Lớn lên bạn làm gì?" ở trang 152 và 153, ngắt nhịp cuối mỗi dòng thơ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['thuỷ thủ','Người làm việc trên tàu thuyền.'],['đầu bếp','Người nấu ăn chuyên nghiệp.'],['gieo hạt','Rắc hạt giống xuống đất.']],
+ hoi:[['Bạn nhỏ muốn làm thuỷ thủ để làm gì?',['Lái tàu vượt sóng, qua đại dương','Nấu ăn','Trồng lúa'],'Lái tàu vượt sóng, qua đại dương','Bạn muốn lái tàu vượt sóng dữ, băng qua nhiều đại dương.'],
+  ['Bạn nhỏ muốn làm đầu bếp để làm gì?',['Làm bánh ngọt, nấu mì siêu ngon','Lái xe','Dạy học'],'Làm bánh ngọt, nấu mì siêu ngon','Bạn muốn làm bánh ngọt đẹp và nấu món mì siêu ngon.'],
+  ['Bạn nhỏ ở khổ thơ thứ ba muốn làm nghề gì?',['Nông dân gieo hạt','Thuỷ thủ','Bác sĩ'],'Nông dân gieo hạt','Bạn muốn đi gieo hạt, đến mùa thì gặt.']],
+ dien:['Lớn lên, tớ muốn làm ___ để nấu món ngon.',['đầu bếp','thuỷ thủ','công an'],'đầu bếp'],
+ ct:[['th hay kh?','_uỷ thủ',['th','kh'],'th','thuỷ thủ'],['b hay p?','_ánh ngọt',['b','p'],'b','bánh ngọt'],['g hay gh?','_ặt lúa',['g','gh'],'g','gặt lúa']],
+ viet:'Lớn lên em muốn làm bác sĩ.',
+ noi:'Lớn lên Su thích làm nghề gì? Vì sao? Su nói với bố mẹ nhé.',
+ ask:'Lớn lên con muốn làm nghề gì?'};
+TVL['8.4']={title:'Ruộng bậc thang ở Sa Pa',page:154,
+ mo:'Su mở sách trang 154. Nhìn tranh vùng cao. Hình ảnh nào Su chú ý nhất? Su có thích cảnh này không, vì sao?',
+ doc:'Su đọc bài "Ruộng bậc thang ở Sa Pa" ở trang 154 và 155. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['ruộng bậc thang','Ruộng làm thành từng bậc trên sườn núi.'],['khổng lồ','Rất to lớn.'],['bất tận','Không có điểm cuối.'],['ngạt ngào','Thơm nức.'],['cần mẫn','Chăm chỉ, kiên trì.']],
+ hoi:[['Vào mùa lúa chín, Sa Pa có gì đặc biệt?',['Ruộng bậc thang rực rỡ, thơm hương lúa','Có tuyết','Có nhiều xe'],'Ruộng bậc thang rực rỡ, thơm hương lúa','Mùa lúa chín, ruộng bậc thang đẹp rực rỡ, ngạt ngào hương lúa.'],
+  ['Ruộng bậc thang có từ bao giờ?',['Hàng trăm năm nay','Mới năm ngoái','Hôm qua'],'Hàng trăm năm nay','Ruộng bậc thang đã có từ hàng trăm năm nay.'],
+  ['Ai đã tạo nên những khu ruộng bậc thang?',['Người Mông, Dao, Hà Nhì chăm chỉ','Máy móc','Các con vật'],'Người Mông, Dao, Hà Nhì chăm chỉ','Đôi bàn tay chăm chỉ, cần mẫn của người Mông, Dao, Hà Nhì tạo nên.']],
+ dien:['Nhìn xa, ruộng bậc thang giống như những bậc thang ___.',['khổng lồ','bé xíu','ngắn ngủi'],'khổng lồ'],
+ ct:[['r hay d?','_uộng bậc thang',['r','d'],'r','ruộng bậc thang'],['l hay n?','_úa chín',['l','n'],'l','lúa chín'],['th hay kh?','_ổng lồ',['th','kh'],'kh','khổng lồ']],
+ viet:'Ruộng bậc thang rất đẹp.',
+ noi:'Su hát hoặc đọc một bài về quê hương cho bố mẹ nghe nhé.',
+ ask:'Con thích bài hát nào về quê hương?'};
+TVL['8.5']={title:'Nhớ ơn',page:156,
+ mo:'Su mở sách trang 156. Nhìn tranh. Các bạn nhỏ đang làm gì?',
+ doc:'Đây là bài đồng dao. Su đọc to bài "Nhớ ơn" ở trang 156 và 157, ngắt nhịp cuối mỗi dòng. Xong rồi chạm vào từ mới nhé.',
+ tu:[['đồng dao','Bài hát dân gian cho trẻ em.'],['vun gốc','Xới đất, bón cho gốc cây.']],
+ hoi:[['Ăn bát cơm, bài đồng dao nhắc ta nhớ ai?',['Người cày ruộng','Người bán hàng','Người lái xe'],'Người cày ruộng','Ăn bát cơm, nhớ người cày ruộng.'],
+  ['Ăn quả đào, nhớ ai?',['Người vun gốc','Người đi chợ','Người nấu ăn'],'Người vun gốc','Ăn quả đào, nhớ người vun gốc.'],
+  ['Vì sao chúng ta cần nhớ ơn họ?',['Vì họ làm ra thứ ta được dùng','Vì họ giàu','Vì họ có tiền'],'Vì họ làm ra thứ ta được dùng','Nhờ công sức của họ mà ta có cơm ăn, quả ngọt, nước uống.']],
+ dien:['Ăn quả nhớ kẻ trồng ___.',['cây','nhà','xe'],'cây'],
+ ct:[['c hay k?','_ày ruộng',['c','k'],'c','cày ruộng'],['ch hay tr?','_èo đò',['ch','tr'],'ch','chèo đò'],['nh hay l?','_ớ ơn',['nh','l'],'nh','nhớ ơn']],
+ viet:'Ăn quả nhớ kẻ trồng cây.',
+ noi:'Su nói một việc Su sẽ làm để thể hiện lòng biết ơn với ông bà, bố mẹ hoặc cô giáo nhé.',
+ ask:'Con làm gì để biết ơn ông bà, bố mẹ, cô giáo?'};
+TVL['8.6']={title:'Du lịch biển Việt Nam',page:158,
+ mo:'Su mở sách trang 158. Su nhìn tranh và nói em thấy những gì. Su đã đi biển chưa?',
+ doc:'Su đọc bài "Du lịch biển Việt Nam" ở trang 158 và 159. Đọc to, rõ. Xong rồi chạm vào từ mới nhé.',
+ tu:[['hoang sơ','Còn tự nhiên, chưa có nhiều người đến.'],['kì diệu','Đẹp và lạ lùng.'],['nổi tiếng','Được nhiều người biết đến.']],
+ hoi:[['Những bãi biển nổi tiếng của nước ta có ở đâu?',['Thanh Hoá, Đà Nẵng, Khánh Hoà...','Hà Nội','Đà Lạt'],'Thanh Hoá, Đà Nẵng, Khánh Hoà...','Bài đọc kể các bãi biển nổi tiếng ở Thanh Hoá, Đà Nẵng, Khánh Hoà.'],
+  ['Khi đi biển, chúng ta có thể làm gì?',['Bơi lội, nhặt vỏ sò, xây lâu đài cát','Trượt tuyết','Leo núi'],'Bơi lội, nhặt vỏ sò, xây lâu đài cát','Đi biển ta có thể bơi lội, nô đùa trên sóng, nhặt vỏ sò, xây lâu đài cát.'],
+  ['Vì sao hình dạng những đồi cát luôn thay đổi?',['Vì gió thổi cát bay','Vì có mưa tuyết','Vì có người dọn'],'Vì gió thổi cát bay','Cát bay làm hình dạng các đồi cát luôn thay đổi.']],
+ dien:['Biển là món quà ___ mà thiên nhiên ban tặng cho nước ta.',['kì diệu','tồi tệ','nhỏ bé'],'kì diệu'],
+ ct:[['b hay v?','_iển xanh',['b','v'],'b','biển xanh'],['s hay x?','_ây lâu đài cát',['s','x'],'x','xây lâu đài cát'],['s hay x?','_ò ốc',['s','x'],'s','sò ốc']],
+ viet:'Biển là món quà kì diệu.',
+ noi:'Su thích làm gì nhất khi đi biển? Su kể với bố mẹ nhé. Su nhớ viết hoa tên riêng như Việt Nam, Đà Nẵng nhé.',
+ ask:'Con thích làm gì khi đi biển?'};
+
+function tv(key,k=0,wrong=0){
+  const L=TVL[key],H=L.hoi,C=L.ct;
+  const steps=['mo','doc',...H.map((_,i)=>'h'+i),'dien',...C.map((_,i)=>'c'+i),'viet','noi'];
+  const s=steps[k];clear(-1,k<2?'vui':'nghi');$('#play').className='choice';
+  const lab=t=>$('#play').append(el('div','label',`${L.title}. ${t}`));
+  const next=()=>tv(key,k+1,wrong);
+  const ask=(q,opts,right,hint,tag)=>{let miss=false;lab(tag);$('#play').append(el('div','eq small',q.replace('___','＿＿＿')));say(q.replace('___','chỗ trống'));
+    choices(opts,right,()=>{$('#foot').innerHTML='';say(`Đúng rồi! ${hint}`);btn('Tiếp ▶','go',()=>tv(key,k+1,wrong+(miss?1:0)))},()=>{miss=true;say('Su đọc lại bài trong sách rồi chọn lại nhé.')})};
+  if(s==='mo'){lab('Mở sách');$('#play').append(el('div','eq small',`📖 Sách Tiếng Việt<br>trang ${L.page}`));say(L.mo);return btn('Su đã mở sách ▶','go',next)}
+  if(s==='doc'){lab(`Đọc bài, sách trang ${L.page}`);$('#play').append(el('div','eq small',`📖 ${L.title}`));say(L.doc);
+    const box=el('div','words');L.tu.forEach(([w,m])=>{const b=el('button','les',`<span>${w}</span>`);b.onclick=()=>say(`${w}: ${m}`);box.append(b)});$('#play').append(box);
+    return btn('Su đọc xong ▶','go',next)}
+  if(s[0]==='h'){const [q,o,r,h]=H[+s.slice(1)];return ask(q,o,r,h,`Hiểu bài ${+s.slice(1)+1} / ${H.length}`)}
+  if(s==='dien'){const [q,o,r]=L.dien;return ask(q,o,r,`${q.replace('___',r)}`,'Điền từ')}
+  if(s[0]==='c'){const [t,w,o,r,full]=C[+s.slice(1)];return ask(`${t} ${w}`,o,r,`Con chữ đúng là ${full}.`,`Chính tả ${+s.slice(1)+1} / ${C.length}`)}
+  if(s==='viet'){lab('Viết vào vở');say(`Cô đọc, Su viết vào vở nhé: ${L.viet} Su viết chậm, nhớ chữ đầu câu viết hoa và cuối câu có dấu chấm.`);
+    $('#play').append(el('div','eq small',`✍️ ${L.viet}`));return btn('Su viết xong ▶','go',next)}
+  clear(-1,'hao');lab('Nói cùng bố mẹ');say(L.noi);
+  $('#play').append(el('div','hero me',bear.replace('id="friend"','')),el('div','stars','★'.repeat(Math.max(1,3-Math.floor(wrong/2)))),el('div','parent',`<b>Bố mẹ hỏi con:</b> ${L.ask}`));
+  logDone(`Tiếng Việt: ${L.title}`,L.ask);btn('Bài khác','go',viet);
+}
+// ===== Tiếng Việt 1, tập một: học vần (83 bài, theo mục lục sách Kết nối tri thức) =====
+const HV=[
+[1,'A a',14,'ba,cá,lá,má,na,ca,đá,bà'],[2,'B b',16,'ba,bà,bò,bé,bê,bí,bể,bơ'],[3,'C c',18,'cá,cò,cỏ,cô,cũ,ca,cổ,cờ'],[4,'E e Ê ê',20,'me,xe,ve,bè,bê,về,tê,lê'],[5,'ON',22,'1-4'],
+[6,'O o',24,'bo,cò,to,bỏ,cọ,no,bò,mỏ'],[7,'Ô ô',26,'cô,bố,mồ,hố,tô,cổ,đồ,bồ'],[8,'D d Đ đ',28,'da,dê,dế,đê,đô,đò,đỏ,đo'],[9,'Ơ ơ',30,'bơ,cờ,mơ,bờ,nơ,đờ,dơ,sơ'],[10,'ON',32,'6-9'],
+[11,'I i K k',34,'bi,đi,mì,kì,kẻ,kể,kê,kí'],[12,'H h L l',36,'hè,hổ,hồ,hạ,lá,lê,lề,lọ'],[13,'U u Ư ư',38,'cu,mũ,củ,hũ,tư,sư,từ,cử'],[14,'Ch ch Kh kh',40,'chả,chó,chú,chè,khế,khỉ,khô,khi'],[15,'ON',42,'11-14'],
+[16,'M m N n',44,'mẹ,má,mì,mũ,nụ,nơ,nè,nô'],[17,'G g Gi gi',46,'gà,gỗ,gõ,gồ,già,giò,giỏ,giá'],[18,'Gh gh Nh nh',48,'ghế,ghi,ghẹ,ghé,nhà,nhỏ,nhé,nhớ'],[19,'Ng ng Ngh ngh',50,'ngã,ngà,ngõ,ngủ,nghỉ,nghe,nghề,nghé'],[20,'ON',52,'16-19'],
+[21,'R r S s',54,'rổ,rá,rễ,rô,sở,sổ,sẻ,sư'],[22,'T t Tr tr',56,'tổ,tô,tá,từ,trê,trả,trò,trà'],[23,'Th th ia',58,'thỏ,thơ,thư,thả,mía,bia,chìa,kia'],[24,'ua ưa',60,'cua,múa,rùa,mùa,lúa,mưa,cưa,dưa'],[25,'ON',62,'21-24'],
+[26,'Ph ph Qu qu',64,'phố,phở,phà,phi,quả,quê,quạ,quý'],[27,'V v X x',66,'về,vé,vở,ví,xe,xa,xô,xì'],[28,'Y y',68,'ý,y tá,quý,chú ý,ý kiến'],[29,'SPELL',70,''],[30,'ON',72,'26-29'],
+[31,'an ăn ân',74,'bàn,can,lăn,ăn,cân,sân,mận,mặn'],[32,'on ôn ơn',76,'con,non,nón,chồn,tôn,cơn,sơn,hơn'],[33,'en ên in un',78,'sen,đèn,tên,nến,tin,in,bún,giun'],[34,'am ăm âm',80,'cam,tám,chăm,năm,cầm,mầm,nấm,lăm'],[35,'ON',82,'31-34'],
+[36,'om ôm ơm',84,'đóm,nhóm,tôm,cốm,hôm,cơm,rơm,bơm'],[37,'em êm im um',86,'kem,nem,đêm,nệm,tìm,chim,cúm,chum'],[38,'ai ay ây',88,'hai,tai,mái,cay,tay,máy,cây,đây'],[39,'oi ôi ơi',90,'voi,đói,nói,tôi,đồi,cối,bơi,nơi'],[40,'ON',92,'36-39'],
+[41,'ui ưi',94,'túi,núi,cúi,vui,mùi,gửi,ngửi'],[42,'ao eo',96,'cao,sao,báo,mào,mèo,kéo,treo,heo'],[43,'au âu êu',98,'sau,cau,rau,trâu,bầu,nấu,nếu,kêu'],[44,'iu ưu',100,'chịu,địu,xíu,líu,cứu,hưu,lưu,bưu'],[45,'ON',102,'41-44'],
+[46,'ac ăc âc',104,'các,nhạc,bạc,mắc,lắc,tắc,gấc,nhấc'],[47,'oc ôc uc ưc',106,'tóc,học,sóc,ốc,gốc,cúc,mục,sức'],[48,'at ăt ât',108,'hát,cát,bát,mắt,mặt,bắt,đất,cất'],[49,'ot ôt ơt',110,'hót,rót,bột,một,tốt,ớt,bớt,rớt'],[50,'ON',112,'46-49'],
+[51,'et êt it',114,'vẹt,nét,tết,hết,rết,mít,vịt,thịt'],[52,'ut ưt',116,'bút,sút,mút,cút,mứt,nứt,bứt,sứt'],[53,'ap ăp âp',118,'tháp,sạp,đạp,cặp,bắp,sắp,gấp,nấp'],[54,'op ôp ơp',120,'họp,chóp,hộp,tốp,hợp,đớp,cớp,lớp'],[55,'ON',122,'51-54'],
+[56,'ep êp ip up',124,'kẹp,chép,xếp,bếp,nhịp,kịp,búp,chụp'],[57,'anh ênh inh',126,'bánh,chanh,canh,kênh,bệnh,tính,bình,mình'],[58,'ach êch ich',128,'sách,sạch,vạch,ếch,lệch,lịch,thích,tích'],[59,'ang ăng âng',130,'sang,thang,nàng,trăng,măng,vâng,tầng,lăng'],[60,'ON',132,'56-59'],
+[61,'ong ông ung ưng',134,'bóng,long,ông,công,cùng,sung,rừng,mừng'],[62,'iêc iên iêp',136,'xiếc,việc,biển,kiến,tiên,điện,tiếp,diếp'],[63,'iêng iêm yên',138,'tiếng,miệng,siêng,kiếm,diêm,điểm,yên,yến'],[64,'iêt iêu yêu',140,'viết,biết,tiết,chiều,điều,siêu,yêu,yếu'],[65,'ON',142,'61-64'],
+[66,'uôi uôm',144,'chuối,muối,cuối,nuôi,ruồi,buồm,nhuộm'],[67,'uôc uôt',146,'thuốc,cuốc,buộc,chuột,ruột,suốt,tuốt'],[68,'uôn uông',148,'cuốn,muốn,buồn,uống,chuông,xuống,luống,vuông'],[69,'ươi ươu',150,'cười,mười,tươi,người,bưởi,hươu,rượu,bươu'],[70,'ON',152,'66-69'],
+[71,'ươc ươt',154,'nước,bước,được,lược,trước,ướt,mướt,trượt'],[72,'ươm ươp',156,'bướm,ươm,mướp,cướp,bươm bướm,mướp hương'],[73,'ươn ương',158,'vườn,lươn,sườn,mượn,trường,đường,hương,thương'],[74,'oa oe',160,'hoa,loa,toa,tòa,khoẻ,xoè,loè,hoè'],[75,'ON',162,'71-74'],
+[76,'oan oăn oat oăt',164,'toán,loan,ngoan,xoăn,thoát,hoạt,thoắt,choắt'],[77,'oai uê uy',166,'ngoài,hoài,loài,quê,huế,tuy,suy,quy'],[78,'uân uât',168,'xuân,tuần,khuân,luân,luật,xuất,khuất,tuất'],[79,'uyên uyêt',170,'chuyện,thuyền,quyển,khuyên,tuyết,duyệt,nguyệt,tuyên'],[80,'ON',172,'76-79'],
+[81,'ON',174,'31-45'],[82,'ON',176,'46-65'],[83,'ON',178,'66-79'],[84,'DG',180,'1-79']];
+const HVNAME=n=>n===84?'Đánh giá cuối học kì':n>=81?`Ôn tập (bài ${n})`:null;
+const SND={b:'bờ',c:'cờ',d:'dờ',đ:'đờ',g:'gờ',h:'hờ',k:'ca',l:'lờ',m:'mờ',n:'nờ',p:'pờ',q:'cu',r:'rờ',s:'sờ',t:'tờ',v:'vờ',x:'xờ',ch:'chờ',kh:'khờ',gi:'giờ',gh:'gờ',nh:'nhờ',ng:'ngờ',ngh:'ngờ',ph:'phờ',qu:'quờ',th:'thờ',tr:'trờ'};
+const bs=s=>s.normalize('NFD').replace(/[̣̀́̃̉]/g,'').normalize('NFC').toLowerCase();
+const HVD={};HV.forEach(r=>HVD[r[0]]=r);
+const hvTok=r=>{const o=[];r[1].toLowerCase().split(/\s+/).forEach(t=>{if(t&&!o.includes(t))o.push(t)});return o};
+const hvLess=n=>{const r=HVD[n];if(r[1]==='ON'||r[1]==='DG'){const [a,b]=r[3].split('-').map(Number);const toks=[],words=[];for(let i=a;i<=b;i++){const q=HVD[i];if(!q||q[1]==='ON'||q[1]==='SPELL'||q[1]==='DG')continue;hvTok(q).forEach(t=>{if(!toks.includes(t))toks.push(t)});q[3].split(',').forEach(w=>words.push(w))}return {toks,words,rev:1}}
+  return {toks:hvTok(r),words:r[3].split(','),rev:0}};
+const hvAllWords=()=>HV.filter(r=>r[3]&&r[1]!=='ON'&&r[1]!=='DG'&&r[1]!=='SPELL').flatMap(r=>r[3].split(','));
+const hvMatch=(w,toks)=>{const b=bs(w),s=[...toks].sort((x,y)=>y.length-x.length),m=s.find(t=>b.includes(t));if(!m)return null;if(toks.some(t=>t!==m&&!m.includes(t)&&b.includes(t)))return null;return m};
+const hvSay=t=>say(SND[t]||t);
+function hvChips(items,fn){const box=el('div','words');items.forEach(t=>{const b=el('button','les',`<span>${t}</span>`);b.onclick=()=>fn(t);box.append(b)});$('#play').append(box)}
+function hv(n,k=0,wrong=0){
+  const r=HVD[n],{toks,words,rev}=hvLess(n),title=HVNAME(n)||`Bài ${n}: ${r[1]}`;
+  const all=hvAllWords();
+  const steps=['mo','doc','a','a','b','b','c','c','viet','noi'];const s=steps[k];
+  clear(-1,k<2?'vui':'nghi');$('#play').className='choice';
+  const lab=t=>$('#play').append(el('div','label',`${title}. ${t}`));
+  const next=()=>hv(n,k+1,wrong);
+  const ask=(q,opts,right,hint,tag,sp)=>{let miss=false;lab(tag);$('#play').append(el('div','eq small',q));say(sp||q);
+    choices(opts,right,()=>{$('#foot').innerHTML='';say(`Đúng rồi! ${hint}`);btn('Tiếp ▶','go',()=>hv(n,k+1,wrong+(miss?1:0)))},()=>{miss=true;say(`Su nghe lại nhé. ${hint}`)})};
+  const pickTok=()=>{const c=toks.filter(t=>words.some(w=>hvMatch(w,toks)===t));return rand(c.length?c:toks)};
+  if(s==='mo'){lab('Mở sách');$('#play').append(el('div','eq',r[1]==='ON'||r[1]==='DG'?'📖':`<span style="font-size:1.3em">${r[1]}</span>`));
+    say(rev?`Su mở sách trang ${r[2]}. Hôm nay mình ôn lại các chữ và vần đã học. Cô đọc, Su đọc theo.`:`Su mở sách trang ${r[2]}. Hôm nay mình học: ${toks.map(t=>SND[t]||t).join(', ')}. Cô đọc, Su đọc theo.`);
+    return btn('Su đã mở sách ▶','go',next)}
+  if(s==='doc'){lab(`Đọc, sách trang ${r[2]}`);$('#play').append(el('div','eq small',rev?'Chạm vào từ để nghe cô đọc':'Chạm vào chữ hoặc vần để nghe, rồi đọc theo'));
+    if(!rev)hvChips(toks,hvSay);hvChips(rev?shuffle(words).slice(0,12):words,t=>say(t));
+    say(rev?'Su đọc to từng từ nhé.':'Su chạm vào chữ rồi đọc theo cô. Sau đó đọc các từ bên dưới.');return btn('Su đọc xong ▶','go',next)}
+  if(s==='a'){const t=pickTok(),okw=words.filter(w=>bs(w).includes(t));const w=rand(okw);
+    const bad=shuffle(all.filter(x=>!bs(x).includes(t)&&!toks.some(z=>bs(x).includes(z)))).slice(0,2);
+    const pool=bad.length<2?shuffle(all.filter(x=>!bs(x).includes(t))).slice(0,2):bad;
+    return ask(`Từ nào có ${/^[a-zăâêôơưđ]$/.test(t)?'chữ':'vần'} "${t}"?`,[w,...pool],w,`Từ "${w}" có ${t}.`,`Tìm chữ hoặc vần ${k-1}/2`,`Từ nào có ${SND[t]||t}?`)}
+  if(s==='b'){const els=words.filter(w=>hvMatch(w,toks));const w=rand(els.length?els:words);const m=hvMatch(w,toks)||toks[0];
+    const opts=[m,...shuffle(toks.filter(x=>x!==m))];const extra=['a','o','e','i','u','an','on','ai','ao','ia','ua','ng','nh','ch','th','tr'].filter(x=>!opts.includes(x));
+    while(opts.length<3)opts.push(rand(extra.filter(x=>!opts.includes(x))));
+    return ask(`Cô đọc "${w}". Con nghe thấy chữ hoặc vần nào?`,opts.slice(0,Math.max(3,Math.min(4,toks.length))).includes(m)?opts.slice(0,Math.max(3,Math.min(4,toks.length))):[m,...opts.slice(0,2)],m,`Trong "${w}" có ${m}.`,`Nghe và chọn ${k-3}/2`,`Con nghe: ${w}. Có chữ hoặc vần nào?`)}
+  if(s==='c'){const w=rand(words),pool=rev?words:words;const o=shuffle([w,...shuffle(pool.filter(x=>x!==w)).slice(0,2)]);
+    return ask('Cô đọc, Su chọn đúng từ.',o,w,`Cô đọc: ${w}.`,`Nghe và chọn từ ${k-5}/2`,`${w}`)}
+  if(s==='viet'){lab('Viết vào vở');const ws=shuffle(words).slice(0,3);$('#play').append(el('div','eq small',`✍️ ${rev?'':toks.join(' ')+'<br>'}${ws.join(' · ')}`));
+    say(`Su lấy vở, viết thật đẹp: ${rev?'':toks.map(t=>SND[t]||t).join(', ')+'. Rồi viết các từ '}${ws.join(', ')}. Viết chậm, đúng nét nhé.`);return btn('Su viết xong ▶','go',next)}
+  clear(-1,'hao');lab('Đọc cho bố mẹ nghe');
+  const ws=shuffle(words).slice(0,3);say(`Su đọc to ba từ ${ws.join(', ')} cho bố mẹ nghe nhé.`);
+  $('#play').append(el('div','hero me',bear.replace('id="friend"','')),el('div','stars','★'.repeat(Math.max(1,3-Math.floor(wrong/2)))),el('div','parent',`<b>Bố mẹ nghe con đọc:</b> ${ws.join(', ')}${rev?'':'<br>Con chỉ cho bố mẹ chữ hoặc vần '+toks.join(', ')+' trong sách trang '+r[2]}${r[1]==='ON'?'<br>Con kể lại câu chuyện trong sách cho bố mẹ nghe.':''}`));
+  logDone(`Tiếng Việt 1: ${title}`,`Con đọc cho bố mẹ nghe bài ${n}.`);btn('Bài khác','go',viet1);
+}
+const TV0={name:'Tiếng Việt 1',icon:'🔤',L:{
+0:['Chào em vào lớp 1',6,'🎒',['Chào Su vào lớp 1! Su sẽ học chữ, học đọc, học viết cùng cô và các bạn. Su ngồi học thẳng lưng, chân đặt sát sàn, mắt cách vở khoảng một gang tay, tay trái giữ vở.','Su cầm bút bằng ba ngón tay: ngón cái, ngón trỏ và ngón giữa, không cầm quá chặt. Các nét cơ bản gồm nét ngang, nét sổ thẳng, nét xiên, nét cong và nét móc. Mọi chữ cái đều được viết từ các nét này.'],
+ [QQ('Su ngồi học thế nào là đúng?','Thẳng lưng, mắt cách vở một gang tay',['Cúi sát vào vở','Nằm ra bàn'],'Ngồi đúng để bảo vệ mắt và lưng.'),QQ('Cầm bút bằng mấy ngón tay?','Ba ngón',['Cả bàn tay nắm chặt','Hai ngón'],'Ngón cái, ngón trỏ, ngón giữa.'),QQ('Chữ cái được viết từ gì?','Các nét: ngang, sổ, xiên, cong, móc',['Các hình tròn','Các con số'],'Học nét trước, rồi học chữ.'),QQ('Muốn nói trong lớp, Su làm gì?','Giơ tay xin phép',['Hét to','Đứng lên đi lại'],'Lễ phép với cô giáo.')],'Con ngồi học và cầm bút như thế nào?','Hôm nay Su ngồi thẳng lưng khi viết.'],
+29:['Luyện tập chính tả',70,'📝',['Có ba cặp chữ hay nhầm. Âm "cờ" viết là k khi đứng trước e, ê, i; viết là q khi đi cùng u thành qu; còn lại viết là c. Ví dụ: kẻ, kể, kì; quê, quả; cá, cô, cu.','Âm "gờ" viết là gh khi đứng trước e, ê, i; còn lại viết là g. Âm "ngờ" viết là ngh khi đứng trước e, ê, i; còn lại viết là ng. Ví dụ: ghế, ghi, gà, gỗ; nghe, nghỉ, ngã, ngủ.'],
+ [QQ('Điền k, c hay q: __ẻ (đứng trước e)','k',['c','q'],'Trước e, ê, i viết k: kẻ.'),QQ('Điền k, c hay qu: __á (con cá)','c',['k','qu'],'Trước a, o, ô, u viết c: cá.'),QQ('Điền c, k hay qu: __ả (quả táo)','qu',['c','k'],'Quả viết là qu.'),QQ('Điền g hay gh: __ế (cái ghế)','gh',['g'],'Trước e, ê, i viết gh: ghế.'),QQ('Điền g hay gh: __à (con gà)','g',['gh'],'Trước a viết g: gà.'),QQ('Điền ng hay ngh: __ỉ (nghỉ)','ngh',['ng'],'Trước i viết ngh: nghỉ.'),QQ('Điền ng hay ngh: __ã (bị ngã)','ng',['ngh'],'Trước ã viết ng: ngã.'),QQ('Điền k, c hay q: __ì (kì nghỉ)','k',['c','q'],'Trước i viết k: kì.')],'Con nhắc lại: khi nào viết k, gh, ngh?','Hôm nay Su viết đúng chính tả ba từ: kẻ, ghế, nghỉ.']}};
+function viet1(){screen('Tiếng Việt tập một: Học vần. Su chạm vào bài để học.');
+  topic('Mở đầu');lesson(`Chào em vào lớp 1 · sách trang 6`,()=>subj(TV0,0,0));
+  topic('Chữ cái và vần');HV.forEach(r=>{const n=r[0],nm=HVNAME(n)||(r[1]==='ON'?'Ôn tập và kể chuyện':r[1]==='SPELL'?'Luyện tập chính tả':r[1]);
+    const label=r[1]==='ON'?`Bài ${n}. Ôn tập và kể chuyện`:r[1]==='SPELL'?`Bài ${n}. Luyện tập chính tả`:n>=81&&n<=83?`Bài ${n}. Ôn tập`:n===84?'Đánh giá cuối học kì':`Bài ${n}. ${r[1]}`;
+    lesson(`${label} · trang ${r[2]}`,r[1]==='SPELL'?()=>subj(TV0,29,0):()=>hv(n))})}
+function vietMenu(){screen('Su chọn sách Tiếng Việt nhé.');card('🔤','Tập một: Học vần','83 bài chữ cái và vần, đúng mục lục',viet1);card('📗','Tập hai: Đọc hiểu','8 chủ đề, 45 bài',viet)}
 // ===== Tiếng Anh 1 =====
 const I=(b)=>`<svg viewBox="0 0 100 100" width="1em" height="1em">${b}</svg>`;
 const SVGI={desk:I('<rect x="6" y="34" width="88" height="14" rx="4" fill="#c98f5a"/><rect x="12" y="48" width="10" height="44" fill="#8a5a3a"/><rect x="78" y="48" width="10" height="44" fill="#8a5a3a"/><rect x="52" y="48" width="26" height="18" fill="#dba570"/>'),
@@ -935,9 +1819,10 @@ function sayEn(t,rate){if(window.speechSynthesis){speechSynthesis.cancel();utter
 function sayMix(vi,en){$('#bubble').textContent=vi;if(!window.speechSynthesis)return;speechSynthesis.cancel();utter(vi);if(en)utter(en,true)}
 // chèn sau bài n (đếm từ 0): [tên, từ bài, đến bài, là Review]
 const MIX={1:['Fun time 1',0,1],3:['Review 1',0,3,1],5:['Fun time 2',4,5],7:['Review 2',4,7,1],9:['Fun time 3',8,9],11:['Review 3',8,11,1],13:['Fun time 4',12,13],15:['Review 4',12,15,1]};
+const ENP=[6,9,14,17,23,26,31,34,40,43,48,51,57,60,65,68],MIXP={1:12,3:20,5:29,7:37,9:46,11:54,13:63,15:71};
 function english(){screen('Su chọn bài Tiếng Anh nhé.');const g=el('div','units');
-  EN.forEach(([t,vi,L],n)=>{const done=load('en',[]).includes(n);const b=el('button','unit',`<i>${L}</i><span><b>${n+1}. ${t}</b><small>${vi}${done?' ⭐':''}</small></span>`);b.onclick=()=>unit(n,0);g.append(b);
-    const m=MIX[n];if(m){const x=el('button','unit test',`<i>${m[3]?'🔁':'🎯'}</i><span><b>${m[0]}</b><small>Ôn bài ${m[1]+1} đến ${m[2]+1}</small></span>`);x.onclick=()=>mixRun(n);g.append(x)}});$('#play').append(g)}
+  EN.forEach(([t,vi,L],n)=>{const done=load('en',[]).includes(n);const b=el('button','unit',`<i>${L}</i><span><b>${n+1}. ${t}</b><small>${vi} · sách trang ${ENP[n]}${done?' ⭐':''}</small></span>`);b.onclick=()=>unit(n,0);g.append(b);
+    const m=MIX[n];if(m){const x=el('button','unit test',`<i>${m[3]?'🔁':'🎯'}</i><span><b>${m[0]}</b><small>Ôn bài ${m[1]+1} đến ${m[2]+1} · sách trang ${MIXP[n]}</small></span>`);x.onclick=()=>mixRun(n);g.append(x)}});$('#play').append(g)}
 function mixRun(key){const [name,from,to,rev]=MIX[key],pool=[];for(let u=from;u<=to;u++)EN[u][5].forEach(w=>pool.push([...w,u]));
   const order=shuffle(pool).slice(0,rev?8:6);
   const talk=u=>{if(!rev||u>to){clear(-1,'hao');logDone('Tiếng Anh: '+name,'Con đọc lại một câu tiếng Anh vừa học.');$('#play').append(el('div','hero me',bear.replace('id="friend"','')),el('div','stars','★★★'));
@@ -1055,10 +1940,10 @@ function start(){
   $('#play').append(el('div','hero me',bear.replace('id="friend"','')));
   if(dueRev().length)card('🔁','Ôn lại',`${dueRev().length} câu Su cần nhớ lại`,review);
   card('🔢','Toán','Tập một và tập hai: 41 bài',toan);
-  card('🔤','Tiếng Việt','Tập hai: mục lục 8 chủ đề',viet);
+  card('🔤','Tiếng Việt','Tập một: học vần · Tập hai: đọc hiểu',vietMenu);
   card('🇬🇧','Tiếng Anh','16 bài đúng sách, có ôn tập',english);
   card('📚','Truyện tranh',`${DAYS.length+STORIES.length} truyện: lễ nghi, kỹ năng`,stories);
-  card('🌱','Môn khác','Tự nhiên và Xã hội, Đạo đức',khac);
+  card('🌍','Tự nhiên và Xã hội','28 bài, đúng mục lục sách',()=>subjList(TN));card('💗','Đạo đức','30 bài, đúng mục lục sách',()=>subjList(DD));
   const p=load('tasks',[]);if(p.length)$('#play').append(el('div','parent wide',`⭐ Nhiệm vụ của Su: ${p.map(k=>fill(k.task)).join('<br>⭐ ')}<br><small>Làm xong, nhờ bố mẹ xác nhận để nhận hình dán.</small>`));
   if(album())$('#play').append(el('div','album',album()));
   btn('👨‍👩‍👧 Góc bố mẹ','soft',parents);
