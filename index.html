@@ -181,15 +181,35 @@ const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const PRAISE=['Su đếm rất cẩn thận.','Su chịu khó suy nghĩ quá.','Cô thích cách Su tự làm.','Su làm được rồi đấy.'];
 const album=()=>get('album')||'';
 let voice=null;
-const score=v=>(/linh|hoaimy|female/i.test(v.name)?2:0)+(/enhanced|premium|natural/i.test(v.name)?1:0);
+const score=v=>(/linh|hoaimy|hoài my|female|gft|vif/i.test(v.name)?2:0)+(/enhanced|premium|natural/i.test(v.name)?1:0)-(/nam ?minh|\bmale\b/i.test(v.name)?3:0);
 function pickVoice(){voice=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^vi/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0]||null}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(){
-  if(!window.speechSynthesis)return;
-  pickVoice(); speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance($('#bubble').textContent.replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng '));
-  u.lang='vi-VN'; if(voice)u.voice=voice; u.rate=.9; u.pitch=1.1; u.volume=1; speechSynthesis.speak(u);
-}
+// ===== Bộ đọc giọng cô Hằng: hàng đợi, ngắt câu, ngữ điệu, mở khoá iOS =====
+let TQ=[],TT=null,TGEN=0,TKEEP=[],TUNLOCK=false;
+function ttsClean(t){return String(t==null?'':t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}★☆✓✗→←↑↓]/gu,' ')
+  .replace(/_{2,}/g,' chỗ trống ').replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ').replace(/[×✕]/g,' nhân ').replace(/÷/g,' chia ')
+  .replace(/>/g,' lớn hơn ').replace(/</g,' bé hơn ').replace(/[·•|]/g,', ').replace(/…/g,', ').replace(/[()\[\]{}"“”'‘’]/g,' ').replace(/\s*\n\s*/g,'. ').replace(/\s+/g,' ').trim()}
+function ttsSplit(t,max){const out=[];(t.match(/[^.!?;:]+[.!?;:]*/g)||[t]).forEach(p=>{p=p.trim();if(!p)return;
+  if(p.length<=max){out.push(p);return}
+  let cur='';p.replace(/,\s+/g,',\u0001').split('\u0001').forEach(c=>{if((cur+' '+c).length>max&&cur){out.push(cur);cur=c}else cur=cur?cur+' '+c:c});if(cur)out.push(cur)});
+  return out.filter(x=>/[0-9A-Za-zÀ-ỹ]/.test(x))}
+function ttsFlush(g){if(g!==TGEN||!window.speechSynthesis)return;const items=TQ;TQ=[];let alt=0;
+  try{speechSynthesis.resume()}catch(e){}
+  items.forEach(([raw,en,rate])=>{ttsSplit(ttsClean(raw),en?120:110).forEach(ch=>{
+    const u=new SpeechSynthesisUtterance(ch);u.volume=1;
+    if(en){u.lang='en-US';const ev=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enScore(b)-enScore(a))[0];if(ev)u.voice=ev;u.rate=rate||.75;u.pitch=1.05}
+    else{u.lang='vi-VN';pickVoice();if(voice)u.voice=voice;
+      const q=/\?$/.test(ch),e=/!$/.test(ch)||/^(đúng rồi|giỏi|tuyệt|hoan hô|cô khen|chúc mừng)/i.test(ch),short=ch.split(' ').length<=3;
+      alt=1-alt;u.rate=q?.88:e?.94:.86;u.pitch=(q?1.28:e?1.36:1.16+alt*.06)+(short&&e?.06:0)}
+    TKEEP.push(u);const done=()=>{TKEEP=TKEEP.filter(x=>x!==u)};u.onend=done;u.onerror=ev=>{done();if(ev&&ev.error==='synthesis-failed'&&!u._r){u._r=1;try{speechSynthesis.speak(u)}catch(x){}}};
+    try{speechSynthesis.speak(u)}catch(x){}})})}
+function ttsStop(){TGEN++;TQ=[];clearTimeout(TT);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function ttsSay(items){if(!window.speechSynthesis)return;ttsStop();TQ=items.slice();const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
+function ttsAdd(t,en,rate){if(!window.speechSynthesis)return;TQ.push([t,en,rate]);clearTimeout(TT);const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
+function ttsUnlock(){if(TUNLOCK||!window.speechSynthesis)return;TUNLOCK=true;try{const u=new SpeechSynthesisUtterance('.');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,ttsUnlock,{once:false,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ttsStop()});
+function speak(){ttsSay([[$('#bubble').textContent]])}
 $('#say').onclick=speak;
 function say(t){$('#bubble').textContent=t; speak()}
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
@@ -356,7 +376,7 @@ $('#home').onclick=start;
 // ===== Nhân vật, bối cảnh =====
 const kid=()=>get('ten-em')||'Kem';
 const ut=()=>get('ten-ut')||'Thành';
-const NAMES={bo:'Bố Linh',ong:'Ông nội',ba:'Bà nội',bac:'Bác Thuý',chi:'chị Bảo Anh',ban:'bạn Hân'};
+const NAMES={bo:'Bố Linh',ong:'Ông nội',ba:'Bà nội',bac:'Bác Thúy',chi:'chị Bảo Anh',ban:'bạn Hân'};
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const fill=t=>cap(t.replace(/\{(\w+)\}/g,(m,k)=>k==='em'?kid():k==='ut'?ut():k==='su'?'Su':NAMES[k]||m));
 const eyes=(y=52)=>`<circle cx="36" cy="${y}" r="5.5" fill="#3b2a22"/><circle cx="64" cy="${y}" r="5.5" fill="#3b2a22"/><circle cx="38" cy="${y-2}" r="1.8" fill="#fff"/><circle cx="66" cy="${y-2}" r="1.8" fill="#fff"/>`;
@@ -546,7 +566,7 @@ S(2,'🎲','Thua rồi chơi tiếp',[
  'Thua không sao, mình thử lại.','Khi thua con thấy thế nào, làm gì cho đỡ buồn?','Chơi một trò cùng cả nhà, ai thắng cũng vỗ tay.'),
 
 S(3,'👋','Lời chào của Su',[
- ['s','yard',[['ong',16,'vui'],['bac',39,'vui','Chào cháu!'],['chi',63,'vui'],['su',85,'nghi','…']],'{bac} và {chi} đến chơi. Su ngại nên nấp sau cửa.'],
+ ['s','yard',[['ong',16,'vui'],['bac',39,'vui','Chào cháu!'],['chi',63,'vui'],['su',85,'nghi','…']],'{bac} và {chi} sống cùng nhà ở chung cư NHS Trung Văn. Sáng nay Su ngại nên nấp sau cửa, chưa chào bác.'],
  ['c','yard',[['su',50,'nghi']],'Khách đến nhà, Su làm gì?',[['Nhìn và chào: "Cháu chào bác ạ"',1,'Đúng rồi, lời chào làm người ta vui.'],['Chạy trốn vào phòng',0,'Bác không biết Su có vui khi bác đến không. Su chọn lại nhé.'],['Chỉ nhìn rồi quay đi',0,'Thêm một lời chào nhỏ nhé. Su chọn lại.']]],
  ['pick','Lúc nào cần chào? Su chạm các lúc đúng.','👋 Cần chào',[['🚪','Khách đến nhà',1],['🏫','Gặp cô giáo',1],['😴','Bạn đang ngủ',0,'Bạn ngủ thì để yên nhé.'],['🎒','Đi học',1],['🏠','Về đến nhà',1]]],
  ['s','yard',[['bac',30,'vui','Cháu ngoan quá!'],['su',68,'hao','Cháu chào bác ạ!']],'Su khoanh tay chào to rõ. Bác cười thật tươi.',[['💐',48,82]]]],
@@ -749,11 +769,11 @@ const DAYS=[
  Q_('room','me','Cặp sách đủ cả rồi!','Con soạn cặp luôn đi nhé.','Học xong, Su làm gì?',['Cất bàn học, soạn cặp','Su tự dọn bàn và soạn cặp'],[['Bỏ sách vở đó','Sáng mai tìm không thấy vở.','Su để sách vở bừa']],[['🎒',60,82,40]]),
  O_('bath','me','Trước khi ngủ, Su xếp đúng thứ tự.',[['🚿','Tắm rửa'],[IC.pyjama,'Mặc đồ ngủ'],['🪥','Đánh răng'],['🚽','Đi vệ sinh']],'Su tự tắm, mặc đồ ngủ và đánh răng'),
  Q_('night','me','Chúc con ngủ ngon!','Chúc mẹ ngủ ngon rồi hẵng ngủ con.','Lên giường rồi. Su nói gì?',['"Con chúc bố mẹ ngủ ngon ạ!"','Su chúc bố mẹ ngủ ngon'],[['Đòi chơi điện thoại','Chơi điện thoại thì khó ngủ, mỏi mắt.','Su còn đòi điện thoại']],[['💤',72,36,36]])]},
-{i:'🏮',t:'Nhà có khách và ngày Tết',n:'Su tập nói một câu chúc Tết ông bà.',a:'Khi được cho quà, con làm gì?',steps:[
- Q_('room','bac','Cháu ngoan, bác khen!','Cháu chào bác đi nào.','{bac} và {chi} đến chơi nhà. Su làm gì?',['Ra khoanh tay chào','Su ra khoanh tay chào khách'],[['Trốn trong phòng','Khách tưởng Su không vui.','Su trốn khi có khách']]),
- Q_('room','bac','Cảm ơn Su, bác đỡ khát rồi.','Đưa bằng hai tay nhé cháu.','Mẹ nhờ Su mang nước mời khách.',['Bưng hai tay, mời bác uống','Su bưng nước mời bác bằng hai tay'],[['Vừa chạy vừa bưng','Nước đổ ra sàn, dễ trượt ngã.','Su chạy làm đổ nước']],[['🍵',52,66,36]]),
+{i:'🏮',t:'Bác Thúy, chị Bảo Anh và ngày Tết',n:'Su tập nói một câu chúc Tết ông bà.',a:'Khi được cho quà, con làm gì?',steps:[
+ Q_('room','bac','Cháu ngoan, bác khen!','Cháu chào bác đi nào.','Sáng nay Su gặp {bac} và {chi} ở phòng khách chung cư NHS Trung Văn. Su làm gì?',['Ra khoanh tay chào','Su khoanh tay chào bác'],[['Trốn trong phòng','Bác tưởng Su không vui.','Su trốn không chào bác']]),
+ Q_('room','bac','Cảm ơn Su, bác đỡ khát rồi.','Đưa bằng hai tay nhé cháu.','Mẹ nhờ Su mang nước mời bác Thúy.',['Bưng hai tay, mời bác uống','Su bưng nước mời bác bằng hai tay'],[['Vừa chạy vừa bưng','Nước đổ ra sàn, dễ trượt ngã.','Su chạy làm đổ nước']],[['🍵',52,66,36]]),
  Q_('room','me','Con biết ý lắm.','Người lớn đang nói chuyện, con chờ nhé.','Mẹ và bác đang nói chuyện. Su muốn xin mẹ một việc.',['Chờ ngớt lời: "Con xin phép hỏi ạ"','Su chờ người lớn nói xong mới hỏi'],[['Kéo áo mẹ, nói chen','Hai người lớn không nghe được nhau.','Su nói chen ngang']]),
- Q_('yard','bac','Bác chúc Su hay ăn chóng lớn!','Nhận bằng hai tay và cảm ơn cháu nhé.','Ngày Tết, bác mừng tuổi cho Su.',['Nhận hai tay, cảm ơn, không mở ngay','Su nhận quà bằng hai tay và cảm ơn'],[['Giật lấy rồi mở xem ngay','Mở trước mặt khách làm người tặng ngại.','Su mở phong bao ngay']],[['🧧',50,55,40],['🌸',18,30,40]]),
+ Q_('yard','bac','Bác chúc Su hay ăn chóng lớn!','Nhận bằng hai tay và cảm ơn cháu nhé.','Ngày Tết, bác mừng tuổi cho Su.',['Nhận hai tay, cảm ơn, không mở ngay','Su nhận quà bằng hai tay và cảm ơn'],[['Giật lấy rồi mở xem ngay','Mở ngay trước mặt bác làm người tặng ngại.','Su mở phong bao ngay']],[['🧧',50,55,40],['🌸',18,30,40]]),
  Q_('room','ba','Bà cảm ơn cháu yêu!','Cháu chúc bà một câu nào.','Sáng mùng một, Su gặp ông bà.',['"Cháu chúc ông bà mạnh khỏe, sống lâu ạ!"','Su chúc Tết ông bà mạnh khỏe'],[['Đòi tiền mừng tuổi','Chúc trước, quà là niềm vui người lớn tự cho.','Su đòi mừng tuổi']],[['🌼',20,60,40],['🧧',80,60,34]])]}];
 // Kem làm theo chị
 [[0,3,'Cháu chào ông ạ!'],[3,3,'Con chúc bố mẹ ngủ ngon ạ!']].forEach(([d,k,line])=>DAYS[d].steps[k].em=line);
@@ -795,7 +815,7 @@ function dayEnd(n,log){
   log.forEach(([ok],i)=>$('#play').append(el('div','parent wide story',`${ok?'🌟':'🌱'} ${text[i]}`)));
   $('#play').append(el('div','parent wide',`<b>⭐ Nhiệm vụ:</b> ${d.n}<br><b>Bố mẹ hỏi con:</b> ${d.a}`));
   const last=good===log.length?'Su làm đúng phép cả rồi, cô khen Su!':'Su đã biết cách làm đúng. Lần sau mình làm tốt hơn nhé.';
-  const tellAll=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();['Đây là câu chuyện của Su.',...text,last].forEach(x=>utter(x))};
+  const tellAll=()=>{if(!window.speechSynthesis)return;ttsSay(['Đây là câu chuyện của Su.',...text,last].map(x=>[x]))};
   $('#bubble').textContent=last;tellAll();
   btn('🔊 Nghe chuyện','soft',tellAll);btn('Chơi lại','soft',()=>dayRun(n,0,[]));btn('Xong','go',stories);
 }
@@ -857,7 +877,7 @@ const G={
 const D=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
 const words=n=>{if(n===100)return 'một trăm';const t=Math.floor(n/10),u=n%10;let a=t===0?'':t===1?'mười':D[t]+' mươi';
   if(u===0)return a||'không';let b=D[u];if(t>=1&&u===5)b='lăm';if(t>1&&u===1)b='mốt';if(t>1&&u===4)b='tư';return a?a+' '+b:b};
-const NAMES2=['Su','Kem','Thành','bà nội','ông nội','mẹ Hằng','bố Linh'];
+const NAMES2=['Su','Kem','Thành','bà nội','ông nội','mẹ Hằng','bố Linh','bác Thúy','chị Bảo Anh'];
 const nm2=()=>{const a=rand(NAMES2);let b=rand(NAMES2);while(b===a)b=rand(NAMES2);return [a,b]};
 const THING=[['viên bi','🔵'],['bông hoa','🌸'],['quả cam','🍊'],['cái kẹo','🍬'],['quyển truyện','📕'],['chiếc bánh','🧁']];
 const dots=(n,e)=>SV(400,Math.ceil(Math.min(n,60)/15)*32+10,Array.from({length:Math.min(n,60)},(_,i)=>`<text x="${12+(i%15)*26}" y="${28+Math.floor(i/15)*32}" font-size="22">${e}</text>`).join(''));
@@ -1003,8 +1023,8 @@ L:{
  [QQ('Vì sao cần tắm, gội mỗi ngày?','Để người sạch sẽ, thơm tho, không bị bệnh da',['Để mất thời gian','Chỉ để được mặc đồ mới'],'Tắm gội sạch giúp da khoẻ, không ngứa.'),Y('Thành đổ mồ hôi cả ngày mà tối không tắm.',false,'Mồ hôi và bụi bẩn bám trên da gây ngứa và có mùi.'),QQ('Tắm xong Su nên làm gì?','Lau khô người, mặc quần áo sạch',['Mặc lại áo bẩn','Ra ngoài chơi ngay khi ướt'],'Lau khô và mặc đồ sạch để khỏi bị lạnh.'),Y('Mai dùng khăn tắm riêng của mình.',true,'Dùng khăn riêng giữ vệ sinh và tránh lây bệnh.')],'Con tắm, gội vào lúc nào? Con tự làm được những gì?','Hôm nay Su tự tắm gội sạch sẽ và tự lau khô người.'],
 4:['Em giữ trang phục gọn gàng, sạch sẽ',12,'👕',['Quần áo sạch sẽ, gọn gàng làm Su thoải mái và đáng yêu. Áo nhăn nhúm, dính bẩn, cài sai cúc làm Su xấu đi và dễ bị bạn chê.','Su mặc quần áo vừa người, hợp thời tiết, tự cài cúc, buộc dây giày cẩn thận. Quần áo bẩn Su bỏ vào giỏ để mẹ giặt, quần áo sạch Su gấp gọn cất vào tủ.'],
  [QQ('Trang phục gọn gàng là thế nào?','Sạch sẽ, cài cúc ngay ngắn',['Bẩn nhưng vừa người','Áo ngược, cúc lệch'],'Gọn gàng là sạch sẽ và mặc ngay ngắn.'),Y('Tuấn cởi áo vứt xuống sân trường để đá bóng.',false,'Áo bị bẩn và dễ mất. Nên gấp gọn cất vào cặp.'),QQ('Quần áo bẩn nên làm gì?','Bỏ vào giỏ đồ cần giặt',['Vứt xuống sàn','Nhét vào cặp sách'],'Để quần áo bẩn đúng chỗ giúp mẹ dễ giặt.'),Y('Su tự cài cúc áo và buộc dây giày trước khi đến lớp.',true,'Tự làm được việc của mình, Su đã lớn rồi.')],'Con chọn quần áo cho ngày mai như thế nào?','Hôm nay Su tự gấp quần áo sạch của mình cất vào tủ.'],
-5:['Gia đình của em',14,'👨‍👩‍👧‍👦',['Gia đình Su có ông bà nội, bố Linh, mẹ Hằng, Su, em Kem và em Thành. Gia đình là nơi mọi người sống cùng nhau, yêu thương và chăm sóc nhau.','Nếu không có gia đình, Su sẽ thiếu người chăm sóc, dạy bảo. Su thể hiện tình yêu thương bằng lời nói dịu dàng, việc làm giúp đỡ và cái ôm. Anh chị lớn nhường nhịn em nhỏ, em nhỏ nghe lời anh chị.'],
- [QQ('Gia đình là nơi như thế nào?','Mọi người yêu thương, chăm sóc nhau',['Nơi mọi người cãi nhau','Nơi chỉ có người lớn'],'Gia đình là nơi ta được yêu thương, che chở.'),QQ('Việc nào thể hiện tình yêu thương người thân?','Nói lời dịu dàng và giúp đỡ việc nhà',['Hét to với em','Không chào ai'],'Lời nói tử tế và việc làm giúp đỡ thể hiện tình thương.'),Y('Su nhường em Kem chiếc bánh ngon nhất.',true,'Nhường nhịn em nhỏ là thương yêu em.'),Y('Su giành đồ chơi của em Thành rồi đẩy em ngã.',false,'Làm em đau và khóc là không thương em.')],'Con kể tên mọi người trong gia đình mình.','Hôm nay Su nói một lời yêu thương và ôm một người thân.'],
+5:['Gia đình của em',14,'👨‍👩‍👧‍👦',['Gia đình Su có ông bà nội, bố Linh, mẹ Hằng, Su, em Kem và em Thành, và bác Thúy cùng chị Bảo Anh ở chung nhà. Gia đình là nơi mọi người sống cùng nhau, yêu thương và chăm sóc nhau.','Nếu không có gia đình, Su sẽ thiếu người chăm sóc, dạy bảo. Su thể hiện tình yêu thương bằng lời nói dịu dàng, việc làm giúp đỡ và cái ôm. Su là chị lớn thì nhường nhịn em Kem và em Thành, còn Su nghe lời chị Bảo Anh và bác Thúy. Anh chị lớn nhường nhịn em nhỏ, em nhỏ nghe lời anh chị.'],
+ [QQ('Gia đình là nơi như thế nào?','Mọi người yêu thương, chăm sóc nhau',['Nơi mọi người cãi nhau','Nơi chỉ có người lớn'],'Gia đình là nơi ta được yêu thương, che chở.'),QQ('Việc nào thể hiện tình yêu thương người thân?','Nói lời dịu dàng và giúp đỡ việc nhà',['Hét to với em','Không chào ai'],'Lời nói tử tế và việc làm giúp đỡ thể hiện tình thương.'),Y('Chị Bảo Anh nhờ Su giữ trật tự để chị học bài, Su nói nhỏ và chơi nhẹ nhàng.',true,'Biết quan tâm người cùng nhà là ngoan.'),Y('Su nhường em Kem chiếc bánh ngon nhất.',true,'Nhường nhịn em nhỏ là thương yêu em.'),Y('Bác Thúy gọi Su mà Su làm lơ không trả lời.',false,'Người lớn gọi thì Su thưa và đáp lễ phép.'),Y('Su giành đồ chơi của em Thành rồi đẩy em ngã.',false,'Làm em đau và khóc là không thương em.')],'Con kể tên mọi người trong gia đình mình.','Hôm nay Su nói một lời yêu thương và ôm một người thân.'],
 6:['Lễ phép, vâng lời ông bà, cha mẹ, anh chị',20,'🙏',['Lễ phép là nói năng kính trọng với người lớn: chào hỏi khi gặp và khi đi ra ngoài, mời cơm ông bà trước khi ăn, nói "dạ", "vâng", "ạ", "cảm ơn", "xin lỗi".','Vâng lời là nghe và làm theo lời dặn của ông bà, bố mẹ, anh chị khi điều đó đúng. Su làm theo ngay, không cãi lại, không làm mặt giận.'],
  [QQ('Trước khi ăn cơm, Su nên làm gì?','Mời ông bà, bố mẹ ăn cơm',['Ăn luôn','Đòi món ngon nhất'],'Mời người lớn trước là lễ phép.'),Y('Mẹ nhờ nhặt rau, Mai vâng ạ rồi làm ngay.',true,'Vâng lời và làm ngay là ngoan.'),Y('Ông bảo nhỏ tiếng ti vi một chút, Nam nói "Không! Phim đang hay!"',false,'Cãi lại ông là thiếu lễ phép. Nên nói: "Dạ" rồi hạ nhỏ tiếng.'),QQ('Bố đi làm về, Su nên nói gì?','Con chào bố ạ, con mời bố uống nước',['Im lặng chơi tiếp','Bố đưa quà đây'],'Chào hỏi, quan tâm bố là lễ phép.')],'Con đã chào ông bà, bố mẹ thế nào hôm nay?','Hôm nay Su mời ông bà, bố mẹ trước khi ăn cơm.'],
 7:['Quan tâm, chăm sóc ông bà',22,'👵',['Ông bà đã nuôi lớn bố mẹ và thương Su rất nhiều. Khi ông bà già yếu, Su cần quan tâm, chăm sóc để ông bà vui khoẻ.','Su có thể đấm lưng, lấy nước, nhặt kính cho ông bà, hỏi thăm sức khoẻ, kể chuyện ở lớp cho ông bà nghe. Ông nội đưa Su đi học mỗi ngày, bà nội ở nhà trông em, Su nhớ cảm ơn ông bà.'],
@@ -1060,10 +1080,10 @@ L:{
 const TN={name:'Tự nhiên và Xã hội',icon:'🌍',topics:[
 ['Chủ đề 1: Gia đình',[1,2,3,4,5]],['Chủ đề 2: Trường học',[6,7,8,9]],['Chủ đề 3: Cộng đồng địa phương',[10,11,12,13,14]],['Chủ đề 4: Thực vật và động vật',[15,16,17,18,19]],['Chủ đề 5: Con người và sức khoẻ',[20,21,22,23,24,25]],['Chủ đề 6: Trái Đất và bầu trời',[26,27,28]]],
 L:{
-1:['Kể về gia đình',8,'👨‍👩‍👧‍👦',['Gia đình là những người ruột thịt sống cùng nhau. Gia đình Su có ông bà nội, bố Linh, mẹ Hằng, Su, em Kem và em Thành. Mỗi người có một tên riêng và một công việc.','Khi kể về gia đình, Su nói: nhà mình có mấy người, đó là những ai, mỗi người làm gì và Su yêu thương mọi người thế nào. Mọi người trong nhà yêu thương, chăm sóc và giúp đỡ nhau.'],
- [QQ('Những người sống cùng nhau, yêu thương nhau là gì?','Gia đình',['Lớp học','Cửa hàng'],'Gia đình là những người thân sống cùng nhau.'),QQ('Khi kể về gia đình, Su cần kể gì?','Có những ai, mỗi người làm gì',['Giá tiền đồ đạc','Thời tiết hôm nay'],'Kể về từng người thân và công việc của họ.'),QQ('Mọi người trong gia đình cư xử với nhau thế nào?','Yêu thương, giúp đỡ nhau',['Cãi nhau','Không nói chuyện'],'Gia đình là tổ ấm.'),QQ('Người sinh ra bố hoặc mẹ của Su gọi là gì?','Ông bà',['Cô giáo','Hàng xóm'],'Ông bà là bố mẹ của bố hoặc mẹ.')],'Con kể gia đình mình có mấy người, là những ai?','Hôm nay Su kể cho cả nhà nghe về một người thân mà Su yêu.'],
-2:['Ngôi nhà của em',10,'🏠',['Ngôi nhà là nơi gia đình ở, che nắng, che mưa, giữ ấm. Nhà có nhiều kiểu: nhà mái ngói, nhà cao tầng, nhà sàn, nhà bè trên sông.','Trong nhà có nhiều phòng: phòng khách, phòng ngủ, phòng bếp, phòng tắm. Mỗi phòng dùng để làm một việc. Địa chỉ nhà Su gồm số nhà, tên đường (hoặc thôn xóm), phường (xã), quận (huyện), thành phố (tỉnh).'],
- [QQ('Ngôi nhà giúp gia đình điều gì?','Che nắng, che mưa, ở và nghỉ ngơi',['Làm trời nắng hơn','Chỉ để chơi'],'Nhà là nơi trú ngụ an toàn.'),QQ('Phòng nào để nấu ăn?','Phòng bếp',['Phòng ngủ','Phòng khách'],'Bếp dùng để nấu ăn.'),QQ('Phòng nào để ngủ nghỉ?','Phòng ngủ',['Phòng bếp','Phòng tắm'],'Ngủ ở phòng ngủ.'),QQ('Nhà sàn thường có ở đâu?','Vùng núi',['Giữa biển','Trên mặt trăng'],'Nhà sàn của đồng bào miền núi.')],'Địa chỉ nhà mình là gì? Con có nhớ không?','Hôm nay Su tập nhớ địa chỉ nhà mình.'],
+1:['Kể về gia đình',8,'👨‍👩‍👧‍👦',['Gia đình là những người ruột thịt sống cùng nhau. Gia đình Su có ông bà nội, bố Linh, mẹ Hằng, Su, em Kem và em Thành. Bác Thúy và chị Bảo Anh cũng sống cùng nhà với Su. Mỗi người có một tên riêng và một công việc.','Khi kể về gia đình, Su nói: nhà mình có mấy người, đó là những ai, mỗi người làm gì và Su yêu thương mọi người thế nào. Mọi người trong nhà yêu thương, chăm sóc và giúp đỡ nhau.'],
+ [QQ('Những người sống cùng nhau, yêu thương nhau là gì?','Gia đình',['Lớp học','Cửa hàng'],'Gia đình là những người thân sống cùng nhau.'),QQ('Khi kể về gia đình, Su cần kể gì?','Có những ai, mỗi người làm gì',['Giá tiền đồ đạc','Thời tiết hôm nay'],'Kể về từng người thân và công việc của họ.'),QQ('Mọi người trong gia đình cư xử với nhau thế nào?','Yêu thương, giúp đỡ nhau',['Cãi nhau','Không nói chuyện'],'Gia đình là tổ ấm.'),QQ('Người sinh ra bố hoặc mẹ của Su gọi là gì?','Ông bà',['Cô giáo','Hàng xóm'],'Ông bà là bố mẹ của bố hoặc mẹ.')],'Con kể gia đình mình có mấy người, có cả bác Thúy và chị Bảo Anh nhé?','Hôm nay Su kể cho cả nhà nghe về một người thân mà Su yêu.'],
+2:['Ngôi nhà của em',10,'🏠',['Ngôi nhà là nơi gia đình ở, che nắng, che mưa, giữ ấm. Nhà có nhiều kiểu: nhà mái ngói, nhà cao tầng, nhà sàn, nhà bè trên sông.','Trong nhà có nhiều phòng: phòng khách, phòng ngủ, phòng bếp, phòng tắm. Mỗi phòng dùng để làm một việc. Nhà Su ở chung cư NHS Trung Văn, là nhà cao tầng, có bác Thúy và chị Bảo Anh sống cùng. Địa chỉ nhà Su gồm số nhà, tên đường (hoặc thôn xóm), phường (xã), quận (huyện), thành phố (tỉnh).'],
+ [QQ('Ngôi nhà giúp gia đình điều gì?','Che nắng, che mưa, ở và nghỉ ngơi',['Làm trời nắng hơn','Chỉ để chơi'],'Nhà là nơi trú ngụ an toàn.'),QQ('Phòng nào để nấu ăn?','Phòng bếp',['Phòng ngủ','Phòng khách'],'Bếp dùng để nấu ăn.'),QQ('Phòng nào để ngủ nghỉ?','Phòng ngủ',['Phòng bếp','Phòng tắm'],'Ngủ ở phòng ngủ.'),QQ('Nhà Su ở chung cư NHS Trung Văn là kiểu nhà nào?','Nhà cao tầng',['Nhà sàn','Nhà bè trên sông'],'Chung cư là nhà cao tầng, nhiều gia đình cùng ở.'),QQ('Nhà sàn thường có ở đâu?','Vùng núi',['Giữa biển','Trên mặt trăng'],'Nhà sàn của đồng bào miền núi.')],'Địa chỉ nhà mình là gì? Con có nhớ không?','Hôm nay Su tập nhớ địa chỉ nhà mình.'],
 3:['Đồ dùng trong nhà',14,'🛋️',['Trong nhà có nhiều đồ dùng: giường để ngủ, bàn ghế để ngồi, tủ để cất quần áo, nồi để nấu ăn, bát đũa để ăn, ti vi để xem, quạt để làm mát.','Mỗi đồ dùng có công dụng riêng. Su cần giữ gìn đồ dùng sạch sẽ, dùng xong cất đúng chỗ. Đồ dùng được làm từ gỗ, nhựa, kim loại, thuỷ tinh, vải.'],
  [QQ('Cái tủ dùng để làm gì?','Cất quần áo, đồ đạc',['Để nấu ăn','Để ngủ'],'Tủ để cất giữ đồ.'),QQ('Đồ dùng nào để nấu ăn?','Nồi',['Gối','Ti vi'],'Nồi dùng nấu thức ăn.'),QQ('Quạt điện dùng để làm gì?','Làm mát',['Nấu cơm','Đựng quần áo'],'Quạt thổi gió làm mát.'),QQ('Dùng đồ xong, Su nên làm gì?','Cất đúng chỗ',['Vứt bừa bãi','Để dưới sàn'],'Gọn gàng, ngăn nắp.')],'Con dùng những đồ dùng nào mỗi ngày?','Hôm nay Su cất đồ dùng cá nhân đúng chỗ.'],
 4:['An toàn khi sử dụng đồ dùng trong nhà',18,'⚠️',['Một số đồ dùng trong nhà có thể làm Su bị thương: dao, kéo, nồi nóng, bàn là, phích nước sôi, ổ điện, thuốc, hoá chất.','Su không nghịch những đồ này. Dùng kéo phải có người lớn hướng dẫn, kéo cầm đầu tù trao cho người khác. Thấy đồ nguy hiểm Su báo người lớn. Su biết gọi số điện thoại bố mẹ khi cần.'],
@@ -1080,7 +1100,7 @@ L:{
  [QQ('Ai làm việc trong trường học?','Cô giáo, nhân viên y tế, bác bảo vệ',['Chỉ học sinh','Không ai'],'Nhiều người cùng làm việc.'),QQ('Nơi có nhiều sách để đọc?','Thư viện',['Sân chơi','Cổng trường'],'Đọc sách ở thư viện.'),QQ('Giữ gìn đồ dùng của trường là làm gì?','Dùng cẩn thận, cất đúng chỗ',['Làm hỏng','Vẽ bẩn'],'Tài sản của chung.'),QQ('Gặp cô giáo, Su nói gì?','Em chào cô ạ',['Không nói','Chạy qua'],'Lễ phép.')],'Con kể lại ngày học ở trường hôm nay.','Hôm nay Su kể cho bà nội nghe một điều vui ở trường.'],
 10:['Cùng khám phá quang cảnh xung quanh',42,'🌆',['Quanh nhà Su có nhiều cảnh vật: ở nông thôn có cánh đồng, ao, vườn, đường làng; ở thành phố có nhà cao tầng, đường phố, công viên, cửa hàng.','Su quan sát nơi mình sống: có những gì, ai sống ở đó, nơi nào để vui chơi, mua sắm, chữa bệnh. Su giữ gìn quang cảnh sạch đẹp, không xả rác.'],
  [QQ('Cánh đồng lúa thường có ở đâu?','Nông thôn',['Giữa phố đông','Trên sa mạc'],'Nông thôn có ruộng đồng.'),QQ('Nhà cao tầng thường có ở đâu?','Thành phố',['Giữa ruộng','Trên núi cao'],'Thành phố nhiều nhà cao.'),QQ('Nơi nào để chữa bệnh?','Bệnh viện, trạm y tế',['Chợ','Công viên'],'Bác sĩ chữa bệnh.'),QQ('Su giữ quang cảnh xung quanh sạch đẹp bằng cách nào?','Bỏ rác vào thùng',['Xả rác ra đường','Bẻ cây'],'Sạch đẹp giúp mọi người khoẻ.')],'Quanh nhà con có những gì?','Hôm nay Su cùng bố mẹ đi dạo và kể tên những thứ Su nhìn thấy quanh nhà.'],
-11:['Con người nơi em sống',46,'👷',['Nơi Su sống có nhiều người làm nhiều nghề: bác sĩ chữa bệnh, cô giáo dạy học, công an giữ bình yên, nông dân trồng lúa, thợ xây xây nhà, bác lao công quét dọn, cô bán hàng ở chợ.','Mỗi nghề đều có ích cho mọi người. Su kính trọng người lao động, chào hỏi hàng xóm lễ phép và cùng giữ gìn xóm làng bình yên.'],
+11:['Con người nơi em sống',46,'👷',['Nơi Su sống là chung cư NHS Trung Văn, có nhiều người làm nhiều nghề: bác sĩ chữa bệnh, cô giáo dạy học, công an giữ bình yên, nông dân trồng lúa, thợ xây xây nhà, bác lao công quét dọn, cô bán hàng ở chợ.','Mỗi nghề đều có ích cho mọi người. Su kính trọng người lao động, chào hỏi hàng xóm lễ phép và cùng giữ gìn xóm làng bình yên.'],
  [QQ('Ai chữa bệnh cho chúng ta?','Bác sĩ',['Thợ xây','Nông dân'],'Bác sĩ chữa bệnh.'),QQ('Ai giữ cho phố phường bình yên?','Chú công an',['Bác lao công','Cô bán hàng'],'Công an giữ an ninh.'),QQ('Ai trồng lúa, rau cho chúng ta ăn?','Nông dân',['Thợ xây','Bác sĩ'],'Nông dân làm ra lương thực.'),QQ('Gặp hàng xóm, Su nên làm gì?','Chào hỏi lễ phép',['Đi qua không nói','Trêu bạn'],'Lễ phép với mọi người.')],'Bố mẹ con làm nghề gì?','Hôm nay Su cảm ơn một người lao động mà Su gặp (bác lao công, chú bảo vệ...).'],
 12:['Vui đón Tết',50,'🧧',['Tết Nguyên Đán là Tết cổ truyền của người Việt, vào cuối đông sang xuân. Trước Tết, gia đình dọn nhà, trang trí hoa đào, hoa mai, gói bánh chưng, sắm quần áo mới.','Ngày Tết, cả nhà sum họp, chúc Tết ông bà, nhận lì xì, ăn bánh chưng, thăm họ hàng. Su chào hỏi, nói lời chúc đẹp, lễ phép, cùng chơi vui và giữ an toàn khi đốt hoặc xem pháo hoa.'],
  [QQ('Tết Nguyên Đán diễn ra vào mùa nào?','Mùa xuân (đầu năm)',['Mùa hè','Mùa thu'],'Tết đến cũng là lúc xuân về.'),QQ('Món ăn truyền thống ngày Tết?','Bánh chưng',['Bánh kem','Kẹo cao su'],'Bánh chưng là món Tết.'),QQ('Ngày Tết, Su chúc ông bà thế nào?','Chúc ông bà sức khoẻ, sống lâu',['Không chúc','Đòi quà trước'],'Lời chúc đẹp thể hiện kính trọng.'),QQ('Hoa nào thường trang trí ngày Tết?','Hoa đào, hoa mai',['Hoa sen','Hoa sữa'],'Đào miền Bắc, mai miền Nam.')],'Tết nhà con có những món gì? Con làm gì?','Hôm nay Su tập nói một câu chúc Tết ông bà.'],
@@ -1731,9 +1751,9 @@ const SND={b:'bờ',c:'cờ',d:'dờ',đ:'đờ',g:'gờ',h:'hờ',k:'ca',l:'l�
 const bs=s=>s.normalize('NFD').replace(/[̣̀́̃̉]/g,'').normalize('NFC').toLowerCase();
 const HVD={};HV.forEach(r=>HVD[r[0]]=r);
 const hvTok=r=>{const o=[];r[1].toLowerCase().split(/\s+/).forEach(t=>{if(t&&!o.includes(t))o.push(t)});return o};
-const hvLess=n=>{const r=HVD[n];if(r[1]==='ON'||r[1]==='DG'){const [a,b]=r[3].split('-').map(Number);const toks=[],words=[];for(let i=a;i<=b;i++){const q=HVD[i];if(!q||q[1]==='ON'||q[1]==='SPELL'||q[1]==='DG')continue;hvTok(q).forEach(t=>{if(!toks.includes(t))toks.push(t)});q[3].split(',').forEach(w=>words.push(w))}return {toks,words,rev:1}}
+const hvLess=n=>{const r=HVD[n];if(r[1]==='ON'||r[1]==='DG'){const [a,b]=r[3].split('-').map(Number);const toks=[],words=[];for(let i=a;i<=b;i++){const q=HVD[i];if(!q||q[1]==='ON'||q[1]==='SPELL'||q[1]==='DG')continue;hvTok(q).forEach(t=>{if(!toks.includes(t))toks.push(t)});q[3].split(',').forEach(w=>words.push(w))}return {toks,words:[...new Set(words)],rev:1}}
   return {toks:hvTok(r),words:r[3].split(','),rev:0}};
-const hvAllWords=()=>HV.filter(r=>r[3]&&r[1]!=='ON'&&r[1]!=='DG'&&r[1]!=='SPELL').flatMap(r=>r[3].split(','));
+const hvAllWords=()=>[...new Set(HV.filter(r=>r[3]&&r[1]!=='ON'&&r[1]!=='DG'&&r[1]!=='SPELL').flatMap(r=>r[3].split(',')))];
 const hvMatch=(w,toks)=>{const b=bs(w),s=[...toks].sort((x,y)=>y.length-x.length),m=s.find(t=>b.includes(t));if(!m)return null;if(toks.some(t=>t!==m&&!m.includes(t)&&b.includes(t)))return null;return m};
 const hvSay=t=>say(SND[t]||t);
 function hvChips(items,fn){const box=el('div','words');items.forEach(t=>{const b=el('button','les',`<span>${t}</span>`);b.onclick=()=>fn(t);box.append(b)});$('#play').append(box)}
@@ -1811,12 +1831,9 @@ const EN=[
 // Đọc: tiếng Việt giọng cô Hằng, tiếng Anh giọng bản ngữ của máy
 let enVoice=null;
 const enScore=v=>(/en[-_]US/i.test(v.lang)?4:0)+(/samantha|ava|allison|nicky|karen|female|google us/i.test(v.name)?2:0)+(/enhanced|premium|natural/i.test(v.name)?3:0);
-function utter(t,en,rate){const u=new SpeechSynthesisUtterance(t);u.lang=en?'en-US':'vi-VN';
-  if(en){enVoice=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enScore(b)-enScore(a))[0]||null;if(enVoice)u.voice=enVoice;u.rate=rate||.75;u.pitch=1.05}
-  else{pickVoice();if(voice)u.voice=voice;u.rate=.9;u.pitch=1.1}
-  u.volume=1;speechSynthesis.speak(u)}
-function sayEn(t,rate){if(window.speechSynthesis){speechSynthesis.cancel();utter(t,true,rate)}}
-function sayMix(vi,en){$('#bubble').textContent=vi;if(!window.speechSynthesis)return;speechSynthesis.cancel();utter(vi);if(en)utter(en,true)}
+function utter(t,en,rate){ttsAdd(t,en,rate)}
+function sayEn(t,rate){ttsSay([[t,true,rate]])}
+function sayMix(vi,en){$('#bubble').textContent=vi;ttsSay(en?[[vi],[en,true]]:[[vi]])}
 // chèn sau bài n (đếm từ 0): [tên, từ bài, đến bài, là Review]
 const MIX={1:['Fun time 1',0,1],3:['Review 1',0,3,1],5:['Fun time 2',4,5],7:['Review 2',4,7,1],9:['Fun time 3',8,9],11:['Review 3',8,11,1],13:['Fun time 4',12,13],15:['Review 4',12,15,1]};
 const ENP=[6,9,14,17,23,26,31,34,40,43,48,51,57,60,65,68],MIXP={1:12,3:20,5:29,7:37,9:46,11:54,13:63,15:71};
@@ -1913,7 +1930,7 @@ function parents(){
 }
 function corner(){
   clear(-1);$('#play').className='list';const s=stat(),tasks=load('tasks',[]),rev=load('rev',[]);
-  $('#bubble').textContent='Góc bố mẹ';speechSynthesis&&speechSynthesis.cancel();
+  $('#bubble').textContent='Góc bố mẹ';ttsStop();
   const box_=(h)=>{const d=el('div','parent wide',h);$('#play').append(d);return d};
   box_(`<b>Hôm nay</b>: dùng ${Math.round(s.sec/60)} phút.<br>`+(s.done.length?s.done.map(d=>`✅ ${d.t}<br><small>Hỏi con: ${fill(d.ask)}</small>`).join('<br>'):'Chưa học xong bài nào.'));
   box_('<b>Su còn yếu</b>: '+(rev.length?rev.map(r=>r.w||(r.l?'Toán bài '+r.l:`${r.a} − ${r.b}`)).join(', ')+'. App sẽ tự cho ôn lại sau 1, 3, 7 ngày.':'chưa ghi nhận.'));
@@ -1927,7 +1944,7 @@ function corner(){
 const limit=()=>+get('brk')||20;
 let lastTouch=0;addEventListener('pointerdown',()=>lastTouch=Date.now(),true);
 function rest(){
-  if($('#rest'))return;window.speechSynthesis&&speechSynthesis.cancel();
+  if($('#rest'))return;window.ttsStop();
   const o=el('div',null,'<div class="eye">🌳👀</div><p>Su học giỏi lắm. Giờ cho mắt nghỉ: Su đứng dậy, nhìn ra thật xa nhé.</p><b></b>');o.id='rest';document.body.append(o);
   let n=60;const tick=()=>{o.querySelector('b').textContent=n;if(n--<=0){const s=stat();s.rest=s.sec;store('stat',s);o.remove()}else setTimeout(tick,1000)};tick();
 }
