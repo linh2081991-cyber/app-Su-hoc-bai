@@ -244,7 +244,7 @@ function ttsRun(chunks,mode,g){let alt=0,started=false;
     if(en){u.lang='en-US';if(mode===0){const ev=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enScore(b)-enScore(a))[0];if(ev)u.voice=ev}u.rate=rate||.75;u.pitch=1.05}
     else{u.lang='vi-VN';if(mode===0){pickVoice();if(voice)u.voice=voice}else{const fv=viFallback();if(fv)u.voice=fv}
       const q=/\?$/.test(ch),e=/!$/.test(ch)||/^(đúng rồi|giỏi|tuyệt|hoan hô|cô khen|chúc mừng)/i.test(ch),short=ch.split(' ').length<=3;
-      const base=parseFloat(get('vrate'))||.82;if(get('vexp')==='1'){alt=1-alt;u.rate=base+(q?.02:e?.06:0);u.pitch=(q?1.28:e?1.36:1.16+alt*.06)+(short&&e?.06:0)}else{u.rate=base;u.pitch=q?1.06:e?1.08:1.02}}
+      const base=parseFloat(get('vrate'))||.82;if(get('vexp')==='1'){alt=1-alt;u.rate=base+(q?.02:e?.06:0);u.pitch=(q?1.28:e?1.36:1.16+alt*.06)+(short&&e?.06:0)}else{u.rate=base;u.pitch=parseFloat(get('vpitch')||'1')||1}}
     TKEEP.push(u);const done=()=>{TKEEP=TKEEP.filter(x=>x!==u)};
     u.onstart=()=>{started=true};u.onend=done;
     u.onerror=ev=>{done();if(ev&&ev.error==='synthesis-failed'&&!u._r){u._r=1;try{speechSynthesis.speak(u)}catch(x){}}};
@@ -298,6 +298,17 @@ $('#vbtn').onclick=function(){let P=$('#vpanel');if(!P){P=el('div');P.id='vpanel
   const row=(id,name)=>{const d=el('div','vi'+(cur===id?' on':''));d.appendChild(el('span','',(cur===id?'✅ ':'')+name));
     const t=el('button','','▶ Nghe thử');t.onclick=()=>{const u=new SpeechSynthesisUtterance('Chào Su, cô Hằng đây. Hôm nay mình học bài mới nhé.');u.lang='vi-VN';if(id==='auto'){const v=vs.slice().sort((a,c)=>viScore(c)-viScore(a))[0];if(v)u.voice=v}else if(id!=='sys'){const v=vs.find(x=>x.voiceURI===id);if(v)u.voice=v}try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
     const c=el('button','',cur===id?'Đang dùng':'Chọn');c.onclick=()=>{put('vvoice',id);pickVoice();$('#vbtn').onclick()};d.appendChild(t);d.appendChild(c);b.appendChild(d)};
+  {const tr=el('div','vi');tr.style.cssText='flex-direction:column;align-items:stretch;background:#fff8e6;border-color:#f0b429';
+    tr.appendChild(el('span','','<b>🧪 Phòng thử giọng</b> · Bố mẹ bấm nghe từng cách. Cách nào đọc đúng nhất (ví dụ chữ <b>bé</b>, <b>rồi</b>) thì bấm <b>Dùng cách này</b>.'));
+    const TXT='Số nào lớn hơn bảy và bé hơn chín? Đúng rồi! Số không là số bé nhất. Bé Su giỏi lắm.';
+    const opts=[['sys','1','Cách 1 · Giọng mặc định của máy · tốc độ chuẩn'],['sys','.85','Cách 2 · Giọng mặc định của máy · chậm hơn']];
+    vs.forEach((v,i)=>{opts.push([v.voiceURI,'1','Cách '+(opts.length+1)+' · '+v.name+' · tốc độ chuẩn']);opts.push([v.voiceURI,'.85','Cách '+(opts.length+1)+' · '+v.name+' · chậm hơn'])});
+    const curK=(get('vvoice')||'auto')+'|'+(get('vrate')||'.82')+'|'+(get('vpitch')||'1');
+    opts.forEach(([id,r,name])=>{const on=curK===id+'|'+r+'|1';const d=el('div','vi'+(on?' on':''));d.style.margin='4px 0';d.appendChild(el('span','',(on?'✅ ':'')+name));
+      const t=el('button','','▶ Nghe');t.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}const u=new SpeechSynthesisUtterance(TXT);u.lang='vi-VN';u.rate=+r;u.pitch=1;u.volume=1;if(id!=='sys'){const v=vs.find(x=>x.voiceURI===id);if(v)u.voice=v}TKEEP.push(u);try{speechSynthesis.speak(u)}catch(e){}};
+      const c=el('button','',on?'Đang dùng':'Dùng cách này');c.onclick=()=>{put('vvoice',id);put('vrate',r);put('vpitch','1');put('vexp','0');pickVoice();$('#vbtn').onclick()};
+      d.append(t,c);tr.appendChild(d)});
+    b.appendChild(tr)}
   {const gs=el('div','vi');gs.style.cssText='flex-direction:column;align-items:stretch;background:#eef6ff;border-color:#6aa8ff';
     gs.appendChild(el('span','','<b>Giọng Google · chuẩn nhất, giống nhau trên iPad, iPhone, máy tính</b>'));
     const st=el('p','',GK?'Đang bật · giọng: '+(GV||'tự chọn'):'Chưa bật. Cần khoá API của Google (cô Claude hướng dẫn từng bước).');st.style.cssText='margin:6px 0;font-size:15px';gs.appendChild(st);
@@ -312,7 +323,7 @@ $('#vbtn').onclick=function(){let P=$('#vpanel');if(!P){P=el('div');P.id='vpanel
     const bt=el('button','','▶ Nghe thử');bt.onclick=test;const bo=el('button','','Tắt giọng Google');bo.onclick=()=>{GK='';try{localStorage.removeItem('gkey')}catch(e){}$('#vbtn').onclick()};
     sel.onchange=()=>{GV=sel.value;put('gvoice',GV);test()};
     row2.append(bs,bt,bo);b.appendChild(gs);if(GK)fill()}
-  const sp=el('div','vi');sp.appendChild(el('span','','Tốc độ đọc'));[['Chậm','.72'],['Vừa','.82'],['Nhanh','.92']].forEach(([n,v])=>{const k=el('button','',((get('vrate')||'.82')===v?'✅ ':'')+n);k.onclick=()=>{put('vrate',v);$('#vbtn').onclick()};sp.appendChild(k)});b.appendChild(sp);
+  const sp=el('div','vi');sp.appendChild(el('span','','Tốc độ đọc'));[['Chậm','.72'],['Vừa','.82'],['Chậm vừa','.85'],['Chuẩn máy','1']].forEach(([n,v])=>{const k=el('button','',((get('vrate')||'.82')===v?'✅ ':'')+n);k.onclick=()=>{put('vrate',v);$('#vbtn').onclick()};sp.appendChild(k)});b.appendChild(sp);
   const ex=el('div','vi');ex.appendChild(el('span','','Nhấn giọng vui, hỏi, khen (có thể làm méo âm)'));const ek=el('button','',get('vexp')==='1'?'Đang bật':'Đang tắt');ek.onclick=()=>{put('vexp',get('vexp')==='1'?'0':'1');$('#vbtn').onclick()};ex.appendChild(ek);b.appendChild(ex);
   row('auto','Tự chọn giọng hay nhất (khuyên dùng)');row('sys','Theo giọng mặc định của máy');vs.forEach(v=>row(v.voiceURI,v.name+' · '+v.lang));
   if(!vs.length)b.appendChild(el('p','','Máy chưa báo giọng tiếng Việt nào cho trình duyệt. Vẫn dùng giọng mặc định của máy.'));
