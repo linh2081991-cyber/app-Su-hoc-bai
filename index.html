@@ -214,7 +214,8 @@ function ttsClean(t){return String(t==null?'':t).replace(/[\u{1F000}-\u{1FAFF}\u
 function ttsSplit(t,max){const out=[];(t.match(/[^.!?;:]+[.!?;:]*/g)||[t]).forEach(p=>{p=p.trim();if(!p)return;
   if(p.length<=max){out.push(p);return}
   let cur='';p.replace(/,\s+/g,',\u0001').split('\u0001').forEach(c=>{if((cur+' '+c).length>max&&cur){out.push(cur);cur=c}else cur=cur?cur+' '+c:c});if(cur)out.push(cur)});
-  return out.filter(x=>/[0-9A-Za-zÀ-ỹ]/.test(x))}
+  const m=[];for(let i=0;i<out.length;i++){let s=out[i];while(s.length<28&&i+1<out.length&&(s+' '+out[i+1]).length<=max){s+=' '+out[++i]}m.push(s)}
+  return m.filter(x=>/[0-9A-Za-zÀ-ỹ]/.test(x))}
 function viFallback(){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return vs.find(v=>!/enhanced|premium|n\u00e2ng cao/i.test(v.name))||vs[0]||null}
 function ttsHint(){if(document.getElementById('tthint'))return;const d=document.createElement('div');d.id='tthint';d.style.cssText='position:fixed;left:12px;right:12px;bottom:92px;z-index:99;background:#fff3cd;border:2px solid #f5a623;border-radius:18px;padding:12px 14px;font-size:17px;font-weight:700;color:#5b3a00;text-align:center';d.innerHTML='Chưa nghe tiếng? Hãy gạt công tắc im lặng bên hông iPhone/iPad về phía có chấm đỏ tắt, tăng âm lượng, rồi chạm vào màn hình một lần nữa. <u>Đóng</u>';d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),15000)}
 function ttsRun(chunks,mode,g){let alt=0,started=false;
@@ -224,7 +225,7 @@ function ttsRun(chunks,mode,g){let alt=0,started=false;
     if(en){u.lang='en-US';if(mode===0){const ev=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enScore(b)-enScore(a))[0];if(ev)u.voice=ev}u.rate=rate||.75;u.pitch=1.05}
     else{u.lang='vi-VN';if(mode===0){pickVoice();if(voice)u.voice=voice}else{const fv=viFallback();if(fv)u.voice=fv}
       const q=/\?$/.test(ch),e=/!$/.test(ch)||/^(đúng rồi|giỏi|tuyệt|hoan hô|cô khen|chúc mừng)/i.test(ch),short=ch.split(' ').length<=3;
-      alt=1-alt;u.rate=q?.88:e?.94:.86;u.pitch=(q?1.28:e?1.36:1.16+alt*.06)+(short&&e?.06:0)}
+      const base=parseFloat(get('vrate'))||.82;if(get('vexp')==='1'){alt=1-alt;u.rate=base+(q?.02:e?.06:0);u.pitch=(q?1.28:e?1.36:1.16+alt*.06)+(short&&e?.06:0)}else{u.rate=base;u.pitch=q?1.06:e?1.08:1.02}}
     TKEEP.push(u);const done=()=>{TKEEP=TKEEP.filter(x=>x!==u)};
     u.onstart=()=>{started=true};u.onend=done;
     u.onerror=ev=>{done();if(ev&&ev.error==='synthesis-failed'&&!u._r){u._r=1;try{speechSynthesis.speak(u)}catch(x){}}};
@@ -250,6 +251,8 @@ $('#vbtn').onclick=function(){let P=$('#vpanel');if(!P){P=el('div');P.id='vpanel
   const row=(id,name)=>{const d=el('div','vi'+(cur===id?' on':''));d.appendChild(el('span','',(cur===id?'✅ ':'')+name));
     const t=el('button','','▶ Nghe thử');t.onclick=()=>{const u=new SpeechSynthesisUtterance('Chào Su, cô Hằng đây. Hôm nay mình học bài mới nhé.');u.lang='vi-VN';if(id==='auto'){const v=vs.slice().sort((a,c)=>viScore(c)-viScore(a))[0];if(v)u.voice=v}else if(id!=='sys'){const v=vs.find(x=>x.voiceURI===id);if(v)u.voice=v}try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
     const c=el('button','',cur===id?'Đang dùng':'Chọn');c.onclick=()=>{put('vvoice',id);pickVoice();$('#vbtn').onclick()};d.appendChild(t);d.appendChild(c);b.appendChild(d)};
+  const sp=el('div','vi');sp.appendChild(el('span','','Tốc độ đọc'));[['Chậm','.72'],['Vừa','.82'],['Nhanh','.92']].forEach(([n,v])=>{const k=el('button','',((get('vrate')||'.82')===v?'✅ ':'')+n);k.onclick=()=>{put('vrate',v);$('#vbtn').onclick()};sp.appendChild(k)});b.appendChild(sp);
+  const ex=el('div','vi');ex.appendChild(el('span','','Nhấn giọng vui, hỏi, khen (có thể làm méo âm)'));const ek=el('button','',get('vexp')==='1'?'Đang bật':'Đang tắt');ek.onclick=()=>{put('vexp',get('vexp')==='1'?'0':'1');$('#vbtn').onclick()};ex.appendChild(ek);b.appendChild(ex);
   row('auto','Tự chọn giọng hay nhất (khuyên dùng)');row('sys','Theo giọng mặc định của máy');vs.forEach(v=>row(v.voiceURI,v.name+' · '+v.lang));
   if(!vs.length)b.appendChild(el('p','','Máy chưa báo giọng tiếng Việt nào cho trình duyệt. Vẫn dùng giọng mặc định của máy.'));
   const x=el('button','','Đóng');x.onclick=()=>{P.style.display='none'};b.appendChild(x);P.appendChild(b);P.style.display='flex'};
