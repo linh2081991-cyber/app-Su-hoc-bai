@@ -230,16 +230,44 @@ function ttsRun(chunks,mode,g){let alt=0,started=false;
     u.onstart=()=>{started=true};u.onend=done;
     u.onerror=ev=>{done();if(ev&&ev.error==='synthesis-failed'&&!u._r){u._r=1;try{speechSynthesis.speak(u)}catch(x){}}};
     try{speechSynthesis.speak(u)}catch(x){}});
-  clearTimeout(TW);TW=setTimeout(()=>{if(started||g!==TGEN)return;
+  clearTimeout(TW);TW=setTimeout(()=>{if(started||g!==TGEN||(speechSynthesis.speaking))return;
     if(mode===0){try{speechSynthesis.cancel()}catch(e){}try{localStorage.setItem('vvoice','sys')}catch(e){}voice=null;ttsRun(chunks,1,g)}
     else ttsHint()},2600)}
-function ttsFlush(g){if(g!==TGEN||!window.speechSynthesis)return;const items=TQ;TQ=[];const chunks=[];
+
+// ===== Giọng Google Cloud (tuỳ chọn): phát âm chuẩn, giống nhau trên iPad, iPhone, PC =====
+let GK=get('gkey')||'',GV=get('gvoice')||'',GVE=get('gvoicee')||'',CG=0,GBUSY=false,CAUD=null,GERR='';
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function gAudio(){if(!CAUD){CAUD=new Audio();CAUD.preload='auto';CAUD.setAttribute('playsinline','')}return CAUD}
+function gUnlock(){try{const a=gAudio();a.src=SIL;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function gHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+'_'+s.length}
+function gScore(v){const n=v.name||'';let s=0;if(/Chirp3-HD/i.test(n))s=50;else if(/Chirp/i.test(n))s=45;else if(/Neural2/i.test(n))s=40;else if(/Studio/i.test(n))s=35;else if(/Wavenet/i.test(n))s=30;else s=10;if(v.ssmlGender==='FEMALE')s+=5;return s}
+async function gApi(path,opt){const r=await fetch('https://texttospeech.googleapis.com/v1/'+path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(GK),opt);if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}const er=new Error('HTTP '+r.status+(m?': '+m:''));er.status=r.status;throw er}return r.json()}
+async function gVoices(lang){const j=await gApi('voices?languageCode='+lang);return (j.voices||[]).filter(v=>(v.languageCodes||[]).includes(lang)).sort((a,b)=>gScore(b)-gScore(a)||a.name.localeCompare(b.name))}
+async function gFetch(text,en,rate){
+  const lang=en?'en-US':'vi-VN',vn=en?GVE:GV,base=parseFloat(get('vrate'))||.82,rt=en?Math.min(1.1,(rate||.75)+.05):Math.min(1.15,base+.08);
+  const key=lang+'|'+vn+'|'+rt+'|'+text,ck='https://tts.local/'+gHash(key);let c=null;
+  try{c=await caches.open('tts-v1');const m=await c.match(ck);if(m)return await m.blob()}catch(e){c=null}
+  const mk=(withRate)=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:{text},voice:vn?{languageCode:lang,name:vn}:{languageCode:lang,ssmlGender:'FEMALE'},audioConfig:Object.assign({audioEncoding:'MP3'},withRate?{speakingRate:rt}:{})})});
+  let j;try{j=await gApi('text:synthesize',mk(true))}catch(e){if(e.status===400)j=await gApi('text:synthesize',mk(false));else throw e}
+  const bin=atob(j.audioContent),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const blob=new Blob([u],{type:'audio/mpeg'});
+  try{if(c)await c.put(ck,new Response(blob.slice(0,blob.size,'audio/mpeg')))}catch(e){}
+  return blob}
+function gPlay(blob,cg){return new Promise(res=>{const a=gAudio(),u=URL.createObjectURL(blob);const fin=()=>{try{URL.revokeObjectURL(u)}catch(e){}res()};a.onended=fin;a.onerror=fin;a.src=u;const p=a.play();if(p&&p.catch)p.catch(fin)})}
+async function cloudRun(chunks,g){const cg=++CG;GBUSY=true;
+  const ps=chunks.map(([t,en,rate])=>gFetch(t,en,rate).catch(e=>{GERR=String(e&&e.message||e);return null}));
+  for(let i=0;i<chunks.length;i++){const blob=await ps[i];if(cg!==CG)return;
+    if(!blob){GBUSY=false;if(window.speechSynthesis)ttsRun(chunks.slice(i),0,g);else ttsHint();return}
+    await gPlay(blob,cg);if(cg!==CG)return}
+  GBUSY=false}
+function afterSpeech(fn,pad,cap){const t0=Date.now();const chk=()=>{const busy=TQ.length||TT||GBUSY||TKEEP.length||(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending));if(busy&&Date.now()-t0<(cap||30000))setTimeout(chk,150);else setTimeout(fn,pad==null?450:pad)};setTimeout(chk,350)}
+function ttsFlush(g){TT=null;if(g!==TGEN||(!window.speechSynthesis&&!GK))return;const items=TQ;TQ=[];const chunks=[];
   items.forEach(([raw,en,rate])=>{ttsSplit(ttsClean(raw),en?120:110).forEach(ch=>chunks.push([ch,en,rate]))});
-  if(chunks.length)ttsRun(chunks,0,g)}
-function ttsStop(){TGEN++;TQ=[];clearTimeout(TT);clearTimeout(TW);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
-function ttsSay(items){if(!window.speechSynthesis)return;ttsStop();TQ=items.slice();const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
-function ttsAdd(t,en,rate){if(!window.speechSynthesis)return;TQ.push([t,en,rate]);clearTimeout(TT);const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
-function ttsUnlock(){if(TUNLOCK||!window.speechSynthesis)return;TUNLOCK=true;try{const u=new SpeechSynthesisUtterance('.');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  if(chunks.length){if(GK)cloudRun(chunks,g);else ttsRun(chunks,0,g)}}
+function ttsStop(){TGEN++;TQ=[];clearTimeout(TT);TT=null;clearTimeout(TW);CG++;GBUSY=false;try{if(CAUD){CAUD.pause();CAUD.removeAttribute('src');CAUD.load()}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function ttsSay(items){if(!window.speechSynthesis&&!GK)return;ttsStop();TQ=items.slice();const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
+function ttsAdd(t,en,rate){if(!window.speechSynthesis&&!GK)return;TQ.push([t,en,rate]);clearTimeout(TT);const g=TGEN;TT=setTimeout(()=>ttsFlush(g),120)}
+function ttsUnlock(){if(TUNLOCK)return;TUNLOCK=true;gUnlock();if(!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance('.');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,ttsUnlock,{once:false,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ttsStop()});
 function speak(){ttsSay([[$('#bubble').textContent]])}
@@ -251,6 +279,20 @@ $('#vbtn').onclick=function(){let P=$('#vpanel');if(!P){P=el('div');P.id='vpanel
   const row=(id,name)=>{const d=el('div','vi'+(cur===id?' on':''));d.appendChild(el('span','',(cur===id?'✅ ':'')+name));
     const t=el('button','','▶ Nghe thử');t.onclick=()=>{const u=new SpeechSynthesisUtterance('Chào Su, cô Hằng đây. Hôm nay mình học bài mới nhé.');u.lang='vi-VN';if(id==='auto'){const v=vs.slice().sort((a,c)=>viScore(c)-viScore(a))[0];if(v)u.voice=v}else if(id!=='sys'){const v=vs.find(x=>x.voiceURI===id);if(v)u.voice=v}try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
     const c=el('button','',cur===id?'Đang dùng':'Chọn');c.onclick=()=>{put('vvoice',id);pickVoice();$('#vbtn').onclick()};d.appendChild(t);d.appendChild(c);b.appendChild(d)};
+  {const gs=el('div','vi');gs.style.cssText='flex-direction:column;align-items:stretch;background:#eef6ff;border-color:#6aa8ff';
+    gs.appendChild(el('span','','<b>Giọng Google · chuẩn nhất, giống nhau trên iPad, iPhone, máy tính</b>'));
+    const st=el('p','',GK?'Đang bật · giọng: '+(GV||'tự chọn'):'Chưa bật. Cần khoá API của Google (cô Claude hướng dẫn từng bước).');st.style.cssText='margin:6px 0;font-size:15px';gs.appendChild(st);
+    const inp=el('input');inp.type='text';inp.placeholder=GK?'Đã lưu khoá. Dán khoá mới để thay':'Dán khoá API vào đây';inp.autocapitalize='off';inp.autocomplete='off';inp.style.cssText='width:100%;padding:10px;border-radius:12px;border:2px solid #b9d3ff;font-size:16px;box-sizing:border-box';gs.appendChild(inp);
+    const sel=el('select');sel.style.cssText='width:100%;margin-top:8px;padding:8px;border-radius:12px;font-size:16px;display:none';gs.appendChild(sel);
+    const row2=el('div');row2.style.cssText='display:flex;gap:8px;margin-top:8px;flex-wrap:wrap';gs.appendChild(row2);
+    const test=async()=>{ttsSay([['Chào Su, cô Hằng đây. Đúng rồi! Số không là số bé nhất.'],['apple',true]])};
+    const fill=async()=>{try{const vv=await gVoices('vi-VN');sel.innerHTML='';vv.forEach(v=>{const o=el('option');o.value=v.name;o.textContent=v.name+(v.ssmlGender==='FEMALE'?' (nữ)':' (nam)');if(v.name===GV)o.selected=true;sel.appendChild(o)});sel.style.display=vv.length?'':'none'}catch(e){}};
+    const bs=el('button','','Lưu và thử giọng');bs.onclick=async()=>{const k=(inp.value||'').trim();if(k){GK=k;put('gkey',k)}if(!GK){st.textContent='Chưa có khoá.';return}
+      st.textContent='Đang kiểm tra khoá...';try{const vv=await gVoices('vi-VN');if(!vv.length)throw new Error('Không thấy giọng tiếng Việt');GV=GV&&vv.some(v=>v.name===GV)?GV:vv[0].name;put('gvoice',GV);
+        const ev=await gVoices('en-US');GVE=ev.some(v=>v.name===GVE)?GVE:(ev[0]?ev[0].name:'');put('gvoicee',GVE);await fill();st.textContent='✅ Giọng Google đã bật · '+GV;test()}catch(e){st.textContent='❌ Lỗi: '+(e&&e.message||e)+' · Kiểm tra lại khoá và gói thanh toán.'}};
+    const bt=el('button','','▶ Nghe thử');bt.onclick=test;const bo=el('button','','Tắt giọng Google');bo.onclick=()=>{GK='';try{localStorage.removeItem('gkey')}catch(e){}$('#vbtn').onclick()};
+    sel.onchange=()=>{GV=sel.value;put('gvoice',GV);test()};
+    row2.append(bs,bt,bo);b.appendChild(gs);if(GK)fill()}
   const sp=el('div','vi');sp.appendChild(el('span','','Tốc độ đọc'));[['Chậm','.72'],['Vừa','.82'],['Nhanh','.92']].forEach(([n,v])=>{const k=el('button','',((get('vrate')||'.82')===v?'✅ ':'')+n);k.onclick=()=>{put('vrate',v);$('#vbtn').onclick()};sp.appendChild(k)});b.appendChild(sp);
   const ex=el('div','vi');ex.appendChild(el('span','','Nhấn giọng vui, hỏi, khen (có thể làm méo âm)'));const ek=el('button','',get('vexp')==='1'?'Đang bật':'Đang tắt');ek.onclick=()=>{put('vexp',get('vexp')==='1'?'0':'1');$('#vbtn').onclick()};ex.appendChild(ek);b.appendChild(ex);
   row('auto','Tự chọn giọng hay nhất (khuyên dùng)');row('sys','Theo giọng mặc định của máy');vs.forEach(v=>row(v.voiceURI,v.name+' · '+v.lang));
@@ -1082,7 +1124,7 @@ function mreflex(n,i=0,ok=0){const [t,,gen]=M2[n];if(i===0)RFH=[];
     btn('Luyện lại 10 câu','soft',()=>mreflex(n));btn('Bài khác','go',toan);return}
   clear(-1,'nghi');$('#play').className='choice';const q=diverseQ(gen);let miss=false;
   $('#play').append(el('div','label',`Bài ${n}. Luyện phản xạ ${i+1} / 10`));if(q.show)$('#play').append(el('div','eq small',q.show));visual(q.v);say(q.q);
-  bigChoices(q,()=>{$('#foot').innerHTML='';say('Đúng rồi!'+(q.f?' '+q.f:''));setTimeout(()=>mreflex(n,i+1,ok+(miss?0:1)),q.f?2600:900)},
+  bigChoices(q,()=>{$('#foot').innerHTML='';say('Đúng rồi!'+(q.f?' '+q.f:''));afterSpeech(()=>mreflex(n,i+1,ok+(miss?0:1)),500)},
     ()=>{if(!miss){miss=true;addRevL(n)}if(q.hv&&!$('.hv'))$('#play').append(el('div','visbox hv',q.hv));say(`Su xem lại nhé. ${q.h}`)});
 }
 // ===== Toán 1, tập một (bài 1–20), theo mục lục sách Kết nối tri thức =====
